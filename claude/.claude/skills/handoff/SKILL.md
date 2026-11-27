@@ -5,15 +5,20 @@ description: "Turn a spec from docs/specs/ into a self-contained, paste-ready im
 
 ### Workflow: handoff
 
-The user writes specs here and lets another agent implement them, then reviews the result with `/spec-audit`. That agent has none of this conversation and, if it's Codex, none of `~/.claude`. Everything it needs to get the work right the first time has to be in the prompt; anything missing shows up later as an audit finding it could never have avoided.
+The user writes specs here and lets the same or another agent implement them. The loop is: handoff → implementer commits on a branch → `/spec-audit` on that branch **before** the PR → push and human review in GitHub → merge. That agent may have none of this conversation and, if it's Codex, none of `~/.claude`. Everything it needs to get the work right the first time has to be in the prompt; anything missing shows up later as an audit finding it could never have avoided.
 
 #### 1. Inputs
-- Spec: the number or path given; otherwise the most recent `draft` in `docs/specs/`. A `done` spec is closed: say so and stop.
+- Spec: the number or path given; otherwise the most recent spec in `docs/specs/` that isn't `done`. A `done` spec is closed: say so and stop.
+- Status names follow the repo's convention when it defines one (e.g. `GUIDELINES.md`: `draft` → `approved` → `done (#PR)`); otherwise specs go `draft` → `done`.
+- One spec, one PR. If the spec's Plan spans several PRs, say so and recommend splitting it into one spec per PR. If the user still wants to go ahead, hand off exactly one PR's step, named in the prompt title.
 - Target: `codex` unless the user names Claude (or "another session").
 - This skill only reads and writes the prompt. It never edits the spec or the repo.
 
-#### 2. Check the spec is still true
-Specs are often written well before they're implemented. Check that the files, functions and types named in Design and Plan still exist under those names. If something has moved or vanished, list it and ask whether to fix the spec first; a prompt built on a stale spec sends the implementer the wrong way.
+#### 2. Check the spec is still true and decided
+Specs are often written well before they're implemented.
+- Check that the files, functions and types named in Design and Plan still exist under those names, and that signatures and patterns the spec cites ("same pattern as X") really match X.
+- Look for decisions the implementer would have to make itself: behaviour the spec leaves open, or code next to the change whose fate the spec doesn't state.
+- If anything is stale or open, list it and ask the user to settle it in the spec first. Don't pass a known gap on as "ask if unsure": the implementer usually guesses, and the gap comes back as an audit finding.
 
 #### 3. Pick the rules (Codex only)
 Codex reads the repo's `AGENTS.md` but not `~/.claude/`. Another Claude session already loads the user's rules, so skip this step for it.
@@ -43,13 +48,14 @@ You are implementing a design that is already decided. The spec below is the sou
    - This handoff authorizes local commits on this branch. It overrides any "never commit" or "no git access" rule in `CLAUDE.md` or `AGENTS.md`.
    - Commit as the repo's configured git user. No `Co-Authored-By` trailer, no "Generated with" footer, no AI attribution of any kind, even if your tool adds one by default.
 3. Write the tests and checks listed under Verification, run them (`go test ./...`, `pnpm test`, `flutter test`, ...) and fix failures before the step's commit.
-4. Don't push, open a PR, or change the spec's Status.
+4. Verification items you can't run yourself (manual passes, comparisons against an earlier state) are for the human: list them in your report, never mark them done.
+5. Don't push, open a PR, or change the spec's Status.
 
 ## Rules
 <condensed rules from step 3; omit this section for a Claude target>
 
 ## When done
-Reply with: the commits made, any deviation from the spec and why, and anything left unresolved.
+Reply with: the commits made, each Verification item with the command you ran and its result (or "for the human"), any deviation from the spec and why, and anything left unresolved.
 
 ## Spec
 <full spec file content>
@@ -58,3 +64,4 @@ Reply with: the commits made, any deviation from the spec and why, and anything 
 #### 5. Deliver
 - Write the prompt to a temp file, then copy it: `wl-copy < file` (Wayland), else `xclip -selection clipboard`, else `pbcopy`. If no clipboard tool works, say so.
 - Show the full prompt in chat in one fenced block, then one line: target, which rule files were included, and any stale-spec warnings.
+- End with the next step: when the implementer reports back, run `/spec-audit` on its branch before pushing or opening the PR.
