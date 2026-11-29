@@ -36,6 +36,9 @@ Language-specific rules live in `~/.claude/rules/<lang>.md` (docker, flutter, gi
 - Web: use pnpm or bun, whichever the lockfile says. Use npm/yarn only if the repo already uses them or I ask.
 - PHP/Laravel: run everything through Sail (`sail artisan`, `sail composer`), never bare `php`.
 
+## Specs
+- Specs live in `docs/specs/NNNN-slug.md` and are written with the `spec` skill. Never write specs or plans to `docs/superpowers/`; this overrides the superpowers `brainstorming` and `writing-plans` output paths.
+
 ## Git
 - Never add a `Co-Authored-By` line, "Generated with Claude Code" footer, or any other AI attribution to commits or PRs, unless the repo's own instructions require it.
 - Commit or push only when I ask.

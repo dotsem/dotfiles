@@ -1,11 +1,11 @@
 ---
 name: handoff
-description: "Turn a spec from docs/specs/ into a self-contained, paste-ready implementation prompt for another agent (Codex by default, or another Claude session), with the user's relevant coding rules inlined, and copy it to the clipboard. Use when the user says 'handoff', or asks to hand off, delegate or give a spec to Codex or another agent, or wants a prompt to implement a spec elsewhere."
+description: "Turn a spec from docs/specs/ into a self-contained, paste-ready implementation prompt for another agent (Codex by default, or another Claude session), with the matching language and repo rules referenced, and copy it to the clipboard. Use when the user says 'handoff', or asks to hand off, delegate or give a spec to Codex or another agent, or wants a prompt to implement a spec elsewhere."
 ---
 
 ### Workflow: handoff
 
-The user writes specs here and lets the same or another agent implement them. The loop is: handoff → implementer commits on a branch → `/spec-audit` on that branch **before** the PR → push and human review in GitHub → merge. That agent may have none of this conversation and, if it's Codex, none of `~/.claude`. Everything it needs to get the work right the first time has to be in the prompt; anything missing shows up later as an audit finding it could never have avoided.
+The user writes specs here and lets the same or another agent implement them. The loop is: handoff → implementer commits on a branch → push and open a draft PR → `/spec-audit` on that branch, fixes on the same branch → mark ready, human review in GitHub → merge. That agent has none of this conversation, and if it's Codex, none of the skills. Everything it needs to get the work right the first time has to be in the prompt; anything missing shows up later as an audit finding it could never have avoided.
 
 #### 1. Inputs
 - Spec: the number or path given; otherwise the most recent spec in `docs/specs/` that isn't `done`. A `done` spec is closed: say so and stop.
@@ -21,12 +21,10 @@ Specs are often written well before they're implemented.
 - If anything is stale or open, list it and ask the user to settle it in the spec first. Don't pass a known gap on as "ask if unsure": the implementer usually guesses, and the gap comes back as an audit finding.
 
 #### 3. Pick the rules (Codex only)
-Codex reads the repo's `AGENTS.md` but not `~/.claude/`. Another Claude session already loads the user's rules, so skip this step for it.
-- From `~/.claude/CLAUDE.md`: Comments, Structure, Tooling and Git. Skip Communication; it's about chatting with the user.
-- From `~/.claude/rules/*.md`: only files whose `paths:` globs match files in the spec's Plan or the repo's stack. A Go change gets `go.md`, not `flutter.md`.
-- Repo `AGENTS.md`: don't copy it, Codex reads it. If the repo has a `CLAUDE.md` but no `AGENTS.md`, inline the repo CLAUDE.md rules too, because Codex would never see them.
-- Some rules don't apply to an implementer and must not be copied: "never run test suites" (the implementer runs the tests it writes), and any "commit only when I ask" or "no git access" rule, global or repo-level (the handoff authorizes local commits; see How to work). Keep the no-AI-attribution rule.
-- Condense into short imperative bullets. Keep every concrete limit (300 lines, `shortcut:` format, package manager, no attribution).
+Global rules are already loaded on both targets: `~/.codex/AGENTS.md` is a symlink to `~/.claude/CLAUDE.md`. Don't inline them; copies drift. Another Claude session needs nothing from this step.
+- Language rules: name the files in `~/.claude/rules/*.md` whose `paths:` globs match files in the spec's Plan, as "read before touching matching files". A Go change gets `go.md`, not `flutter.md`.
+- Repo rules: Codex reads the repo's `AGENTS.md`. If the repo has a `CLAUDE.md` but no `AGENTS.md`, inline the repo CLAUDE.md rules, because Codex would never see them.
+- Overrides for implementing come from How to work in the prompt (local commits allowed, run the tests you write), not from this section.
 
 #### 4. Write the prompt
 Use this structure:
@@ -52,7 +50,7 @@ You are implementing a design that is already decided. The spec below is the sou
 5. Don't push, open a PR, or change the spec's Status.
 
 ## Rules
-<condensed rules from step 3; omit this section for a Claude target>
+<rule files and repo rules from step 3; omit this section for a Claude target or when step 3 found nothing>
 
 ## When done
 Reply with: the commits made, each Verification item with the command you ran and its result (or "for the human"), any deviation from the spec and why, and anything left unresolved.
@@ -64,4 +62,4 @@ Reply with: the commits made, each Verification item with the command you ran an
 #### 5. Deliver
 - Write the prompt to a temp file, then copy it: `wl-copy < file` (Wayland), else `xclip -selection clipboard`, else `pbcopy`. If no clipboard tool works, say so.
 - Show the full prompt in chat in one fenced block, then one line: target, which rule files were included, and any stale-spec warnings.
-- End with the next step: when the implementer reports back, run `/spec-audit` on its branch before pushing or opening the PR.
+- End with the next step: when the implementer reports back, push its branch, open a draft PR (`gh pr create --draft`), then run `/spec-audit` before marking it ready.

@@ -5,7 +5,7 @@ description: "Check an implementation against its spec in docs/specs/: finds mis
 
 ### Workflow: spec-audit
 
-The audit runs on the implementation branch **before** the PR is opened, so findings are fixed on the branch instead of in a follow-up PR. The human's GitHub review then covers design and taste, not spec compliance.
+The audit runs on the implementation branch once it's pushed with a **draft** PR open, before the PR is marked ready for review. Findings are fixed on the same branch instead of in a follow-up PR, and the PR number is known for the close-out. The human's GitHub review then covers design and taste, not spec compliance.
 
 #### 1. Inputs
 - Spec: the number or path the user gives; otherwise the spec in `docs/specs/` that isn't `done` and matches the current branch (`spec/NNNN-…`). Ask if more than one fits.
@@ -33,8 +33,8 @@ The audit runs on the implementation branch **before** the PR is opened, so find
 
 #### 3. Outcome
 - **Everything met, nothing extra, no non-goal hits, nothing unclear:** close the spec out on the branch, so the close merges with the PR:
-  - Status: the repo's done format if it has one. For `done (#PR)`, take the number from `gh pr view --json number`. If no PR exists yet, don't guess one: report the audit as clean and say the one-line Status edit is all that's left once the PR is open. Without a repo convention, use `done (vX.Y.Z)` from the latest git tag or the project manifest, or plain `done`.
-  - Remove the Plan section or `plan.md`, and fix any text that pointed at it ("Step 2 …").
+  - Status: the repo's done format if it has one, otherwise `done (#PR)`. Take the number from `gh pr view --json number`; never use a release version. If no PR exists yet, don't guess one: report the audit as clean and tell the user to open a draft PR and re-run, or set plain `done` if the work won't go through a PR.
+  - Remove the Plan section, and fix any text that pointed at it ("Step 2 …").
   - These are the only edits this skill makes. Reply with one line and the file link.
 - **Anything else:** change nothing. Report a table (item | status | evidence or gap), then the human checklist, then the decisions the user has to make: fix the code, or record the deviation as a decision in the spec (it isn't `done` yet). Then stop and wait.
 - When the user records a deviation in the spec, use their reason. If they didn't give one, ask; never write a rationale for them.
