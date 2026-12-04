@@ -1,0 +1,6 @@
+[
+  {
+    "context": "GitPanel || ProjectPanel || OutlinePanel || CollabPanel || NotificationPanel",
+    "bindings": { "ctrl-p": "file_finder::Toggle" }
+  }
+]
