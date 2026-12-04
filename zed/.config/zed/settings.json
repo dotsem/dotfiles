@@ -45,7 +45,9 @@
   "status_bar": {
     "show_active_file": true,
     "line_endings_button": true,
-    "active_language_button": true
+    "active_language_button": true,
+    "cursor_position_button": true,
+    "active_encoding_button": true
   },
   "diff_view_style": "split",
   "cli_default_open_behavior": "existing_window",
@@ -156,7 +158,7 @@
     "diagnostics": false
   },
   "icon_theme": {
-    "mode": "dark",
+    "mode": "light",
     "light": "Zed (Default)",
     "dark": "Material Icon Theme"
   },
@@ -164,7 +166,7 @@
   "ui_font_size": 16,
   "buffer_font_size": 15,
   "theme": {
-    "mode": "system",
+    "mode": "light",
     "light": "One Light",
     "dark": "One Dark Pro"
   }
