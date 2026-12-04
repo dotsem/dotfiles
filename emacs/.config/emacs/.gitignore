@@ -1,0 +1,7 @@
+# packages, caches and history land next to init.el
+*
+!.gitignore
+!early-init.el
+!init.el
+!lisp/
+!lisp/*.el

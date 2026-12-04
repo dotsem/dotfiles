@@ -3,17 +3,17 @@
 output "Chimei Innolux Corporation 0x15E7 Unknown" {
     mode "1920x1080@60.008"
     scale 1
-    position x=28704 y=0
+    position x=11424 y=0
 }
 
-output "HP Inc. HP E243m 3CQ117077P" {
+output "Dell Inc. DELL P2225H F26BN14" {
     mode "1920x1080@60.000"
     scale 1
-    position x=24864 y=0
+    position x=9504 y=0
 }
 
-output "HP Inc. HP E243m 3CQ1170C5P" {
+output "Dell Inc. DELL P2225H 3J7BN14" {
     mode "1920x1080@60.000"
     scale 1
-    position x=26784 y=0
+    position x=7584 y=0
 }

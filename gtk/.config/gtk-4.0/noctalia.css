@@ -4,45 +4,48 @@
 * stylelint-disable at-rule-no-unknown
 */
 
-@define-color accent_color #e6b450;
-@define-color accent_bg_color #e6b450;
-@define-color accent_fg_color #0b0e14;
+/* App-scoped CSS of enabled community GTK extensions; Noctalia maintains this file. */
+@import url("noctalia-extensions.css");
 
-@define-color destructive_bg_color #d95757;
-@define-color destructive_fg_color #0b0e14;
+@define-color accent_color #6c6013;
+@define-color accent_bg_color #6c6013;
+@define-color accent_fg_color #fafaf9;
 
-@define-color error_bg_color #d95757;
-@define-color error_fg_color #0b0e14;
+@define-color destructive_bg_color #fd4663;
+@define-color destructive_fg_color #262525;
 
-@define-color window_bg_color #0b0e14;
-@define-color window_fg_color #d1d1c7;
+@define-color error_bg_color #fd4663;
+@define-color error_fg_color #262525;
 
-@define-color view_bg_color #0b0e14;
-@define-color view_fg_color #d1d1c7;
+@define-color window_bg_color #eceadf;
+@define-color window_fg_color #1b1a18;
 
-@define-color headerbar_bg_color #0b0e14;
-@define-color headerbar_fg_color #d1d1c7;
+@define-color view_bg_color #eceadf;
+@define-color view_fg_color #1b1a18;
+
+@define-color headerbar_bg_color #eceadf;
+@define-color headerbar_fg_color #1b1a18;
 @define-color headerbar_backdrop_color @window_bg_color;
 
-@define-color popover_bg_color #1e222a;
-@define-color popover_fg_color #d1d1c7;
+@define-color popover_bg_color #e4e1d3;
+@define-color popover_fg_color #1b1a18;
 
-@define-color card_bg_color #1e222a;
-@define-color card_fg_color #d1d1c7;
+@define-color card_bg_color #e4e1d3;
+@define-color card_fg_color #1b1a18;
 
-@define-color dialog_bg_color #0b0e14;
-@define-color dialog_fg_color #d1d1c7;
+@define-color dialog_bg_color #eceadf;
+@define-color dialog_fg_color #1b1a18;
 
-@define-color overview_bg_color #1e222a;
-@define-color overview_fg_color #d1d1c7;
+@define-color overview_bg_color #e4e1d3;
+@define-color overview_fg_color #1b1a18;
 
-@define-color sidebar_bg_color #1e222a;
-@define-color sidebar_fg_color #d1d1c7;
+@define-color sidebar_bg_color #e4e1d3;
+@define-color sidebar_fg_color #1b1a18;
 @define-color sidebar_backdrop_color @window_bg_color;
 @define-color sidebar_border_color @window_bg_color;
 
-@define-color secondary_sidebar_bg_color #0b0e14;
-@define-color secondary_sidebar_fg_color #d1d1c7;
+@define-color secondary_sidebar_bg_color #eceadf;
+@define-color secondary_sidebar_fg_color #1b1a18;
 
 /* Focused selection states */
 @define-color theme_selected_bg_color @accent_bg_color;
@@ -57,51 +60,51 @@
 @define-color theme_unfocused_selected_fg_color @accent_fg_color;
 
 :root {
-    --accent-color: #e6b450;
-    --accent-bg-color: #e6b450; 
-    --accent-fg-color: #0b0e14;
+    --accent-color: #6c6013;
+    --accent-bg-color: #6c6013; 
+    --accent-fg-color: #fafaf9;
 
-    --destructive-bg-color: #d95757;
-    --destructive-fg-color: #0b0e14;
+    --destructive-bg-color: #fd4663;
+    --destructive-fg-color: #262525;
 
-    --error-bg-color: #d95757;
-    --error-fg-color: #0b0e14;
-    --error-color: #d95757;
+    --error-bg-color: #fd4663;
+    --error-fg-color: #262525;
+    --error-color: #fd4663;
 
-    --window-bg-color: #0b0e14;
-    --window-fg-color: #d1d1c7;
+    --window-bg-color: #eceadf;
+    --window-fg-color: #1b1a18;
 
-    --view-bg-color: #0b0e14;
-    --view-fg-color: #d1d1c7;
+    --view-bg-color: #eceadf;
+    --view-fg-color: #1b1a18;
 
-    --headerbar-bg-color: #0b0e14;
-    --headerbar-fg-color: #d1d1c7;
+    --headerbar-bg-color: #eceadf;
+    --headerbar-fg-color: #1b1a18;
     --headerbar-backdrop-color: @window_bg_color;
 
-    --popover-bg-color: #1e222a;
-    --popover-fg-color: #d1d1c7;
+    --popover-bg-color: #e4e1d3;
+    --popover-fg-color: #1b1a18;
 
-    --card-bg-color: #1e222a;
-    --card-fg-color: #d1d1c7;
+    --card-bg-color: #e4e1d3;
+    --card-fg-color: #1b1a18;
 
-    --dialog-bg-color: #0b0e14;
-    --dialog-fg-color: #d1d1c7;
+    --dialog-bg-color: #eceadf;
+    --dialog-fg-color: #1b1a18;
 
-    --overview-bg-color: #1e222a;
-    --overview-fg-color: #d1d1c7;
+    --overview-bg-color: #e4e1d3;
+    --overview-fg-color: #1b1a18;
 
-    --sidebar-bg-color: #1e222a;
-    --sidebar-fg-color: #d1d1c7;
+    --sidebar-bg-color: #e4e1d3;
+    --sidebar-fg-color: #1b1a18;
     --sidebar-backdrop-color: @window_bg_color;
     --sidebar-border-color: @window_bg_color;
 
-    --warning-bg-color: #0a4c62;
-    --warning-fg-color: #d2eff9;
-    --warning-color: #39bae6;
+    --warning-bg-color: #7eb575;
+    --warning-fg-color: #202f1d;
+    --warning-color: #26591e;
 
-    --success-color: #aad94c;
-    --success-bg-color: #476111;
-    --success-fg-color: #ebf6d5;
+    --success-color: #455e18;
+    --success-bg-color: #a0be6a;
+    --success-fg-color: #292f1d;
     
     --shade-color: rgba(0, 0, 0, 0.36);
 }
