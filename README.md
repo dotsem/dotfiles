@@ -31,6 +31,7 @@ It also includes my wallpapers ([check them out](#wallpapers))
 | `linux/hypr` | **Legacy** | Hyprland compositor configurations, scripts, and monitor profiles |
 | `linux/dms` | **Legacy** | DankMaterialShell plugins, hooks, and themes |
 | `windows/leopardwm`, `windows/autohotkey` | **Active** | Niri keybinds on Windows: LeopardWM scrolling tiling plus AutoHotkey launch binds |
+| `windows/yasb` | **Active** | Noctalia-style top bar with LeopardWM workspace pills |
 | `windows/alacritty` | **Active** | Windows overlay that imports `shared/alacritty` and opens WSL |
 | `linux/i3`, `linux/waybar` | **Legacy** | Historical X11 and Wayland status bar configurations |
 
@@ -56,7 +57,7 @@ Packages are GNU Stow packages targeting `$HOME`, grouped by where they apply:
 | :--- | :--- | :--- |
 | `shared/` | fish, bash, git, nvim, zed, lf, btop, fastfetch, alacritty, claude, codex | every Linux host, including WSL |
 | `linux/` | niri, noctalia, gtk, wireplumber, wallpapers, legacy configs | Linux desktops |
-| `windows/` | leopardwm, autohotkey, alacritty overlay | native Windows, through `install.ps1` |
+| `windows/` | leopardwm, autohotkey, yasb, alacritty overlay | native Windows, through `install.ps1` |
 
 On NixOS the `dotfiles-setup` service in [nix-config](https://github.com/dotsem/nix-config) clones this repo and stows the right profiles per host.
 
@@ -86,7 +87,7 @@ stow -d <profile> -t ~ -D <package_name>
 
 #### Windows
 
-Native Windows runs LeopardWM, AutoHotkey v2 and Alacritty; the shell is fish inside WSL (NixOS-WSL, host `workWSL` in nix-config).
+Native Windows runs LeopardWM, AutoHotkey v2, Yasb and Alacritty (`winget install AmN.yasb` for the bar); the shell is fish inside WSL (NixOS-WSL, host `workWSL` in nix-config).
 
 ```powershell
 git clone https://github.com/dotsem/dotfiles.git $HOME\.dotfiles

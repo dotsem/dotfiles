@@ -259,7 +259,8 @@ reduce_motion_on_battery = true
 
 [glazewm_compat]
 # Enable the local endpoint for YASB's stock GlazeWM workspaces widget.
-enabled = false
+# on: windows/yasb uses it for the Noctalia-style workspace pills
+enabled = true
 port = 6123
 
 # Built-in example: Firefox / Zen Picture-in-Picture popups draw their own
