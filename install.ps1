@@ -48,6 +48,9 @@ $windowsPaths = @{
     'zed' = @{ From = '.config\zed'; To = 'AppData\Roaming\Zed' }
 }
 
+# files whose reader ignores symlinks, so they are always copied (rerun after pulling)
+$copyOnly = @('.wslconfig')
+
 function Get-PackageDirs {
     $dirs = @()
     $dirs += Get-ChildItem -Directory (Join-Path $repo 'windows')
@@ -99,7 +102,7 @@ foreach ($pkg in Get-PackageDirs) {
             Write-Host "   backed up $rel -> $(Split-Path $backup -Leaf)" -ForegroundColor Yellow
         }
 
-        if (-not $Copy -and (New-FileLink $target $file.FullName)) {
+        if (-not $Copy -and $copyOnly -notcontains $rel -and (New-FileLink $target $file.FullName)) {
             $linked++
         } else {
             Copy-Item -LiteralPath $file.FullName -Destination $target

@@ -32,6 +32,7 @@ It also includes my wallpapers ([check them out](#wallpapers))
 | `linux/dms` | **Legacy** | DankMaterialShell plugins, hooks, and themes |
 | `windows/leopardwm`, `windows/autohotkey` | **Active** | Niri keybinds on Windows: LeopardWM scrolling tiling plus AutoHotkey launch binds |
 | `windows/yasb` | **Active** | Noctalia-style top bar with LeopardWM workspace pills |
+| `windows/wsl` | **Active** | `.wslconfig`: keeps the WSL distro running so new terminals start warm |
 | `windows/alacritty` | **Active** | Windows overlay that imports `shared/alacritty` and opens WSL |
 | `linux/i3`, `linux/waybar` | **Legacy** | Historical X11 and Wayland status bar configurations |
 
@@ -57,7 +58,7 @@ Packages are GNU Stow packages targeting `$HOME`, grouped by where they apply:
 | :--- | :--- | :--- |
 | `shared/` | fish, bash, git, nvim, zed, lf, btop, fastfetch, alacritty, claude, codex | every Linux host, including WSL |
 | `linux/` | niri, noctalia, gtk, wireplumber, wallpapers, legacy configs | Linux desktops |
-| `windows/` | leopardwm, autohotkey, yasb, alacritty overlay | native Windows, through `install.ps1` |
+| `windows/` | leopardwm, autohotkey, yasb, alacritty overlay, wsl | native Windows, through `install.ps1` |
 
 On NixOS the `dotfiles-setup` service in [nix-config](https://github.com/dotsem/nix-config) clones this repo and stows the right profiles per host.
 
@@ -87,7 +88,7 @@ stow -d <profile> -t ~ -D <package_name>
 
 #### Windows
 
-Native Windows runs LeopardWM, AutoHotkey v2, Yasb and Alacritty (`winget install AmN.yasb` for the bar); the shell is fish inside WSL (NixOS-WSL, host `workWSL` in nix-config).
+Native Windows runs LeopardWM, AutoHotkey v2, Yasb and Alacritty (`winget install AmN.yasb` for the bar); the shell is fish inside WSL (NixOS-WSL, host `weasel` in nix-config).
 
 ```powershell
 git clone https://github.com/dotsem/dotfiles.git $HOME\.dotfiles
@@ -96,7 +97,7 @@ cd $HOME\.dotfiles
 .\install.ps1
 ```
 
-`install.ps1` links `windows/*` plus the Windows-safe shared packages (alacritty, claude, fastfetch, zed) into your user folder; zed goes to `%APPDATA%\Zed`. Without Developer Mode it copies them instead; rerun it after pulling. Anything already in the way is renamed to `*.bak-<timestamp>`.
+`install.ps1` links `windows/*` plus the Windows-safe shared packages (alacritty, claude, fastfetch, zed) into your user folder; zed goes to `%APPDATA%\Zed`. Without Developer Mode it copies them instead; rerun it after pulling. Anything already in the way is renamed to `*.bak-<timestamp>`. `.wslconfig` is always copied, since WSL ignores a symlinked one; run `wsl --shutdown` after it changes.
 
 It also runs `install-fonts.ps1`, which installs JetBrainsMono Nerd Font (Alacritty, Yasb), FiraCode Nerd Font and MesloLGS NF (Zed) for the current user, no admin needed. Downloads are pinned and checked against SHA-256 hashes; skip it with `-NoFonts`.
 
