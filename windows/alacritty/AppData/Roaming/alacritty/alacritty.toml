@@ -1,0 +1,23 @@
+# Windows overlay: %APPDATA%\alacritty\alacritty.toml
+# Pulls in the shared Linux config, then overrides what differs on Windows.
+# Values in this file win over the imported ones.
+[general]
+import = ["~/.config/alacritty/alacritty.toml"]
+
+[terminal.shell]
+# opens the default WSL distro in its login shell (fish, set in nix-config)
+program = "wsl.exe"
+args = ["--cd", "~"]
+
+[env]
+TERM = "xterm-256color"
+
+[font]
+size = 11.0
+normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
+bold = { family = "JetBrainsMono Nerd Font", style = "Bold" }
+italic = { family = "JetBrainsMono Nerd Font", style = "Italic" }
+bold_italic = { family = "JetBrainsMono Nerd Font", style = "Bold Italic" }
+
+[window]
+opacity = 0.8   # niri window-rule for Alacritty
