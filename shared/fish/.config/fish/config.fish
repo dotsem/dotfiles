@@ -64,7 +64,11 @@ if status is-interactive
     abbr --add stash 'git stash -u'
 
     # clipboard
-    abbr --add clipboard 'xsel -ib'
+    if set -q WSL_DISTRO_NAME
+        abbr --add clipboard clip.exe
+    else
+        abbr --add clipboard 'xsel -ib'
+    end
 
     # pnpm
     abbr --add pp pnpm
@@ -88,7 +92,14 @@ if status is-interactive
     end
 
     function cdf
-        cd ~/.dotfiles/$argv[1]/.config/$argv[1]
+        for profile in shared linux
+            if test -d ~/.dotfiles/$profile/$argv[1]
+                cd ~/.dotfiles/$profile/$argv[1]/.config/$argv[1]
+                return
+            end
+        end
+        echo "cdf: no package '$argv[1]' in ~/.dotfiles/{shared,linux}" >&2
+        return 1
     end
 
     function sail
