@@ -1,0 +1,101 @@
+# Yasb (v2.0.x) status bar, laid out like the Noctalia top bar on niri.
+# Workspaces come from LeopardWM's GlazeWM-compatible endpoint
+# ([glazewm_compat] in leopardwm/config.toml).
+watch_stylesheet: true
+watch_config: true
+debug: false
+
+bars:
+  noctalia:
+    enabled: true
+    # one bar per monitor, each showing that monitor's workspaces
+    screens: ["**"]
+    class_name: "yasb-bar"
+    alignment:
+      position: "top"
+      align: "center"
+    blur_effect:
+      enabled: false
+      round_corners: true
+      round_corners_type: "normal"
+      border_color: "None"
+    window_flags:
+      always_on_top: false
+      # reserve space like Noctalia's reserve_space, so LeopardWM tiles below the bar
+      windows_app_bar: true
+      hide_on_fullscreen: true
+    dimensions:
+      width: "100%"
+      height: 40
+    padding:
+      top: 6
+      left: 6
+      bottom: 0
+      right: 6
+    widgets:
+      left: ["control_center", "workspaces", "taskbar"]
+      center: ["media"]
+      right: ["clock", "notifications", "wifi", "bluetooth", "volume", "battery"]
+
+widgets:
+  workspaces:
+    type: "glazewm.workspaces.GlazewmWorkspacesWidget"
+    options:
+      offline_label: "LeopardWM offline"
+      hide_if_offline: false
+      monitor_exclusive: true
+      enable_scroll_switching: true
+
+  control_center:
+    type: "yasb.control_center.ControlCenterWidget"
+    options: {}
+
+  taskbar:
+    type: "yasb.taskbar.TaskbarWidget"
+    options: {}
+
+  media:
+    type: "yasb.media.MediaWidget"
+    options:
+      label: "{title}{s}{artist}"
+      label_alt: "{title}"
+      separator: " - "
+      hide_empty: true
+      max_field_size:
+        label: 30
+        label_alt: 40
+      show_thumbnail: false
+      controls_left: true
+
+  clock:
+    type: "yasb.clock.ClockWidget"
+    options:
+      label: "{%H:%M}"
+      label_alt: "{%a %d %b  %H:%M}"
+
+  notifications:
+    type: "yasb.notifications.NotificationsWidget"
+    options:
+      label: "<span></span> {count}"
+      label_alt: "{count} notifications"
+      hide_empty: true
+
+  wifi:
+    type: "yasb.wifi.WifiWidget"
+    options: {}
+
+  bluetooth:
+    type: "yasb.bluetooth.BluetoothWidget"
+    options: {}
+
+  volume:
+    type: "yasb.volume.VolumeWidget"
+    options:
+      label: "{icon} {level}"
+      label_alt: "{icon} {level}"
+
+  battery:
+    type: "yasb.battery.BatteryWidget"
+    options:
+      label: "{icon} {percent}%"
+      label_alt: "{percent}% | {time_remaining}"
