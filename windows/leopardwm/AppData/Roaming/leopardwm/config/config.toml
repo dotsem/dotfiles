@@ -60,10 +60,10 @@ track_focus_changes = true
 log_level = "info"
 
 # Focus follows mouse (hover to focus)
-# off, unlike niri: scrolling the strip slides another window under a still cursor,
-# the next tiny mouse move focuses it, and Win+R then resizes the wrong window.
-# niri guards this with max-scroll-amount; LeopardWM has no such guard.
-focus_follows_mouse = false
+# Caveat: scrolling the strip slides another window under a still cursor, and the
+# next tiny mouse move focuses it, so Win+R can resize the wrong window. niri guards
+# this with max-scroll-amount; LeopardWM doesn't. Hold focus_lock_modifier to avoid it.
+focus_follows_mouse = true  # niri: focus-follows-mouse
 
 # Keep the PC and display awake while LeopardWM runs
 # keep_awake = false
