@@ -33,7 +33,8 @@ bars:
       bottom: 0
       right: 6
     widgets:
-      left: ["control_center", "workspaces", "taskbar"]
+      # no taskbar widget: the workspace pills already show each workspace's apps
+      left: ["control_center", "workspaces"]
       center: ["media"]
       right: ["clock", "notifications", "wifi", "bluetooth", "volume", "battery"]
 
@@ -45,13 +46,17 @@ widgets:
       hide_if_offline: false
       monitor_exclusive: true
       enable_scroll_switching: true
+      # Noctalia-style: each pill shows its number followed by its apps' icons
+      app_icons:
+        enabled_populated: true
+        enabled_active: true
+        enabled_focused: true
+        size: 16
+        max_icons: 6
+        hide_duplicates: true
 
   control_center:
     type: "yasb.control_center.ControlCenterWidget"
-    options: {}
-
-  taskbar:
-    type: "yasb.taskbar.TaskbarWidget"
     options: {}
 
   media:

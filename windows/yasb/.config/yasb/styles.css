@@ -1,9 +1,12 @@
-/* Noctalia look: floating rounded bar, translucent surface, workspace pills
-   where the focused one widens. Colours follow shared/alacritty/themes/noctalia.toml
-   (Noctalia generates them from the wallpaper, so update both together). */
+/* Noctalia look: floating rounded bar, workspace pills holding the workspace
+   number plus its apps' icons, focused pill in the primary colour.
+   Colours follow shared/alacritty/themes/noctalia.toml (Noctalia generates them
+   from the wallpaper, so update both together). */
 :root {
-    --bg: rgba(236, 234, 223, 0.5);   /* #eceadf at Noctalia's background_opacity 0.5 */
+    /* near-opaque: at Noctalia's 0.5 the cream turns muddy grey over dark wallpapers */
+    --bg: rgba(236, 234, 223, 0.92);
     --surface: #d4d0ba;
+    --surface-hover: #c6c1a6;
     --fg: #1b1a18;
     --muted: #5b5953;
     --primary: #6c6013;
@@ -22,55 +25,70 @@
 .yasb-bar {
     background-color: var(--bg);
     border-radius: 16px;
-    padding: 0 8px;
+    padding: 0 6px;
 }
 
 .container-left,
 .container-center,
 .container-right {
-    margin: 0 4px;
+    margin: 0 2px;
 }
 
+/* every widget is a capsule, like Noctalia's bar groups */
 .widget-container {
-    padding: 0 6px;
-    border-radius: 12px;
-    opacity: 1.0;
-    transition: opacity 80ms;
+    background-color: var(--surface);
+    padding: 0 10px;
+    margin: 0 3px;
+    min-height: 26px;
+    max-height: 26px;
+    border-radius: 13px;
 }
-.widget-container:pressed {
-    opacity: 0.5;
+.widget-container:hover {
+    background-color: var(--surface-hover);
 }
 .label {
     padding: 0 2px;
 }
 
-/* workspaces: niri/Noctalia-style pills */
+/* workspaces: the container is just a row; each pill is its own capsule */
+.glazewm-workspaces .widget-container,
+.glazewm-workspaces .widget-container:hover {
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
+}
 .glazewm-workspaces .ws-btn {
-    min-width: 10px;
-    max-width: 10px;
-    min-height: 10px;
-    max-height: 10px;
-    margin: 0 3px;
-    border-radius: 5px;
-    font-size: 0px;
-    background-color: var(--muted);
-    transition: all 200ms ease-out;
-}
-.glazewm-workspaces .ws-btn.empty {
     background-color: var(--surface);
+    min-height: 26px;
+    max-height: 26px;
+    border-radius: 13px;
+    padding: 0 10px;
+    margin: 0 3px;
+    transition: background-color 150ms ease-out;
 }
-.glazewm-workspaces .ws-btn.active_populated,
-.glazewm-workspaces .ws-btn.active_empty {
-    background-color: var(--fg);
+.glazewm-workspaces .ws-btn .label {
+    font-weight: 700;
+    color: var(--muted);
+    padding: 0;
+}
+.glazewm-workspaces .ws-btn .icon {
+    margin-left: 6px;
+}
+.glazewm-workspaces .ws-btn:hover {
+    background-color: var(--surface-hover);
+}
+/* visible on another monitor */
+.glazewm-workspaces .ws-btn.active_populated .label,
+.glazewm-workspaces .ws-btn.active_empty .label {
+    color: var(--fg);
 }
 .glazewm-workspaces .ws-btn.focused_populated,
 .glazewm-workspaces .ws-btn.focused_empty {
-    min-width: 28px;
-    max-width: 28px;
     background-color: var(--primary);
 }
-.glazewm-workspaces .ws-btn:hover {
-    background-color: var(--primary);
+.glazewm-workspaces .ws-btn.focused_populated .label,
+.glazewm-workspaces .ws-btn.focused_empty .label {
+    color: var(--on-primary);
 }
 .glazewm-workspaces .offline-status {
     color: var(--muted);
@@ -78,7 +96,7 @@
 }
 
 .clock-widget .label {
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .tooltip {
