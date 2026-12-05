@@ -98,6 +98,8 @@ cd $HOME\.dotfiles
 
 `install.ps1` links `windows/*` plus the Windows-safe shared packages (alacritty, claude, fastfetch, zed) into your user folder; zed goes to `%APPDATA%\Zed`. Without Developer Mode it copies them instead; rerun it after pulling. Anything already in the way is renamed to `*.bak-<timestamp>`.
 
+It also runs `install-fonts.ps1`, which installs JetBrainsMono Nerd Font (Alacritty, Yasb), FiraCode Nerd Font and MesloLGS NF (Zed) for the current user, no admin needed. Downloads are pinned and checked against SHA-256 hashes; skip it with `-NoFonts`.
+
 ## Wallpapers
 
 Things I collected across the years. Shout-out to discord & [wallhaven](https://wallhaven.cc/)

@@ -14,7 +14,9 @@
     font-size: 13px;
     font-weight: 500;
     color: var(--fg);
-    font-family: "JetBrainsMono Nerd Font Propo", "Segoe Fluent Icons", "Segoe MDL2 Assets", "Segoe UI";
+    /* yasb renders with GDI by default, which only knows the short legacy name (NFP);
+       the long name is for YASB_FONT_ENGINE=native (DirectWrite) */
+    font-family: "JetBrainsMono NFP", "JetBrainsMono Nerd Font Propo", "Segoe Fluent Icons", "Segoe MDL2 Assets", "Segoe UI";
 }
 
 .yasb-bar {

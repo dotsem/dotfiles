@@ -20,6 +20,9 @@
 .PARAMETER NoAutostart
     Don't create the Startup shortcut for the AutoHotkey binds.
 
+.PARAMETER NoFonts
+    Skip install-fonts.ps1 (JetBrainsMono, FiraCode and MesloLGS NF for the current user).
+
 .EXAMPLE
     .\install.ps1 -WhatIf
     .\install.ps1
@@ -29,7 +32,8 @@
 param(
     [string[]]$Packages,
     [switch]$Copy,
-    [switch]$NoAutostart
+    [switch]$NoAutostart,
+    [switch]$NoFonts
 )
 
 $ErrorActionPreference = 'Stop'
@@ -109,6 +113,11 @@ Write-Host ""
 Write-Host "linked $linked, copied $copied, already up to date $skipped"
 if ($copied -gt 0 -and -not $Copy) {
     Write-Host "Symlinks weren't allowed, so files were copied. Enable Developer Mode to link instead." -ForegroundColor Yellow
+}
+
+if (-not $NoFonts) {
+    Write-Host ""
+    & (Join-Path $repo 'install-fonts.ps1') -WhatIf:$WhatIfPreference
 }
 
 $ahkScript = Join-Path $HOME '.config\autohotkey\niri-binds.ahk'
