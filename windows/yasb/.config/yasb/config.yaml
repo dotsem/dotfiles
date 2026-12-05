@@ -1,4 +1,5 @@
-# Yasb (v2.0.x) status bar, laid out like the Noctalia top bar on niri.
+# Yasb (v2.0.x) status bar: LeopardWM workspace pills, clock, Claude usage, volume.
+# Plain labels only, every popup menu is switched off.
 # Workspaces come from LeopardWM's GlazeWM-compatible endpoint
 # ([glazewm_compat] in leopardwm/config.toml).
 watch_stylesheet: true
@@ -20,7 +21,9 @@ bars:
       round_corners_type: "normal"
       border_color: "None"
     window_flags:
-      always_on_top: false
+      # LeopardWM slides windows across the whole monitor while switching
+      # workspaces; a bar that isn't topmost gets drawn under them
+      always_on_top: true
       # reserve space like Noctalia's reserve_space, so LeopardWM tiles below the bar
       windows_app_bar: true
       hide_on_fullscreen: true
@@ -33,10 +36,9 @@ bars:
       bottom: 0
       right: 6
     widgets:
-      # no taskbar widget: the workspace pills already show each workspace's apps
-      left: ["control_center", "workspaces"]
-      center: ["media"]
-      right: ["clock", "notifications", "wifi", "bluetooth", "volume", "battery"]
+      left: ["workspaces"]
+      center: ["clock"]
+      right: ["claude_usage", "volume"]
 
 widgets:
   workspaces:
@@ -55,52 +57,37 @@ widgets:
         max_icons: 6
         hide_duplicates: true
 
-  control_center:
-    type: "yasb.control_center.ControlCenterWidget"
-    options: {}
-
-  media:
-    type: "yasb.media.MediaWidget"
-    options:
-      label: "{title}{s}{artist}"
-      label_alt: "{title}"
-      separator: " - "
-      hide_empty: true
-      max_field_size:
-        label: 30
-        label_alt: 40
-      show_thumbnail: false
-      controls_left: true
-
   clock:
     type: "yasb.clock.ClockWidget"
     options:
-      label: "{%H:%M}"
-      label_alt: "{%a %d %b  %H:%M}"
+      label: "{%H:%M  ·  %a %d %b}"
+      label_alt: "{%H:%M  ·  %a %d %b}"
+      tooltip: false
+      callbacks:
+        on_left: "do_nothing"
+        on_middle: "do_nothing"
+        on_right: "do_nothing"
 
-  notifications:
-    type: "yasb.notifications.NotificationsWidget"
+  claude_usage:
+    type: "yasb.claude_usage.ClaudeUsageWidget"
     options:
-      label: "<span></span> {count}"
-      label_alt: "{count} notifications"
-      hide_empty: true
-
-  wifi:
-    type: "yasb.wifi.WifiWidget"
-    options: {}
-
-  bluetooth:
-    type: "yasb.bluetooth.BluetoothWidget"
-    options: {}
+      # 5-hour and weekly limits; reads Claude Code's own login, no API key
+      label: "Claude 5h {five_hour}%  7d {seven_day}%"
+      label_alt: "Claude 5h {five_hour}%  7d {seven_day}%"
+      update_interval: 120
+      callbacks:
+        on_left: "do_nothing"
+        on_middle: "do_nothing"
+        on_right: "do_nothing"
 
   volume:
     type: "yasb.volume.VolumeWidget"
     options:
       label: "{icon} {level}"
       label_alt: "{icon} {level}"
-
-  battery:
-    type: "yasb.battery.BatteryWidget"
-    options:
-      label: "{icon} {percent}%"
-      label_alt: "{percent}% | {time_remaining}"
+      tooltip: false
+      callbacks:
+        # click mutes, scroll changes volume; no mixer popup
+        on_left: "toggle_mute"
+        on_middle: "do_nothing"
+        on_right: "do_nothing"
