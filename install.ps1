@@ -37,7 +37,12 @@ $repo = $PSScriptRoot
 
 # shared packages that work on native Windows; the rest only make sense in WSL/Linux.
 # codex is left out: its AGENTS.md is a git symlink, which a Windows checkout turns into a text file.
-$sharedForWindows = @('alacritty', 'claude', 'fastfetch')
+$sharedForWindows = @('alacritty', 'claude', 'fastfetch', 'zed')
+
+# apps that read the same config from a different folder on Windows
+$windowsPaths = @{
+    'zed' = @{ From = '.config\zed'; To = 'AppData\Roaming\Zed' }
+}
 
 function Get-PackageDirs {
     $dirs = @()
@@ -67,6 +72,10 @@ foreach ($pkg in Get-PackageDirs) {
     foreach ($file in Get-ChildItem -LiteralPath $pkg.FullName -Recurse -File -Force) {
         if ($file.Name -eq '.gitignore') { continue }
         $rel = $file.FullName.Substring($pkg.FullName.Length + 1)
+        $remap = $windowsPaths[$pkg.Name]
+        if ($remap -and $rel.StartsWith($remap.From + '\')) {
+            $rel = $remap.To + $rel.Substring($remap.From.Length)
+        }
         $target = Join-Path $HOME $rel
 
         if (Test-LinkedTo $target $file.FullName) { $skipped++; continue }

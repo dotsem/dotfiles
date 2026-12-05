@@ -24,7 +24,7 @@ It also includes my wallpapers ([check them out](#wallpapers))
 | `linux/noctalia` | **Active** | Primary desktop UI shell, launcher, and wallpaper management |
 | `shared/fish` | **Active** | Interactive shell configuration, custom functions, and abbreviations |
 | `shared/alacritty` | **Active** | Primary GPU-accelerated terminal configuration |
-| `linux/zed`, `shared/nvim` | **Active** | Editor settings and preferences |
+| `shared/zed`, `shared/nvim` | **Active** | Editor settings and preferences |
 | `linux/wireplumber` | **Active** | PipeWire audio endpoints and channel configuration |
 | `linux/wallpapers` | **Active** | Curated high-resolution wallpapers deployed to `~/Pictures/wallpapers` |
 | `shared/fastfetch`, `shared/btop` | **Active** | System telemetry and hardware monitoring configurations |
@@ -54,8 +54,8 @@ Packages are GNU Stow packages targeting `$HOME`, grouped by where they apply:
 
 | Profile | Contents | Deployed on |
 | :--- | :--- | :--- |
-| `shared/` | fish, bash, git, nvim, lf, btop, fastfetch, alacritty, claude, codex | every Linux host, including WSL |
-| `linux/` | niri, noctalia, gtk, wireplumber, zed, wallpapers, legacy configs | Linux desktops |
+| `shared/` | fish, bash, git, nvim, zed, lf, btop, fastfetch, alacritty, claude, codex | every Linux host, including WSL |
+| `linux/` | niri, noctalia, gtk, wireplumber, wallpapers, legacy configs | Linux desktops |
 | `windows/` | leopardwm, autohotkey, alacritty overlay | native Windows, through `install.ps1` |
 
 On NixOS the `dotfiles-setup` service in [nix-config](https://github.com/dotsem/nix-config) clones this repo and stows the right profiles per host.
@@ -95,7 +95,7 @@ cd $HOME\.dotfiles
 .\install.ps1
 ```
 
-`install.ps1` links `windows/*` plus the Windows-safe shared packages (alacritty, claude, fastfetch) into your user folder. Without Developer Mode it copies them instead; rerun it after pulling. Anything already in the way is renamed to `*.bak-<timestamp>`.
+`install.ps1` links `windows/*` plus the Windows-safe shared packages (alacritty, claude, fastfetch, zed) into your user folder; zed goes to `%APPDATA%\Zed`. Without Developer Mode it copies them instead; rerun it after pulling. Anything already in the way is renamed to `*.bak-<timestamp>`.
 
 ## Wallpapers
 
