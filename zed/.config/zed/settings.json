@@ -47,7 +47,7 @@
     "line_endings_button": true,
     "active_language_button": true,
     "cursor_position_button": true,
-    "active_encoding_button": true
+    "active_encoding_button": "enabled"
   },
   "diff_view_style": "split",
   "cli_default_open_behavior": "existing_window",
@@ -158,15 +158,15 @@
     "diagnostics": false
   },
   "icon_theme": {
-    "mode": "light",
-    "light": "Zed (Default)",
+    "mode": "dark",
+    "light": "Material Icon Theme",
     "dark": "Material Icon Theme"
   },
   "base_keymap": "VSCode",
   "ui_font_size": 16,
   "buffer_font_size": 15,
   "theme": {
-    "mode": "light",
+    "mode": "dark",
     "light": "One Light",
     "dark": "One Dark Pro"
   }
