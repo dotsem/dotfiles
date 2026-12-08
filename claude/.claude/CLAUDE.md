@@ -28,6 +28,8 @@ Language-specific rules live in `~/.claude/rules/<lang>.md` (docker, flutter, gi
 
 ## Quality
 - QA first: a behavior change ships with its tests in the same change. A bug fix starts with a failing regression test that reproduces it.
+- Test first for new logic (rules, parsers, money, dates, API contracts): write the test, run it and show it fails for the right reason before writing the implementation. When I've asked you to commit, the red test gets its own commit. Skip test-first for layout/styling, prototypes, generated code and config; this overrides stricter TDD skills.
+- Never edit a test to make it pass: no loosened asserts, skips or new mocks. If the test itself is wrong, stop and tell me why.
 - Test what could actually break: logic, edge cases, error paths. No tests that only restate the implementation or assert on mocks.
 - Run only the tests you wrote or the ones affected by the change (single file, package or `-run` filter). Run the full suite only when I ask or before reporting a change as finished across many packages.
 - Report what you ran and the result. If you couldn't run something, say so.
