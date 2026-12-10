@@ -56,7 +56,7 @@ Packages are GNU Stow packages targeting `$HOME`, grouped by where they apply:
 
 | Profile | Contents | Deployed on |
 | :--- | :--- | :--- |
-| `shared/` | fish, bash, git, nvim, zed, lf, btop, fastfetch, alacritty, claude, codex | every Linux host, including WSL |
+| `shared/` | fish, bash, git, nvim, zed, lf, btop, fastfetch, alacritty, claude, codex, t3 | every Linux host, including WSL |
 | `linux/` | niri, noctalia, gtk, wireplumber, wallpapers, legacy configs | Linux desktops |
 | `windows/` | leopardwm, autohotkey, yasb, alacritty overlay, wsl | native Windows, through `install.ps1` |
 
