@@ -1,0 +1,1030 @@
+21:19:40.680: Platform: Wayland
+21:19:40.680: CPU Name: 12th Gen Intel(R) Core(TM) i7-1255U
+21:19:40.680: CPU Speed: 817.909MHz
+21:19:40.680: Physical Cores: 10, Logical Cores: 12
+21:19:40.680: Physical Memory: 31794MB Total, 12502MB Free
+21:19:40.680: Kernel Version: Linux 6.19.9-arch1-1
+21:19:40.680: Distribution: "CachyOS Linux" Unknown
+21:19:40.680: Desktop Environment: niri (niri)
+21:19:40.680: Session Type: wayland
+21:19:40.682: Current Date/Time: 2026-05-05, 21:19:40
+21:19:40.682: Browser Hardware Acceleration: true
+21:19:40.682: Qt Version: 6.11.0 (runtime), 6.11.0 (compiled)
+21:19:40.682: Portable mode: false
+21:19:40.713: OBS 32.1.0 (linux)
+21:19:40.713: ---------------------------------
+21:19:40.713: ---------------------------------
+21:19:40.713: audio settings reset:
+21:19:40.713: 	samples per sec: 48000
+21:19:40.713: 	speakers:        2
+21:19:40.713: 	max buffering:   960 milliseconds
+21:19:40.713: 	buffering type:  dynamically increasing
+21:19:40.715: ---------------------------------
+21:19:40.716: Initializing OpenGL...
+21:19:40.716: Using EGL/Wayland
+21:19:40.757: Initialized EGL 1.5
+21:19:40.770: Loading up OpenGL on adapter Intel Mesa Intel(R) Iris(R) Xe Graphics (ADL GT2)
+21:19:40.770: OpenGL loaded successfully, version 4.6 (Core Profile) Mesa 26.0.3-arch2.2, shading language 4.60
+21:19:40.800: ---------------------------------
+21:19:40.800: video settings reset:
+21:19:40.800: 	base resolution:   1920x1080
+21:19:40.800: 	output resolution: 1280x720
+21:19:40.800: 	downscale filter:  Bicubic
+21:19:40.800: 	fps:               30/1
+21:19:40.800: 	format:            NV12
+21:19:40.800: 	YUV mode:          Rec. 709/Partial
+21:19:40.800: NV12 texture support enabled
+21:19:40.800: P010 texture support not available
+21:19:40.804: Audio monitoring device:
+21:19:40.804: 	name: Default
+21:19:40.804: 	id: default
+21:19:40.806: ---------------------------------
+21:19:40.807: Failed to load 'en-US' text for module: 'decklink-captions.so'
+21:19:40.809: Failed to load 'en-US' text for module: 'decklink-output-ui.so'
+21:19:40.810: A DeckLink iterator could not be created.  The DeckLink drivers may not be installed
+21:19:40.810: Failed to initialize module 'decklink.so'
+21:19:40.917: [pipewire] Available capture sources:
+21:19:40.917: [pipewire]     - Monitor source
+21:19:40.917: [pipewire]     - Window source
+21:19:40.931: v4l2loopback not installed, virtual camera not registered
+21:19:40.980: VAAPI: API version 1.23
+21:19:40.982: FFmpeg VAAPI H264 encoding supported
+21:19:41.452: FFmpeg VAAPI AV1 encoding not supported
+21:19:41.454: FFmpeg VAAPI HEVC encoding supported
+21:19:41.888: [obs-nvenc] NVENC version: 13.0 (compiled) / 13.0 (driver), CUDA driver version: 13.0, AV1 supported: false
+21:19:42.181: [obs-websocket] [obs_module_load] you can haz websockets (Version: 5.7.2 | RPC Version: 1)
+21:19:42.181: [obs-websocket] [obs_module_load] Qt version (compile-time): 6.11.0 | Qt version (run-time): 6.11.0
+21:19:42.181: [obs-websocket] [obs_module_load] Linked ASIO Version: 103600
+21:19:42.186: [obs-websocket] [obs_module_load] Module loaded.
+21:19:42.191: ---------------------------------
+21:19:42.191:   Loaded Modules:
+21:19:42.191:     text-freetype2.so
+21:19:42.191:     rtmp-services.so
+21:19:42.191:     obs-x264.so
+21:19:42.191:     obs-websocket.so
+21:19:42.191:     obs-webrtc.so
+21:19:42.191:     obs-vst.so
+21:19:42.191:     obs-transitions.so
+21:19:42.191:     obs-qsv11.so
+21:19:42.191:     obs-outputs.so
+21:19:42.191:     obs-nvenc.so
+21:19:42.191:     obs-libfdk.so
+21:19:42.191:     obs-filters.so
+21:19:42.191:     obs-ffmpeg.so
+21:19:42.191:     linux-v4l2.so
+21:19:42.191:     linux-pulseaudio.so
+21:19:42.191:     linux-pipewire.so
+21:19:42.191:     linux-jack.so
+21:19:42.191:     linux-capture.so
+21:19:42.191:     linux-alsa.so
+21:19:42.191:     image-source.so
+21:19:42.191:     frontend-tools.so
+21:19:42.191:     decklink-output-ui.so
+21:19:42.191:     decklink-captions.so
+21:19:42.191: ---------------------------------
+21:19:42.191: ---------------------------------
+21:19:42.191: Available Encoders:
+21:19:42.191:   Video Encoders:
+21:19:42.191: 	- ffmpeg_svt_av1 (SVT-AV1)
+21:19:42.191: 	- ffmpeg_aom_av1 (AOM AV1)
+21:19:42.191: 	- ffmpeg_vaapi_tex (FFmpeg VAAPI H.264)
+21:19:42.191: 	- hevc_ffmpeg_vaapi_tex (FFmpeg VAAPI HEVC)
+21:19:42.191: 	- obs_nvenc_h264_tex (NVIDIA NVENC H.264)
+21:19:42.191: 	- obs_nvenc_hevc_tex (NVIDIA NVENC HEVC)
+21:19:42.191: 	- obs_qsv11_v2 (QuickSync H.264)
+21:19:42.191: 	- obs_qsv11_hevc (QuickSync HEVC)
+21:19:42.191: 	- obs_x264 (x264)
+21:19:42.191:   Audio Encoders:
+21:19:42.191: 	- ffmpeg_aac (FFmpeg AAC)
+21:19:42.191: 	- ffmpeg_opus (FFmpeg Opus)
+21:19:42.191: 	- ffmpeg_pcm_s16le (FFmpeg PCM (16-bit))
+21:19:42.191: 	- ffmpeg_pcm_s24le (FFmpeg PCM (24-bit))
+21:19:42.191: 	- ffmpeg_pcm_f32le (FFmpeg PCM (32-bit float))
+21:19:42.191: 	- ffmpeg_alac (FFmpeg ALAC (24-bit))
+21:19:42.191: 	- ffmpeg_flac (FFmpeg FLAC (16-bit))
+21:19:42.191: 	- libfdk_aac (libfdk AAC)
+21:19:42.191: ==== Startup complete ===============================================
+21:19:42.208: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+21:19:42.208: All scene data cleared
+21:19:42.208: ------------------------------------------------
+21:19:42.218: pulse-input: Server name: 'PulseAudio (on PipeWire 1.6.2) 15.0.0'
+21:19:42.219: pulse-input: Audio format: s16le, 48000 Hz, 2 channels
+21:19:42.219: pulse-input: Started recording from 'alsa_output.usb-Conexant_CONEXANT_USB_AUDIO_000000000000-00.analog-stereo.monitor'
+21:19:42.219: [Loaded global audio device]: 'Desktop Audio'
+21:19:42.219: pulse-input: Server name: 'PulseAudio (on PipeWire 1.6.2) 15.0.0'
+21:19:42.220: pulse-input: Audio format: s32le, 48000 Hz, 2 channels
+21:19:42.220: pulse-input: Started recording from 'alsa_input.pci-0000_00_1f.3-platform-skl_hda_dsp_generic.HiFi__Mic1__source'
+21:19:42.220: [Loaded global audio device]: 'Mic/Aux'
+21:19:42.221: v4l2-input: Start capture from /dev/video2
+21:19:42.221: v4l2-input: Unable to open device
+21:19:42.221: v4l2-input: Initialization failed, errno: No such file or directory
+21:19:42.222: pulse-input: Server name: 'PulseAudio (on PipeWire 1.6.2) 15.0.0'
+21:19:42.222: pulse-input: Audio format: s16le, 48000 Hz, 2 channels
+21:19:42.222: pulse-input: Started recording from 'alsa_input.usb-BurrBrown_from_Texas_Instruments_USB_AUDIO_CODEC-00.analog-stereo'
+21:19:42.222: PipeWire initialized
+21:19:42.224: Switched to scene 'Scene'
+21:19:42.224: ------------------------------------------------
+21:19:42.224: Loaded scenes:
+21:19:42.224: - scene 'Scene':
+21:19:42.224:     - source: 'Video Capture Device (PipeWire) (BETA)' (pipewire-camera-source)
+21:19:42.224:     - source: 'Screen Capture (PipeWire)' (pipewire-screen-capture-source)
+21:19:42.224: - scene 'guitar':
+21:19:42.224:     - source: 'Video Capture Device (V4L2)' (v4l2_input)
+21:19:42.224:     - source: 'Audio Input Capture (PulseAudio)' (pulse_input_capture)
+21:19:42.224: ------------------------------------------------
+21:19:42.296: [camera-portal] Successfully accessed cameras
+21:19:42.296: [pipewire] Screencast session created
+21:19:42.319: [pipewire] Asking for monitor and window
+21:19:42.326: [pipewire] Server version: 1.6.2
+21:19:42.326: [pipewire] Library version: 1.6.2
+21:19:42.326: [pipewire] Header version: 1.6.2
+21:19:42.326: [pipewire] Created registry 0x55683ec25070
+21:19:42.327: [camera-portal] Found device v4l2_input.pci-0000_00_14.0-usb-0_7_1.0
+21:19:42.783: adding 21 milliseconds of audio buffering, total audio buffering is now 21 milliseconds (source: Desktop Audio)
+21:19:42.783: 
+21:19:49.010: [pipewire] source selected, setting up screencast
+21:19:49.014: [pipewire] Server version: 1.6.2
+21:19:49.014: [pipewire] Library version: 1.6.2
+21:19:49.014: [pipewire] Header version: 1.6.2
+21:19:49.014: [pipewire] Created stream 0x55683e9c8ff0
+21:19:49.014: [pipewire] Stream 0x55683e9c8ff0 state: "connecting" (error: none)
+21:19:49.014: [pipewire] Playing stream 0x55683e9c8ff0
+21:19:49.015: [pipewire] Stream 0x55683e9c8ff0 state: "paused" (error: none)
+21:19:49.025: [pipewire] Negotiated format:
+21:19:49.025: [pipewire]     Format: 8 (Spa:Enum:VideoFormat:BGRx)
+21:19:49.025: [pipewire]     Modifier: 0x0
+21:19:49.025: [pipewire]     Size: 1920x1080
+21:19:49.025: [pipewire]     Framerate: 0/1
+21:19:49.027: [pipewire] Negotiated format:
+21:19:49.027: [pipewire]     Format: 8 (Spa:Enum:VideoFormat:BGRx)
+21:19:49.027: [pipewire]     Modifier: 0x100000000000008
+21:19:49.027: [pipewire]     Size: 1920x1080
+21:19:49.027: [pipewire]     Framerate: 0/1
+21:19:49.057: [pipewire] Stream 0x55683e9c8ff0 state: "streaming" (error: none)
+21:19:57.170: [camera-portal] Selected format for 'v4l2_input.pci-0000_00_14.0-usb-0_5.2_1.0'
+21:19:57.170: [camera-portal] selected camera 'v4l2_input.pci-0000_00_14.0-usb-0_5.2_1.0'
+21:19:58.964: [camera-portal] selected camera 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:19:58.964: [camera-portal] Updating pixel formats
+21:19:58.964: [camera-portal] Selected format for 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:19:58.964: [camera-portal] streaming camera 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:19:58.965: [pipewire] Created stream 0x55683ed49700
+21:19:58.965: [pipewire] Stream 0x55683ed49700 state: "connecting" (error: none)
+21:19:58.965: [pipewire] Playing stream 0x55683ed49700
+21:19:58.965: [pipewire] Stream 0x55683ed49700 state: "paused" (error: none)
+21:19:58.970: [camera-portal] Updating device v4l2_input.pci-0000_00_14.0-usb-0_7_1.0
+21:19:59.076: [pipewire] Negotiated format:
+21:19:59.076: [pipewire]     Format: 4 (Spa:Enum:VideoFormat:YUY2)
+21:19:59.076: [pipewire]     Size: 1280x720
+21:19:59.076: [pipewire]     Framerate: 10/1
+21:19:59.077: [pipewire] Stream 0x55683ed49700 state: "streaming" (error: none)
+21:20:07.803: v4l2-input: Device /dev/video2 reconnected
+21:20:07.804: v4l2-input: Start capture from /dev/video2
+21:20:07.806: v4l2-input: Input: 0
+21:20:07.831: v4l2-input: Resolution: 640x480
+21:20:07.831: v4l2-input: Pixelformat: YUYV
+21:20:07.831: v4l2-input: Linesize: 1280 Bytes
+21:20:07.831: v4l2-input: Framerate: 30.00 fps
+21:20:07.831: v4l2-input: /dev/video2: select timeout set to 166666 (5x frame periods)
+21:20:08.001: v4l2-input: /dev/video2: select timed out
+21:20:08.001: v4l2-input: /dev/video2: failed to log status
+21:20:09.182: [camera-portal] Found device v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0
+21:20:09.182: [camera-portal] Selected format for 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:20:09.182: [camera-portal] selected camera 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:20:09.182: [camera-portal] Updating pixel formats
+21:20:09.182: [camera-portal] Selected format for 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:20:11.829: [camera-portal] selected camera 'v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0'
+21:20:11.829: [camera-portal] Updating pixel formats
+21:20:11.829: [camera-portal] Selected format for 'v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0'
+21:20:11.829: [pipewire] Stream 0x55683ed49700 state: "paused" (error: none)
+21:20:11.829: [pipewire] Stream 0x55683ed49700 state: "unconnected" (error: none)
+21:20:11.830: [camera-portal] streaming camera 'v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0'
+21:20:11.830: [pipewire] Created stream 0x55683ed49700
+21:20:11.830: [pipewire] Stream 0x55683ed49700 state: "connecting" (error: none)
+21:20:11.830: [pipewire] Playing stream 0x55683ed49700
+21:20:11.830: [pipewire] Renegotiating stream
+21:20:11.831: [camera-portal] Selected format for 'v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0'
+21:20:11.832: [pipewire] Renegotiating stream
+21:20:11.832: [pipewire] Renegotiating stream
+21:20:11.832: [pipewire] Renegotiating stream
+21:20:11.837: [pipewire] Stream 0x55683ed49700 state: "paused" (error: none)
+21:20:11.837: [camera-portal] Updating device v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0
+21:20:11.891: [pipewire] Stream 0x55683ed49700 state: "error" (error: error set output format: -16 (Device or resource busy))
+21:20:11.891: [pipewire] Error id:6 seq:66 res:-32 (Broken pipe): error set output format: -16 (Device or resource busy)
+21:20:17.356: [camera-portal] selected camera 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:20:17.356: [camera-portal] Updating pixel formats
+21:20:17.356: [camera-portal] Selected format for 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:20:17.356: [pipewire] Stream 0x55683ed49700 state: "unconnected" (error: none)
+21:20:17.356: [camera-portal] streaming camera 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:20:17.356: [pipewire] Created stream 0x55683ed49700
+21:20:17.356: [pipewire] Stream 0x55683ed49700 state: "connecting" (error: none)
+21:20:17.356: [pipewire] Playing stream 0x55683ed49700
+21:20:17.357: [pipewire] Renegotiating stream
+21:20:17.357: [pipewire] Stream 0x55683ed49700 state: "paused" (error: none)
+21:20:17.359: [pipewire] Renegotiating stream
+21:20:17.370: [camera-portal] Updating device v4l2_input.pci-0000_00_14.0-usb-0_7_1.0
+21:20:17.468: [pipewire] Negotiated format:
+21:20:17.468: [pipewire]     Format: 4 (Spa:Enum:VideoFormat:YUY2)
+21:20:17.468: [pipewire]     Size: 640x480
+21:20:17.468: [pipewire]     Framerate: 30/1
+21:20:17.469: [pipewire] Stream 0x55683ed49700 state: "streaming" (error: none)
+21:20:18.564: [camera-portal] selected camera 'v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0'
+21:20:18.564: [camera-portal] Updating pixel formats
+21:20:18.564: [camera-portal] Selected format for 'v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0'
+21:20:18.564: [pipewire] Stream 0x55683ed49700 state: "paused" (error: none)
+21:20:18.564: [pipewire] Stream 0x55683ed49700 state: "unconnected" (error: none)
+21:20:18.564: [camera-portal] streaming camera 'v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0'
+21:20:18.564: [pipewire] Created stream 0x55683ed49700
+21:20:18.565: [pipewire] Stream 0x55683ed49700 state: "connecting" (error: none)
+21:20:18.565: [pipewire] Playing stream 0x55683ed49700
+21:20:18.565: [pipewire] Renegotiating stream
+21:20:18.570: [camera-portal] Updating device v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0
+21:20:18.571: [pipewire] Stream 0x55683ed49700 state: "paused" (error: none)
+21:20:18.622: [pipewire] Stream 0x55683ed49700 state: "error" (error: error set output format: -16 (Device or resource busy))
+21:20:18.622: [pipewire] Error id:6 seq:117 res:-32 (Broken pipe): error set output format: -16 (Device or resource busy)
+21:20:21.110: [camera-portal] Selected format for 'v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0'
+21:20:21.110: [pipewire] Renegotiating stream
+21:20:21.137: [camera-portal] Updating device v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0
+21:20:23.928: [camera-portal] Selected format for 'v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0'
+21:20:23.928: [pipewire] Renegotiating stream
+21:20:23.937: [camera-portal] Updating device v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0
+21:20:26.107: [pipewire] Renegotiating stream
+21:20:26.137: [camera-portal] Updating device v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0
+21:20:27.697: [pipewire] Renegotiating stream
+21:20:27.704: [camera-portal] Updating device v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0
+21:20:29.692: [camera-portal] Selected format for 'v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0'
+21:20:29.692: [pipewire] Renegotiating stream
+21:20:29.704: [camera-portal] Updating device v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0
+21:20:33.315: [camera-portal] selected camera 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:20:33.315: [camera-portal] Updating pixel formats
+21:20:33.315: [camera-portal] Selected format for 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:20:33.315: [pipewire] Stream 0x55683ed49700 state: "unconnected" (error: none)
+21:20:33.315: [camera-portal] streaming camera 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:20:33.315: [pipewire] Created stream 0x55683ed49700
+21:20:33.315: [pipewire] Stream 0x55683ed49700 state: "connecting" (error: none)
+21:20:33.315: [pipewire] Playing stream 0x55683ed49700
+21:20:33.316: [pipewire] Renegotiating stream
+21:20:33.316: [pipewire] Stream 0x55683ed49700 state: "paused" (error: none)
+21:20:33.337: [camera-portal] Updating device v4l2_input.pci-0000_00_14.0-usb-0_7_1.0
+21:20:33.423: [pipewire] Negotiated format:
+21:20:33.423: [pipewire]     Format: 4 (Spa:Enum:VideoFormat:YUY2)
+21:20:33.423: [pipewire]     Size: 640x480
+21:20:33.423: [pipewire]     Framerate: 30/1
+21:20:33.424: [pipewire] Stream 0x55683ed49700 state: "streaming" (error: none)
+21:20:36.083: v4l2-input: /dev/video2: failed to dequeue buffer
+21:20:36.083: v4l2-input: /dev/video2: Stopped capture after 836 frames
+21:20:36.083: v4l2-helpers: unable to stop stream
+21:20:36.189: v4l2-input: Device /dev/video2 disconnected
+21:20:36.189: [pipewire-camera] Removed device v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0
+21:20:36.190: [camera-portal] Selected format for 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:20:36.190: [camera-portal] selected camera 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:20:36.190: [camera-portal] Updating pixel formats
+21:20:36.190: [camera-portal] Selected format for 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:20:56.996: [camera-portal] Selected format for 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:20:56.996: [camera-portal] selected camera 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:20:56.996: [camera-portal] Updating pixel formats
+21:20:56.996: [camera-portal] Selected format for 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:22:32.315: User switched to scene 'guitar'
+21:22:32.671: [pipewire] Stream 0x55683ed49700 state: "paused" (error: none)
+21:22:32.671: [pipewire] Stream 0x55683e9c8ff0 state: "paused" (error: none)
+21:22:33.837: User switched to scene 'Scene'
+21:22:33.844: [pipewire] Stream 0x55683e9c8ff0 state: "streaming" (error: none)
+21:22:33.847: [pipewire] Negotiated format:
+21:22:33.847: [pipewire]     Format: 4 (Spa:Enum:VideoFormat:YUY2)
+21:22:33.847: [pipewire]     Size: 640x480
+21:22:33.847: [pipewire]     Framerate: 30/1
+21:22:33.848: [pipewire] Stream 0x55683ed49700 state: "streaming" (error: none)
+21:23:12.716: [camera-portal] Found device v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0
+21:23:14.112: [camera-portal] Selected format for 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:23:14.112: [camera-portal] selected camera 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:23:14.112: [camera-portal] Updating pixel formats
+21:23:14.112: [camera-portal] Selected format for 'v4l2_input.pci-0000_00_14.0-usb-0_7_1.0'
+21:23:15.647: [camera-portal] selected camera 'v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0'
+21:23:15.647: [camera-portal] Updating pixel formats
+21:23:15.647: [camera-portal] Selected format for 'v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0'
+21:23:15.647: [pipewire] Stream 0x55683ed49700 state: "paused" (error: none)
+21:23:15.647: [pipewire] Stream 0x55683ed49700 state: "unconnected" (error: none)
+21:23:15.647: [camera-portal] streaming camera 'v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0'
+21:23:15.647: [pipewire] Created stream 0x55683ed49700
+21:23:15.648: [pipewire] Stream 0x55683ed49700 state: "connecting" (error: none)
+21:23:15.648: [pipewire] Playing stream 0x55683ed49700
+21:23:15.648: [pipewire] Renegotiating stream
+21:23:15.654: [pipewire] Stream 0x55683ed49700 state: "paused" (error: none)
+21:23:15.670: [camera-portal] Updating device v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0
+21:23:15.716: [pipewire] Negotiated format:
+21:23:15.716: [pipewire]     Format: 4 (Spa:Enum:VideoFormat:YUY2)
+21:23:15.716: [pipewire]     Size: 640x480
+21:23:15.716: [pipewire]     Framerate: 30/1
+21:23:15.717: [pipewire] Stream 0x55683ed49700 state: "streaming" (error: none)
+21:24:54.785: User Removed source 'Screen Capture (PipeWire)' (pipewire-screen-capture-source) from scene 'Scene'
+21:24:54.785: [pipewire] Stream 0x55683e9c8ff0 state: "paused" (error: none)
+21:24:54.785: [pipewire] Stream 0x55683e9c8ff0 state: "unconnected" (error: none)
+21:25:00.311: PipeWire initialized
+21:25:00.313: User added source 'Screen Capture (PipeWire)' (pipewire-screen-capture-source) to scene 'Scene'
+21:25:00.322: [pipewire] Screencast session created
+21:25:00.325: [pipewire] Asking for monitor and window
+21:25:06.058: [pipewire] source selected, setting up screencast
+21:25:06.064: [pipewire] Server version: 1.6.2
+21:25:06.064: [pipewire] Library version: 1.6.2
+21:25:06.064: [pipewire] Header version: 1.6.2
+21:25:06.064: [pipewire] Created stream 0x55683d9f5ea0
+21:25:06.064: [pipewire] Stream 0x55683d9f5ea0 state: "connecting" (error: none)
+21:25:06.064: [pipewire] Playing stream 0x55683d9f5ea0
+21:25:06.065: [pipewire] Stream 0x55683d9f5ea0 state: "paused" (error: none)
+21:25:06.068: [pipewire] Negotiated format:
+21:25:06.068: [pipewire]     Format: 8 (Spa:Enum:VideoFormat:BGRx)
+21:25:06.068: [pipewire]     Modifier: 0x0
+21:25:06.068: [pipewire]     Size: 1920x1080
+21:25:06.068: [pipewire]     Framerate: 0/1
+21:25:06.070: [pipewire] Negotiated format:
+21:25:06.070: [pipewire]     Format: 8 (Spa:Enum:VideoFormat:BGRx)
+21:25:06.070: [pipewire]     Modifier: 0x100000000000008
+21:25:06.070: [pipewire]     Size: 1920x1080
+21:25:06.070: [pipewire]     Framerate: 0/1
+21:25:06.092: [pipewire] Stream 0x55683d9f5ea0 state: "streaming" (error: none)
+21:25:29.095: pulse-input: Stopped recording from 'alsa_input.usb-Conexant_CONEXANT_USB_AUDIO_000000000000-00.analog-stereo'
+21:25:29.097: pulse-input: Got 13873 packets with 16647600 frames
+21:25:29.097: pulse-input: Server name: 'PulseAudio (on PipeWire 1.6.2) 15.0.0'
+21:25:29.097: pulse-input: Audio format: s16le, 48000 Hz, 2 channels
+21:25:29.097: pulse-input: Started recording from 'alsa_input.usb-Conexant_CONEXANT_USB_AUDIO_000000000000-00.analog-stereo'
+21:26:07.296: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+21:26:07.413: [obs-nvenc: 'simple_video_stream'] settings:
+21:26:07.413: 	codec:        H264
+21:26:07.413: 	rate_control: CBR
+21:26:07.413: 	bitrate:      6000
+21:26:07.413: 	keyint:       250
+21:26:07.413: 	preset:       p5
+21:26:07.413: 	tuning:       hq
+21:26:07.413: 	multipass:    qres
+21:26:07.413: 	profile:      high
+21:26:07.413: 	width:        1280
+21:26:07.413: 	height:       720
+21:26:07.413: 	b-frames:     2
+21:26:07.413: 	b-ref-mode:   0
+21:26:07.413: 	lookahead:    true (8 frames)
+21:26:07.413: 	aq:           true
+21:26:07.413: 
+21:26:07.442: libfdk_aac encoder created
+21:26:07.442: libfdk_aac bitrate: 160, channels: 2
+21:26:07.461: ==== Recording Start ===============================================
+21:26:07.461: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-05-05 21-26-07.mp4'...
+21:26:15.906: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+21:26:15.911: [mp4 muxer: 'simple_file_output'] Number of fragments: 1
+21:26:15.911: [mp4 muxer: 'simple_file_output'] Full moov size: 5 KiB
+21:26:15.911: [mp4 muxer: 'simple_file_output'] Final mdat size: 5920 KiB
+21:26:15.911: Output 'simple_file_output': stopping
+21:26:15.911: Output 'simple_file_output': Total frames output: 238
+21:26:15.911: Output 'simple_file_output': Total drawn frames: 254
+21:26:15.913: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+21:26:15.914: [mp4 output: 'simple_file_output'] File output complete. Finalization took 8 ms.
+21:26:15.914: ==== Recording Stop ================================================
+21:26:16.013: libfdk_aac encoder destroyed
+21:26:17.799: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+21:26:17.913: [obs-nvenc: 'simple_video_stream'] settings:
+21:26:17.913: 	codec:        H264
+21:26:17.913: 	rate_control: CBR
+21:26:17.913: 	bitrate:      6000
+21:26:17.913: 	keyint:       250
+21:26:17.913: 	preset:       p5
+21:26:17.913: 	tuning:       hq
+21:26:17.913: 	multipass:    qres
+21:26:17.913: 	profile:      high
+21:26:17.913: 	width:        1280
+21:26:17.913: 	height:       720
+21:26:17.913: 	b-frames:     2
+21:26:17.913: 	b-ref-mode:   0
+21:26:17.913: 	lookahead:    true (8 frames)
+21:26:17.913: 	aq:           true
+21:26:17.913: 
+21:26:17.941: libfdk_aac encoder created
+21:26:17.941: libfdk_aac bitrate: 160, channels: 2
+21:26:17.942: ==== Recording Start ===============================================
+21:26:17.942: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-05-05 21-26-17.mp4'...
+21:26:41.872: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+21:26:41.873: [mp4 muxer: 'simple_file_output'] Number of fragments: 3
+21:26:41.873: [mp4 muxer: 'simple_file_output'] Full moov size: 13 KiB
+21:26:41.873: [mp4 muxer: 'simple_file_output'] Final mdat size: 17557 KiB
+21:26:41.873: Output 'simple_file_output': stopping
+21:26:41.873: Output 'simple_file_output': Total frames output: 702
+21:26:41.873: Output 'simple_file_output': Total drawn frames: 718
+21:26:41.873: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+21:26:41.874: ==== Recording Stop ================================================
+21:26:41.875: [mp4 output: 'simple_file_output'] File output complete. Finalization took 3 ms.
+21:26:41.973: libfdk_aac encoder destroyed
+21:26:43.819: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+21:26:43.931: [obs-nvenc: 'simple_video_stream'] settings:
+21:26:43.931: 	codec:        H264
+21:26:43.931: 	rate_control: CBR
+21:26:43.931: 	bitrate:      6000
+21:26:43.931: 	keyint:       250
+21:26:43.931: 	preset:       p5
+21:26:43.931: 	tuning:       hq
+21:26:43.931: 	multipass:    qres
+21:26:43.931: 	profile:      high
+21:26:43.931: 	width:        1280
+21:26:43.931: 	height:       720
+21:26:43.931: 	b-frames:     2
+21:26:43.931: 	b-ref-mode:   0
+21:26:43.931: 	lookahead:    true (8 frames)
+21:26:43.931: 	aq:           true
+21:26:43.931: 
+21:26:43.956: libfdk_aac encoder created
+21:26:43.956: libfdk_aac bitrate: 160, channels: 2
+21:26:43.957: ==== Recording Start ===============================================
+21:26:43.957: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-05-05 21-26-43.mp4'...
+21:26:52.539: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+21:26:52.541: [mp4 muxer: 'simple_file_output'] Number of fragments: 1
+21:26:52.541: [mp4 muxer: 'simple_file_output'] Full moov size: 5 KiB
+21:26:52.541: [mp4 muxer: 'simple_file_output'] Final mdat size: 6020 KiB
+21:26:52.541: Output 'simple_file_output': stopping
+21:26:52.541: Output 'simple_file_output': Total frames output: 242
+21:26:52.541: Output 'simple_file_output': Total drawn frames: 258
+21:26:52.541: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+21:26:52.541: ==== Recording Stop ================================================
+21:26:52.543: [mp4 output: 'simple_file_output'] File output complete. Finalization took 4 ms.
+21:26:52.646: libfdk_aac encoder destroyed
+21:26:53.376: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+21:26:53.468: [obs-nvenc: 'simple_video_stream'] settings:
+21:26:53.468: 	codec:        H264
+21:26:53.468: 	rate_control: CBR
+21:26:53.468: 	bitrate:      6000
+21:26:53.468: 	keyint:       250
+21:26:53.468: 	preset:       p5
+21:26:53.468: 	tuning:       hq
+21:26:53.468: 	multipass:    qres
+21:26:53.468: 	profile:      high
+21:26:53.468: 	width:        1280
+21:26:53.468: 	height:       720
+21:26:53.468: 	b-frames:     2
+21:26:53.468: 	b-ref-mode:   0
+21:26:53.468: 	lookahead:    true (8 frames)
+21:26:53.468: 	aq:           true
+21:26:53.468: 
+21:26:53.494: libfdk_aac encoder created
+21:26:53.494: libfdk_aac bitrate: 160, channels: 2
+21:26:53.495: ==== Recording Start ===============================================
+21:26:53.495: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-05-05 21-26-53.mp4'...
+21:27:51.839: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+21:27:51.843: [mp4 muxer: 'simple_file_output'] Number of fragments: 7
+21:27:51.845: [mp4 muxer: 'simple_file_output'] Full moov size: 32 KiB
+21:27:51.845: [mp4 muxer: 'simple_file_output'] Final mdat size: 43465 KiB
+21:27:51.845: Output 'simple_file_output': stopping
+21:27:51.845: Output 'simple_file_output': Total frames output: 1735
+21:27:51.845: Output 'simple_file_output': Total drawn frames: 1751
+21:27:51.845: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+21:27:51.845: ==== Recording Stop ================================================
+21:27:51.846: [mp4 output: 'simple_file_output'] File output complete. Finalization took 7 ms.
+21:27:51.953: libfdk_aac encoder destroyed
+21:27:54.484: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+21:27:54.603: [obs-nvenc: 'simple_video_stream'] settings:
+21:27:54.603: 	codec:        H264
+21:27:54.603: 	rate_control: CBR
+21:27:54.603: 	bitrate:      6000
+21:27:54.603: 	keyint:       250
+21:27:54.603: 	preset:       p5
+21:27:54.603: 	tuning:       hq
+21:27:54.603: 	multipass:    qres
+21:27:54.603: 	profile:      high
+21:27:54.603: 	width:        1280
+21:27:54.603: 	height:       720
+21:27:54.603: 	b-frames:     2
+21:27:54.603: 	b-ref-mode:   0
+21:27:54.603: 	lookahead:    true (8 frames)
+21:27:54.603: 	aq:           true
+21:27:54.603: 
+21:27:54.636: libfdk_aac encoder created
+21:27:54.636: libfdk_aac bitrate: 160, channels: 2
+21:27:54.637: ==== Recording Start ===============================================
+21:27:54.637: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-05-05 21-27-54.mp4'...
+21:29:13.322: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+21:29:13.324: [mp4 muxer: 'simple_file_output'] Number of fragments: 10
+21:29:13.325: [mp4 muxer: 'simple_file_output'] Full moov size: 43 KiB
+21:29:13.325: [mp4 muxer: 'simple_file_output'] Final mdat size: 58790 KiB
+21:29:13.325: Output 'simple_file_output': stopping
+21:29:13.325: Output 'simple_file_output': Total frames output: 2346
+21:29:13.325: Output 'simple_file_output': Total drawn frames: 2361
+21:29:13.325: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+21:29:13.326: [mp4 output: 'simple_file_output'] File output complete. Finalization took 4 ms.
+21:29:13.327: ==== Recording Stop ================================================
+21:29:13.461: libfdk_aac encoder destroyed
+21:31:23.352: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+21:31:23.469: [obs-nvenc: 'simple_video_stream'] settings:
+21:31:23.469: 	codec:        H264
+21:31:23.469: 	rate_control: CBR
+21:31:23.469: 	bitrate:      6000
+21:31:23.469: 	keyint:       250
+21:31:23.469: 	preset:       p5
+21:31:23.469: 	tuning:       hq
+21:31:23.469: 	multipass:    qres
+21:31:23.469: 	profile:      high
+21:31:23.469: 	width:        1280
+21:31:23.469: 	height:       720
+21:31:23.469: 	b-frames:     2
+21:31:23.469: 	b-ref-mode:   0
+21:31:23.469: 	lookahead:    true (8 frames)
+21:31:23.469: 	aq:           true
+21:31:23.469: 
+21:31:23.496: libfdk_aac encoder created
+21:31:23.496: libfdk_aac bitrate: 160, channels: 2
+21:31:23.497: ==== Recording Start ===============================================
+21:31:23.497: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-05-05 21-31-23.mp4'...
+21:36:17.875: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+21:36:17.877: [mp4 muxer: 'simple_file_output'] Number of fragments: 36
+21:36:17.880: [mp4 muxer: 'simple_file_output'] Full moov size: 152 KiB
+21:36:17.880: [mp4 muxer: 'simple_file_output'] Final mdat size: 221061 KiB
+21:36:17.880: Output 'simple_file_output': stopping
+21:36:17.880: Output 'simple_file_output': Total frames output: 8816
+21:36:17.880: Output 'simple_file_output': Total drawn frames: 8832
+21:36:17.881: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+21:36:17.881: [mp4 output: 'simple_file_output'] File output complete. Finalization took 5 ms.
+21:36:17.881: ==== Recording Stop ================================================
+21:36:18.014: libfdk_aac encoder destroyed
+21:36:45.080: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+21:36:45.194: [obs-nvenc: 'simple_video_stream'] settings:
+21:36:45.194: 	codec:        H264
+21:36:45.194: 	rate_control: CBR
+21:36:45.194: 	bitrate:      6000
+21:36:45.194: 	keyint:       250
+21:36:45.194: 	preset:       p5
+21:36:45.194: 	tuning:       hq
+21:36:45.194: 	multipass:    qres
+21:36:45.194: 	profile:      high
+21:36:45.194: 	width:        1280
+21:36:45.194: 	height:       720
+21:36:45.194: 	b-frames:     2
+21:36:45.194: 	b-ref-mode:   0
+21:36:45.194: 	lookahead:    true (8 frames)
+21:36:45.194: 	aq:           true
+21:36:45.194: 
+21:36:45.219: libfdk_aac encoder created
+21:36:45.219: libfdk_aac bitrate: 160, channels: 2
+21:36:45.219: ==== Recording Start ===============================================
+21:36:45.219: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-05-05 21-36-44.mp4'...
+21:39:13.599: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+21:39:13.600: [mp4 muxer: 'simple_file_output'] Number of fragments: 18
+21:39:13.601: [mp4 muxer: 'simple_file_output'] Full moov size: 74 KiB
+21:39:13.601: [mp4 muxer: 'simple_file_output'] Final mdat size: 111208 KiB
+21:39:13.601: Output 'simple_file_output': stopping
+21:39:13.601: Output 'simple_file_output': Total frames output: 4436
+21:39:13.601: Output 'simple_file_output': Total drawn frames: 4451
+21:39:13.601: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+21:39:13.601: ==== Recording Stop ================================================
+21:39:13.601: [mp4 output: 'simple_file_output'] File output complete. Finalization took 2 ms.
+21:39:13.711: libfdk_aac encoder destroyed
+21:39:32.163: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+21:39:32.277: [obs-nvenc: 'simple_video_stream'] settings:
+21:39:32.277: 	codec:        H264
+21:39:32.277: 	rate_control: CBR
+21:39:32.277: 	bitrate:      6000
+21:39:32.277: 	keyint:       250
+21:39:32.277: 	preset:       p5
+21:39:32.277: 	tuning:       hq
+21:39:32.277: 	multipass:    qres
+21:39:32.277: 	profile:      high
+21:39:32.277: 	width:        1280
+21:39:32.277: 	height:       720
+21:39:32.277: 	b-frames:     2
+21:39:32.277: 	b-ref-mode:   0
+21:39:32.277: 	lookahead:    true (8 frames)
+21:39:32.277: 	aq:           true
+21:39:32.277: 
+21:39:32.301: libfdk_aac encoder created
+21:39:32.301: libfdk_aac bitrate: 160, channels: 2
+21:39:32.301: ==== Recording Start ===============================================
+21:39:32.301: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-05-05 21-39-32.mp4'...
+21:42:34.072: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+21:42:34.073: [mp4 muxer: 'simple_file_output'] Number of fragments: 22
+21:42:34.074: [mp4 muxer: 'simple_file_output'] Full moov size: 96 KiB
+21:42:34.074: [mp4 muxer: 'simple_file_output'] Final mdat size: 136339 KiB
+21:42:34.074: Output 'simple_file_output': stopping
+21:42:34.074: Output 'simple_file_output': Total frames output: 5438
+21:42:34.074: Output 'simple_file_output': Total drawn frames: 5454
+21:42:34.074: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+21:42:34.074: ==== Recording Stop ================================================
+21:42:34.075: [mp4 output: 'simple_file_output'] File output complete. Finalization took 2 ms.
+21:42:34.174: libfdk_aac encoder destroyed
+21:43:52.038: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+21:43:52.153: [obs-nvenc: 'simple_video_stream'] settings:
+21:43:52.153: 	codec:        H264
+21:43:52.153: 	rate_control: CBR
+21:43:52.153: 	bitrate:      6000
+21:43:52.153: 	keyint:       250
+21:43:52.153: 	preset:       p5
+21:43:52.153: 	tuning:       hq
+21:43:52.153: 	multipass:    qres
+21:43:52.153: 	profile:      high
+21:43:52.153: 	width:        1280
+21:43:52.153: 	height:       720
+21:43:52.153: 	b-frames:     2
+21:43:52.153: 	b-ref-mode:   0
+21:43:52.153: 	lookahead:    true (8 frames)
+21:43:52.153: 	aq:           true
+21:43:52.153: 
+21:43:52.178: libfdk_aac encoder created
+21:43:52.178: libfdk_aac bitrate: 160, channels: 2
+21:43:52.179: ==== Recording Start ===============================================
+21:43:52.179: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-05-05 21-43-51.mp4'...
+21:48:54.399: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+21:48:54.399: [mp4 muxer: 'simple_file_output'] Number of fragments: 37
+21:48:54.400: [mp4 muxer: 'simple_file_output'] Full moov size: 162 KiB
+21:48:54.400: [mp4 muxer: 'simple_file_output'] Final mdat size: 226955 KiB
+21:48:54.400: Output 'simple_file_output': stopping
+21:48:54.400: Output 'simple_file_output': Total frames output: 9051
+21:48:54.400: Output 'simple_file_output': Total drawn frames: 9066
+21:48:54.401: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+21:48:54.401: [mp4 output: 'simple_file_output'] File output complete. Finalization took 1 ms.
+21:48:54.401: ==== Recording Stop ================================================
+21:48:54.511: libfdk_aac encoder destroyed
+21:50:42.534: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+21:50:42.649: [obs-nvenc: 'simple_video_stream'] settings:
+21:50:42.649: 	codec:        H264
+21:50:42.649: 	rate_control: CBR
+21:50:42.649: 	bitrate:      6000
+21:50:42.649: 	keyint:       250
+21:50:42.649: 	preset:       p5
+21:50:42.649: 	tuning:       hq
+21:50:42.649: 	multipass:    qres
+21:50:42.649: 	profile:      high
+21:50:42.649: 	width:        1280
+21:50:42.649: 	height:       720
+21:50:42.649: 	b-frames:     2
+21:50:42.649: 	b-ref-mode:   0
+21:50:42.649: 	lookahead:    true (8 frames)
+21:50:42.649: 	aq:           true
+21:50:42.649: 
+21:50:42.675: libfdk_aac encoder created
+21:50:42.675: libfdk_aac bitrate: 160, channels: 2
+21:50:42.676: ==== Recording Start ===============================================
+21:50:42.676: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-05-05 21-50-42.mp4'...
+21:53:35.072: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+21:53:35.075: [mp4 muxer: 'simple_file_output'] Number of fragments: 21
+21:53:35.076: [mp4 muxer: 'simple_file_output'] Full moov size: 93 KiB
+21:53:35.076: [mp4 muxer: 'simple_file_output'] Final mdat size: 129266 KiB
+21:53:35.076: Output 'simple_file_output': stopping
+21:53:35.076: Output 'simple_file_output': Total frames output: 5156
+21:53:35.076: Output 'simple_file_output': Total drawn frames: 5172
+21:53:35.076: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+21:53:35.076: [mp4 output: 'simple_file_output'] File output complete. Finalization took 4 ms.
+21:53:35.077: ==== Recording Stop ================================================
+21:53:35.174: libfdk_aac encoder destroyed
+21:53:44.638: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+21:53:44.755: [obs-nvenc: 'simple_video_stream'] settings:
+21:53:44.755: 	codec:        H264
+21:53:44.755: 	rate_control: CBR
+21:53:44.755: 	bitrate:      6000
+21:53:44.755: 	keyint:       250
+21:53:44.755: 	preset:       p5
+21:53:44.755: 	tuning:       hq
+21:53:44.755: 	multipass:    qres
+21:53:44.755: 	profile:      high
+21:53:44.755: 	width:        1280
+21:53:44.755: 	height:       720
+21:53:44.755: 	b-frames:     2
+21:53:44.755: 	b-ref-mode:   0
+21:53:44.755: 	lookahead:    true (8 frames)
+21:53:44.755: 	aq:           true
+21:53:44.755: 
+21:53:44.781: libfdk_aac encoder created
+21:53:44.781: libfdk_aac bitrate: 160, channels: 2
+21:53:44.781: ==== Recording Start ===============================================
+21:53:44.782: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-05-05 21-53-44.mp4'...
+21:53:58.572: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+21:53:58.573: [mp4 muxer: 'simple_file_output'] Number of fragments: 2
+21:53:58.573: [mp4 muxer: 'simple_file_output'] Full moov size: 8 KiB
+21:53:58.573: [mp4 muxer: 'simple_file_output'] Final mdat size: 9933 KiB
+21:53:58.573: Output 'simple_file_output': stopping
+21:53:58.573: Output 'simple_file_output': Total frames output: 398
+21:53:58.573: Output 'simple_file_output': Total drawn frames: 414
+21:53:58.573: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+21:53:58.574: ==== Recording Stop ================================================
+21:53:58.575: [mp4 output: 'simple_file_output'] File output complete. Finalization took 2 ms.
+21:53:58.680: libfdk_aac encoder destroyed
+21:53:59.214: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+21:53:59.315: [obs-nvenc: 'simple_video_stream'] settings:
+21:53:59.315: 	codec:        H264
+21:53:59.315: 	rate_control: CBR
+21:53:59.315: 	bitrate:      6000
+21:53:59.315: 	keyint:       250
+21:53:59.315: 	preset:       p5
+21:53:59.315: 	tuning:       hq
+21:53:59.315: 	multipass:    qres
+21:53:59.315: 	profile:      high
+21:53:59.315: 	width:        1280
+21:53:59.315: 	height:       720
+21:53:59.315: 	b-frames:     2
+21:53:59.315: 	b-ref-mode:   0
+21:53:59.315: 	lookahead:    true (8 frames)
+21:53:59.315: 	aq:           true
+21:53:59.315: 
+21:53:59.341: libfdk_aac encoder created
+21:53:59.341: libfdk_aac bitrate: 160, channels: 2
+21:53:59.344: ==== Recording Start ===============================================
+21:53:59.344: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-05-05 21-53-59.mp4'...
+21:56:12.305: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+21:56:12.307: [mp4 muxer: 'simple_file_output'] Number of fragments: 16
+21:56:12.307: [mp4 muxer: 'simple_file_output'] Full moov size: 72 KiB
+21:56:12.307: [mp4 muxer: 'simple_file_output'] Final mdat size: 99596 KiB
+21:56:12.307: Output 'simple_file_output': stopping
+21:56:12.307: Output 'simple_file_output': Total frames output: 3973
+21:56:12.307: Output 'simple_file_output': Total drawn frames: 3989
+21:56:12.307: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+21:56:12.308: ==== Recording Stop ================================================
+21:56:12.310: [mp4 output: 'simple_file_output'] File output complete. Finalization took 4 ms.
+21:56:12.414: libfdk_aac encoder destroyed
+21:56:22.194: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+21:56:22.310: [obs-nvenc: 'simple_video_stream'] settings:
+21:56:22.310: 	codec:        H264
+21:56:22.310: 	rate_control: CBR
+21:56:22.310: 	bitrate:      6000
+21:56:22.310: 	keyint:       250
+21:56:22.310: 	preset:       p5
+21:56:22.310: 	tuning:       hq
+21:56:22.310: 	multipass:    qres
+21:56:22.310: 	profile:      high
+21:56:22.310: 	width:        1280
+21:56:22.310: 	height:       720
+21:56:22.310: 	b-frames:     2
+21:56:22.310: 	b-ref-mode:   0
+21:56:22.310: 	lookahead:    true (8 frames)
+21:56:22.310: 	aq:           true
+21:56:22.310: 
+21:56:22.335: libfdk_aac encoder created
+21:56:22.335: libfdk_aac bitrate: 160, channels: 2
+21:56:22.336: ==== Recording Start ===============================================
+21:56:22.336: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-05-05 21-56-22.mp4'...
+21:59:02.972: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+21:59:02.975: [mp4 muxer: 'simple_file_output'] Number of fragments: 20
+21:59:02.976: [mp4 muxer: 'simple_file_output'] Full moov size: 87 KiB
+21:59:02.976: [mp4 muxer: 'simple_file_output'] Final mdat size: 120438 KiB
+21:59:02.976: Output 'simple_file_output': stopping
+21:59:02.976: Output 'simple_file_output': Total frames output: 4804
+21:59:02.976: Output 'simple_file_output': Total drawn frames: 4820
+21:59:02.976: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+21:59:02.976: [mp4 output: 'simple_file_output'] File output complete. Finalization took 3 ms.
+21:59:02.976: ==== Recording Stop ================================================
+21:59:03.084: libfdk_aac encoder destroyed
+21:59:13.898: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+21:59:14.016: [obs-nvenc: 'simple_video_stream'] settings:
+21:59:14.016: 	codec:        H264
+21:59:14.016: 	rate_control: CBR
+21:59:14.016: 	bitrate:      6000
+21:59:14.016: 	keyint:       250
+21:59:14.016: 	preset:       p5
+21:59:14.016: 	tuning:       hq
+21:59:14.016: 	multipass:    qres
+21:59:14.016: 	profile:      high
+21:59:14.016: 	width:        1280
+21:59:14.016: 	height:       720
+21:59:14.016: 	b-frames:     2
+21:59:14.016: 	b-ref-mode:   0
+21:59:14.016: 	lookahead:    true (8 frames)
+21:59:14.016: 	aq:           true
+21:59:14.016: 
+21:59:14.043: libfdk_aac encoder created
+21:59:14.043: libfdk_aac bitrate: 160, channels: 2
+21:59:14.044: ==== Recording Start ===============================================
+21:59:14.044: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-05-05 21-59-13.mp4'...
+22:01:45.939: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+22:01:45.941: [mp4 muxer: 'simple_file_output'] Number of fragments: 19
+22:01:45.943: [mp4 muxer: 'simple_file_output'] Full moov size: 82 KiB
+22:01:45.943: [mp4 muxer: 'simple_file_output'] Final mdat size: 113842 KiB
+22:01:45.943: Output 'simple_file_output': stopping
+22:01:45.943: Output 'simple_file_output': Total frames output: 4541
+22:01:45.943: Output 'simple_file_output': Total drawn frames: 4557
+22:01:45.943: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+22:01:45.943: [mp4 output: 'simple_file_output'] File output complete. Finalization took 4 ms.
+22:01:45.943: ==== Recording Stop ================================================
+22:01:46.048: libfdk_aac encoder destroyed
+22:02:18.599: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+22:02:18.714: [obs-nvenc: 'simple_video_stream'] settings:
+22:02:18.714: 	codec:        H264
+22:02:18.714: 	rate_control: CBR
+22:02:18.714: 	bitrate:      6000
+22:02:18.714: 	keyint:       250
+22:02:18.714: 	preset:       p5
+22:02:18.714: 	tuning:       hq
+22:02:18.714: 	multipass:    qres
+22:02:18.714: 	profile:      high
+22:02:18.714: 	width:        1280
+22:02:18.714: 	height:       720
+22:02:18.714: 	b-frames:     2
+22:02:18.714: 	b-ref-mode:   0
+22:02:18.714: 	lookahead:    true (8 frames)
+22:02:18.714: 	aq:           true
+22:02:18.714: 
+22:02:18.744: libfdk_aac encoder created
+22:02:18.744: libfdk_aac bitrate: 160, channels: 2
+22:02:18.745: ==== Recording Start ===============================================
+22:02:18.745: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-05-05 22-02-18.mp4'...
+22:02:43.939: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+22:02:43.943: [mp4 muxer: 'simple_file_output'] Number of fragments: 3
+22:02:43.943: [mp4 muxer: 'simple_file_output'] Full moov size: 14 KiB
+22:02:43.943: [mp4 muxer: 'simple_file_output'] Final mdat size: 18510 KiB
+22:02:43.943: Output 'simple_file_output': stopping
+22:02:43.943: Output 'simple_file_output': Total frames output: 740
+22:02:43.943: Output 'simple_file_output': Total drawn frames: 756
+22:02:43.943: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+22:02:43.944: ==== Recording Stop ================================================
+22:02:43.945: [mp4 output: 'simple_file_output'] File output complete. Finalization took 5 ms.
+22:02:44.044: libfdk_aac encoder destroyed
+22:02:44.881: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+22:02:44.972: [obs-nvenc: 'simple_video_stream'] settings:
+22:02:44.972: 	codec:        H264
+22:02:44.972: 	rate_control: CBR
+22:02:44.972: 	bitrate:      6000
+22:02:44.972: 	keyint:       250
+22:02:44.972: 	preset:       p5
+22:02:44.972: 	tuning:       hq
+22:02:44.972: 	multipass:    qres
+22:02:44.972: 	profile:      high
+22:02:44.972: 	width:        1280
+22:02:44.972: 	height:       720
+22:02:44.972: 	b-frames:     2
+22:02:44.972: 	b-ref-mode:   0
+22:02:44.972: 	lookahead:    true (8 frames)
+22:02:44.972: 	aq:           true
+22:02:44.972: 
+22:02:45.004: libfdk_aac encoder created
+22:02:45.004: libfdk_aac bitrate: 160, channels: 2
+22:02:45.007: ==== Recording Start ===============================================
+22:02:45.007: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-05-05 22-02-44.mp4'...
+22:02:52.671: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+22:02:52.673: [mp4 muxer: 'simple_file_output'] Number of fragments: 1
+22:02:52.674: [mp4 muxer: 'simple_file_output'] Full moov size: 5 KiB
+22:02:52.674: [mp4 muxer: 'simple_file_output'] Final mdat size: 5317 KiB
+22:02:52.674: Output 'simple_file_output': stopping
+22:02:52.674: Output 'simple_file_output': Total frames output: 214
+22:02:52.674: Output 'simple_file_output': Total drawn frames: 230
+22:02:52.674: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+22:02:52.675: ==== Recording Stop ================================================
+22:02:52.676: [mp4 output: 'simple_file_output'] File output complete. Finalization took 4 ms.
+22:02:52.786: libfdk_aac encoder destroyed
+22:02:54.024: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+22:02:54.125: [obs-nvenc: 'simple_video_stream'] settings:
+22:02:54.125: 	codec:        H264
+22:02:54.125: 	rate_control: CBR
+22:02:54.125: 	bitrate:      6000
+22:02:54.125: 	keyint:       250
+22:02:54.125: 	preset:       p5
+22:02:54.125: 	tuning:       hq
+22:02:54.125: 	multipass:    qres
+22:02:54.125: 	profile:      high
+22:02:54.125: 	width:        1280
+22:02:54.125: 	height:       720
+22:02:54.125: 	b-frames:     2
+22:02:54.125: 	b-ref-mode:   0
+22:02:54.125: 	lookahead:    true (8 frames)
+22:02:54.125: 	aq:           true
+22:02:54.125: 
+22:02:54.151: libfdk_aac encoder created
+22:02:54.151: libfdk_aac bitrate: 160, channels: 2
+22:02:54.152: ==== Recording Start ===============================================
+22:02:54.152: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-05-05 22-02-53.mp4'...
+22:03:35.672: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+22:03:35.675: [mp4 muxer: 'simple_file_output'] Number of fragments: 5
+22:03:35.675: [mp4 muxer: 'simple_file_output'] Full moov size: 23 KiB
+22:03:35.675: [mp4 muxer: 'simple_file_output'] Final mdat size: 30800 KiB
+22:03:35.675: Output 'simple_file_output': stopping
+22:03:35.675: Output 'simple_file_output': Total frames output: 1230
+22:03:35.675: Output 'simple_file_output': Total drawn frames: 1246
+22:03:35.676: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+22:03:35.676: ==== Recording Stop ================================================
+22:03:35.679: [mp4 output: 'simple_file_output'] File output complete. Finalization took 6 ms.
+22:03:35.786: libfdk_aac encoder destroyed
+22:03:43.805: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+22:03:43.920: [obs-nvenc: 'simple_video_stream'] settings:
+22:03:43.920: 	codec:        H264
+22:03:43.920: 	rate_control: CBR
+22:03:43.920: 	bitrate:      6000
+22:03:43.920: 	keyint:       250
+22:03:43.920: 	preset:       p5
+22:03:43.920: 	tuning:       hq
+22:03:43.920: 	multipass:    qres
+22:03:43.920: 	profile:      high
+22:03:43.920: 	width:        1280
+22:03:43.920: 	height:       720
+22:03:43.920: 	b-frames:     2
+22:03:43.920: 	b-ref-mode:   0
+22:03:43.920: 	lookahead:    true (8 frames)
+22:03:43.920: 	aq:           true
+22:03:43.920: 
+22:03:43.947: libfdk_aac encoder created
+22:03:43.947: libfdk_aac bitrate: 160, channels: 2
+22:03:43.948: ==== Recording Start ===============================================
+22:03:43.948: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-05-05 22-03-43.mp4'...
+22:06:20.672: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+22:06:20.675: [mp4 muxer: 'simple_file_output'] Number of fragments: 19
+22:06:20.676: [mp4 muxer: 'simple_file_output'] Full moov size: 85 KiB
+22:06:20.676: [mp4 muxer: 'simple_file_output'] Final mdat size: 117478 KiB
+22:06:20.676: Output 'simple_file_output': stopping
+22:06:20.676: Output 'simple_file_output': Total frames output: 4686
+22:06:20.676: Output 'simple_file_output': Total drawn frames: 4702
+22:06:20.676: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+22:06:20.677: ==== Recording Stop ================================================
+22:06:20.678: [mp4 output: 'simple_file_output'] File output complete. Finalization took 5 ms.
+22:06:20.783: libfdk_aac encoder destroyed
+22:06:39.551: [pipewire] Stream 0x55683ed49700 state: "paused" (error: none)
+22:06:39.552: [pipewire-camera] Removed device v4l2_input.pci-0000_00_14.0-usb-0_2.3.3_1.0
+22:06:39.683: [pipewire] Negotiated format:
+22:06:39.683: [pipewire]     Format: 4 (Spa:Enum:VideoFormat:YUY2)
+22:06:39.683: [pipewire]     Size: 640x480
+22:06:39.683: [pipewire]     Framerate: 30/1
+22:06:39.684: [pipewire] Negotiated format:
+22:06:39.684: [pipewire]     Format: 4 (Spa:Enum:VideoFormat:YUY2)
+22:06:39.684: [pipewire]     Size: 640x480
+22:06:39.684: [pipewire]     Framerate: 30/1
+22:06:39.685: [pipewire] Stream 0x55683ed49700 state: "streaming" (error: none)
+22:06:41.150: ==== Shutting down ==================================================
+22:06:41.165: pulse-input: Stopped recording from 'alsa_output.usb-Conexant_CONEXANT_USB_AUDIO_000000000000-00.analog-stereo.monitor'
+22:06:41.165: pulse-input: Got 112755 packets with 135306000 frames
+22:06:41.165: pulse-input: Stopped recording from 'alsa_input.usb-Conexant_CONEXANT_USB_AUDIO_000000000000-00.analog-stereo'
+22:06:41.165: pulse-input: Got 98874 packets with 118648800 frames
+22:06:41.165: [pipewire] Stream 0x55683d9f5ea0 state: "paused" (error: none)
+22:06:41.165: [pipewire] Stream 0x55683d9f5ea0 state: "unconnected" (error: none)
+22:06:41.172: [pipewire] Stream 0x55683ed49700 state: "paused" (error: none)
+22:06:41.172: [pipewire] Stream 0x55683ed49700 state: "unconnected" (error: none)
+22:06:41.173: pulse-input: Stopped recording from 'alsa_input.usb-BurrBrown_from_Texas_Instruments_USB_AUDIO_CODEC-00.analog-stereo'
+22:06:41.173: pulse-input: Got 112753 packets with 135303600 frames
+22:06:41.215: All scene data cleared
+22:06:41.216: ------------------------------------------------
+22:06:41.231: Tried to call obs_frontend_remove_event_callback with no callbacks!
+22:06:41.327: [obs-websocket] [obs_module_unload] Shutting down...
+22:06:41.327: Tried to call obs_frontend_remove_event_callback with no callbacks!
+22:06:41.327: [obs-websocket] [obs_module_unload] Finished shutting down.
+22:06:41.363: [Scripting] Total detached callbacks: 0
+22:06:41.365: Freeing OBS context data
+22:06:41.398: == Profiler Results =============================
+22:06:41.398: run_program_init: 1778.72 ms
+22:06:41.398:  ┣OBSApp::AppInit: 17.041 ms
+22:06:41.398:  ┃ ┗OBSApp::InitLocale: 1.724 ms
+22:06:41.398:  ┗OBSApp::OBSInit: 1607.96 ms
+22:06:41.398:    ┣obs_startup: 1.902 ms
+22:06:41.398:    ┗OBSBasic::OBSInit: 1575.07 ms
+22:06:41.398:      ┣OBSBasic::InitBasicConfig: 0.415 ms
+22:06:41.398:      ┣OBSBasic::ResetAudio: 0.197 ms
+22:06:41.398:      ┣OBSBasic::ResetVideo: 90.429 ms
+22:06:41.398:      ┃ ┗obs_init_graphics: 86.342 ms
+22:06:41.398:      ┃   ┗shader compilation: 29.202 ms
+22:06:41.398:      ┣OBSBasic::InitOBSCallbacks: 0.004 ms
+22:06:41.398:      ┣OBSBasic::InitHotkeys: 0.017 ms
+22:06:41.398:      ┣obs_load_all_modules2: 1385.1 ms
+22:06:41.398:      ┃ ┣obs_init_module(decklink-captions.so): 0 ms
+22:06:41.398:      ┃ ┣obs_init_module(decklink-output-ui.so): 0 ms
+22:06:41.398:      ┃ ┣obs_init_module(decklink.so): 0.057 ms
+22:06:41.398:      ┃ ┣obs_init_module(frontend-tools.so): 74.83 ms
+22:06:41.398:      ┃ ┣obs_init_module(image-source.so): 0.005 ms
+22:06:41.398:      ┃ ┣obs_init_module(linux-alsa.so): 0.001 ms
+22:06:41.398:      ┃ ┣obs_init_module(linux-capture.so): 0 ms
+22:06:41.398:      ┃ ┣obs_init_module(linux-jack.so): 0.001 ms
+22:06:41.398:      ┃ ┣obs_init_module(linux-pipewire.so): 12.171 ms
+22:06:41.398:      ┃ ┣obs_init_module(linux-pulseaudio.so): 0.002 ms
+22:06:41.398:      ┃ ┣obs_init_module(linux-v4l2.so): 8.249 ms
+22:06:41.398:      ┃ ┣obs_init_module(obs-ffmpeg.so): 487.143 ms
+22:06:41.398:      ┃ ┣obs_init_module(obs-filters.so): 0.017 ms
+22:06:41.398:      ┃ ┣obs_init_module(obs-libfdk.so): 0.001 ms
+22:06:41.398:      ┃ ┣obs_init_module(obs-nvenc.so): 421.37 ms
+22:06:41.398:      ┃ ┃ ┗nvenc_check: 421.36 ms
+22:06:41.398:      ┃ ┣obs_init_module(obs-outputs.so): 0.004 ms
+22:06:41.398:      ┃ ┣obs_init_module(obs-qsv11.so): 254.843 ms
+22:06:41.398:      ┃ ┣obs_init_module(obs-transitions.so): 0.005 ms
+22:06:41.398:      ┃ ┣obs_init_module(obs-vst.so): 0.001 ms
+22:06:41.398:      ┃ ┣obs_init_module(obs-webrtc.so): 0.003 ms
+22:06:41.398:      ┃ ┣obs_init_module(obs-websocket.so): 4.913 ms
+22:06:41.398:      ┃ ┣obs_init_module(obs-x264.so): 0.002 ms
+22:06:41.398:      ┃ ┣obs_init_module(rtmp-services.so): 1.331 ms
+22:06:41.398:      ┃ ┗obs_init_module(text-freetype2.so): 0.014 ms
+22:06:41.398:      ┣OBSBasic::InitService: 1.263 ms
+22:06:41.398:      ┣OBSBasic::ResetOutputs: 0.077 ms
+22:06:41.398:      ┣OBSBasic::CreateHotkeys: 0.016 ms
+22:06:41.398:      ┣OBSBasic::InitPrimitives: 0.082 ms
+22:06:41.398:      ┗OBSBasic::Load: 33.773 ms
+22:06:41.398: obs_hotkey_thread(25 ms): min=0 ms, median=0 ms, max=0.343 ms, 99th percentile=0.002 ms, 100% below 25 ms
+22:06:41.398: audio_thread(Audio): min=0.007 ms, median=0.247 ms, max=21.128 ms, 99th percentile=0.782 ms
+22:06:41.398:  ┗receive_audio: min=0.002 ms, median=0.216 ms, max=5.204 ms, 99th percentile=0.551 ms, 0.698274 calls per parent call
+22:06:41.398:    ┣buffer_audio: min=0 ms, median=0.001 ms, max=0.567 ms, 99th percentile=0.003 ms
+22:06:41.398:    ┗do_encode: min=0.069 ms, median=0.213 ms, max=5.2 ms, 99th percentile=0.545 ms
+22:06:41.398:      ┣encode(simple_aac): min=0.067 ms, median=0.203 ms, max=3.598 ms, 99th percentile=0.501 ms
+22:06:41.398:      ┗send_packet: min=0.001 ms, median=0.006 ms, max=4.992 ms, 99th percentile=0.05 ms
+22:06:41.398: obs_graphics_thread(33.3333 ms): min=0.012 ms, median=0.638 ms, max=252.333 ms, 99th percentile=1.933 ms, 99.9858% below 33.333 ms
+22:06:41.398:  ┣tick_sources: min=0 ms, median=0.01 ms, max=19.391 ms, 99th percentile=0.033 ms
+22:06:41.398:  ┣output_frame: min=0.009 ms, median=0.453 ms, max=37.264 ms, 99th percentile=1.345 ms
+22:06:41.398:  ┃ ┣gs_context(video->graphics): min=0.009 ms, median=0.328 ms, max=37.261 ms, 99th percentile=0.996 ms
+22:06:41.398:  ┃ ┃ ┣render_video: min=0.001 ms, median=0.237 ms, max=35.648 ms, 99th percentile=0.655 ms
+22:06:41.398:  ┃ ┃ ┃ ┣render_main_texture: min=0.001 ms, median=0.209 ms, max=18.381 ms, 99th percentile=0.565 ms
+22:06:41.398:  ┃ ┃ ┃ ┣render_output_texture: min=0.006 ms, median=0.008 ms, max=23.057 ms, 99th percentile=0.034 ms, 0.697774 calls per parent call
+22:06:41.398:  ┃ ┃ ┃ ┣render_convert_texture: min=0.011 ms, median=0.014 ms, max=11.378 ms, 99th percentile=0.054 ms, 0.697774 calls per parent call
+22:06:41.398:  ┃ ┃ ┃ ┗stage_output_texture: min=0.005 ms, median=0.008 ms, max=0.979 ms, 99th percentile=0.031 ms, 0.697774 calls per parent call
+22:06:41.398:  ┃ ┃ ┣gs_flush: min=0.006 ms, median=0.055 ms, max=1.766 ms, 99th percentile=0.291 ms
+22:06:41.398:  ┃ ┃ ┗download_frame: min=0 ms, median=0.037 ms, max=1.024 ms, 99th percentile=0.139 ms, 0.697774 calls per parent call
+22:06:41.398:  ┃ ┗output_video_data: min=0.119 ms, median=0.145 ms, max=5.647 ms, 99th percentile=0.434 ms, 0.697561 calls per parent call
+22:06:41.398:  ┗render_displays: min=0.001 ms, median=0.152 ms, max=12.533 ms, 99th percentile=0.542 ms
+22:06:41.398: video_thread(video): min=0.724 ms, median=1.11 ms, max=9.811 ms, 99th percentile=2.537 ms
+22:06:41.398:  ┗receive_video: min=0.724 ms, median=1.109 ms, max=9.809 ms, 99th percentile=2.532 ms
+22:06:41.398:    ┗do_encode: min=0.723 ms, median=1.108 ms, max=9.808 ms, 99th percentile=2.527 ms
+22:06:41.398:      ┣encode(simple_video_stream): min=0.719 ms, median=1.091 ms, max=8.965 ms, 99th percentile=2.466 ms
+22:06:41.398:      ┗send_packet: min=0.001 ms, median=0.015 ms, max=8.316 ms, 99th percentile=0.061 ms
+22:06:41.398: =================================================
+22:06:41.398: == Profiler Time Between Calls ==================
+22:06:41.398: obs_hotkey_thread(25 ms): min=25.009 ms, median=25.069 ms, max=27.933 ms, 99.9564% within ±2% of 25 ms (0% lower, 0.0435807% higher)
+22:06:41.398: obs_graphics_thread(33.3333 ms): min=4.397 ms, median=33.333 ms, max=252.336 ms, 99.9433% within ±2% of 33.333 ms (0.0283695% lower, 0.0283695% higher)
+22:06:41.398: =================================================
+22:06:41.413: Number of memory leaks: 0
