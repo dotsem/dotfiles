@@ -1,0 +1,373 @@
+21:52:08.361: Platform: Wayland
+21:52:08.361: CPU Name: 12th Gen Intel(R) Core(TM) i7-1255U
+21:52:08.361: CPU Speed: 1450.510MHz
+21:52:08.362: Physical Cores: 10, Logical Cores: 12
+21:52:08.362: Physical Memory: 31792MB Total, 6696MB Free
+21:52:08.362: Kernel Version: Linux 7.0.11-arch1-1
+21:52:08.362: Distribution: "CachyOS Linux" Unknown
+21:52:08.362: Desktop Environment: niri (niri)
+21:52:08.362: Session Type: wayland
+21:52:08.365: Current Date/Time: 2026-06-15, 21:52:08
+21:52:08.365: Browser Hardware Acceleration: true
+21:52:08.365: Qt Version: 6.11.1 (runtime), 6.11.1 (compiled)
+21:52:08.365: Portable mode: false
+21:52:08.434: OBS 32.1.2 (linux)
+21:52:08.434: ---------------------------------
+21:52:08.436: ---------------------------------
+21:52:08.436: audio settings reset:
+21:52:08.436: 	samples per sec: 48000
+21:52:08.436: 	speakers:        2
+21:52:08.436: 	max buffering:   960 milliseconds
+21:52:08.436: 	buffering type:  dynamically increasing
+21:52:08.440: ---------------------------------
+21:52:08.440: Initializing OpenGL...
+21:52:08.440: Using EGL/Wayland
+21:52:08.519: Initialized EGL 1.5
+21:52:08.552: Loading up OpenGL on adapter Intel Mesa Intel(R) Iris(R) Xe Graphics (ADL GT2)
+21:52:08.552: OpenGL loaded successfully, version 4.6 (Core Profile) Mesa 26.1.2-arch2.1, shading language 4.60
+21:52:08.811: ---------------------------------
+21:52:08.811: video settings reset:
+21:52:08.811: 	base resolution:   1920x1080
+21:52:08.811: 	output resolution: 1280x720
+21:52:08.811: 	downscale filter:  Bicubic
+21:52:08.811: 	fps:               30/1
+21:52:08.811: 	format:            NV12
+21:52:08.811: 	YUV mode:          Rec. 709/Partial
+21:52:08.811: NV12 texture support enabled
+21:52:08.811: P010 texture support not available
+21:52:08.819: Audio monitoring device:
+21:52:08.819: 	name: Default
+21:52:08.819: 	id: default
+21:52:08.825: ---------------------------------
+21:52:08.829: Failed to load 'en-US' text for module: 'decklink-captions.so'
+21:52:08.832: Failed to load 'en-US' text for module: 'decklink-output-ui.so'
+21:52:08.835: A DeckLink iterator could not be created.  The DeckLink drivers may not be installed
+21:52:08.835: Failed to initialize module 'decklink.so'
+21:52:09.165: [pipewire] Available capture sources:
+21:52:09.165: [pipewire]     - Monitor source
+21:52:09.165: [pipewire]     - Window source
+21:52:09.187: v4l2loopback not installed, virtual camera not registered
+21:52:09.328: VAAPI: API version 1.23
+21:52:09.331: FFmpeg VAAPI H264 encoding supported
+21:52:09.924: FFmpeg VAAPI AV1 encoding not supported
+21:52:09.928: FFmpeg VAAPI HEVC encoding supported
+21:52:10.435: [obs-nvenc] NVENC version: 13.0 (compiled) / 13.0 (driver), CUDA driver version: 13.0, AV1 supported: false
+21:52:10.846: [obs-websocket] [obs_module_load] you can haz websockets (Version: 5.7.3 | RPC Version: 1)
+21:52:10.846: [obs-websocket] [obs_module_load] Qt version (compile-time): 6.11.1 | Qt version (run-time): 6.11.1
+21:52:10.846: [obs-websocket] [obs_module_load] Linked ASIO Version: 103800
+21:52:10.854: [obs-websocket] [obs_module_load] Module loaded.
+21:52:10.866: ---------------------------------
+21:52:10.867:   Loaded Modules:
+21:52:10.867:     text-freetype2.so
+21:52:10.867:     rtmp-services.so
+21:52:10.867:     obs-x264.so
+21:52:10.867:     obs-websocket.so
+21:52:10.867:     obs-webrtc.so
+21:52:10.867:     obs-vst.so
+21:52:10.867:     obs-transitions.so
+21:52:10.867:     obs-qsv11.so
+21:52:10.867:     obs-outputs.so
+21:52:10.867:     obs-nvenc.so
+21:52:10.867:     obs-libfdk.so
+21:52:10.867:     obs-filters.so
+21:52:10.867:     obs-ffmpeg.so
+21:52:10.867:     linux-v4l2.so
+21:52:10.867:     linux-pulseaudio.so
+21:52:10.867:     linux-pipewire.so
+21:52:10.867:     linux-jack.so
+21:52:10.867:     linux-capture.so
+21:52:10.867:     linux-alsa.so
+21:52:10.867:     image-source.so
+21:52:10.867:     frontend-tools.so
+21:52:10.867:     decklink-output-ui.so
+21:52:10.867:     decklink-captions.so
+21:52:10.867: ---------------------------------
+21:52:10.867: ---------------------------------
+21:52:10.867: Available Encoders:
+21:52:10.867:   Video Encoders:
+21:52:10.867: 	- ffmpeg_svt_av1 (SVT-AV1)
+21:52:10.867: 	- ffmpeg_aom_av1 (AOM AV1)
+21:52:10.867: 	- ffmpeg_vaapi_tex (FFmpeg VAAPI H.264)
+21:52:10.867: 	- hevc_ffmpeg_vaapi_tex (FFmpeg VAAPI HEVC)
+21:52:10.867: 	- obs_nvenc_h264_tex (NVIDIA NVENC H.264)
+21:52:10.867: 	- obs_nvenc_hevc_tex (NVIDIA NVENC HEVC)
+21:52:10.867: 	- obs_qsv11_v2 (QuickSync H.264)
+21:52:10.867: 	- obs_qsv11_hevc (QuickSync HEVC)
+21:52:10.867: 	- obs_x264 (x264)
+21:52:10.867:   Audio Encoders:
+21:52:10.867: 	- ffmpeg_aac (FFmpeg AAC)
+21:52:10.867: 	- ffmpeg_opus (FFmpeg Opus)
+21:52:10.867: 	- ffmpeg_pcm_s16le (FFmpeg PCM (16-bit))
+21:52:10.867: 	- ffmpeg_pcm_s24le (FFmpeg PCM (24-bit))
+21:52:10.867: 	- ffmpeg_pcm_f32le (FFmpeg PCM (32-bit float))
+21:52:10.867: 	- ffmpeg_alac (FFmpeg ALAC (24-bit))
+21:52:10.867: 	- ffmpeg_flac (FFmpeg FLAC (16-bit))
+21:52:10.867: 	- libfdk_aac (libfdk AAC)
+21:52:10.867: ==== Startup complete ===============================================
+21:52:10.936: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+21:52:10.936: All scene data cleared
+21:52:10.936: ------------------------------------------------
+21:52:10.959: pulse-input: Server name: 'PulseAudio (on PipeWire 1.6.6) 15.0.0'
+21:52:10.961: pulse-input: An error occurred while getting the source info!
+21:52:10.961: [Loaded global audio device]: 'Desktop Audio'
+21:52:10.962: pulse-input: Server name: 'PulseAudio (on PipeWire 1.6.6) 15.0.0'
+21:52:10.962: pulse-input: An error occurred while getting the source info!
+21:52:10.962: [Loaded global audio device]: 'Mic/Aux'
+21:52:10.964: v4l2-input: Start capture from /dev/video2
+21:52:10.965: v4l2-input: Unable to open device
+21:52:10.965: v4l2-input: Initialization failed, errno: No such file or directory
+21:52:10.965: pulse-input: Server name: 'PulseAudio (on PipeWire 1.6.6) 15.0.0'
+21:52:10.965: pulse-input: An error occurred while getting the source info!
+21:52:10.966: PipeWire initialized
+21:52:10.968: Switched to scene 'Scene'
+21:52:10.968: ------------------------------------------------
+21:52:10.968: Loaded scenes:
+21:52:10.968: - scene 'Scene':
+21:52:10.968:     - source: 'Screen Capture (PipeWire)' (pipewire-screen-capture-source)
+21:52:10.968:     - source: 'Video Capture Device (PipeWire) (BETA)' (pipewire-camera-source)
+21:52:10.968: - scene 'guitar':
+21:52:10.968:     - source: 'Video Capture Device (V4L2)' (v4l2_input)
+21:52:10.968:     - source: 'Audio Input Capture (PulseAudio)' (pulse_input_capture)
+21:52:10.968: ------------------------------------------------
+21:52:11.109: [camera-portal] Successfully accessed cameras
+21:52:11.109: [pipewire] Screencast session created
+21:52:11.161: [pipewire] Server version: 1.6.6
+21:52:11.161: [pipewire] Library version: 1.6.6
+21:52:11.161: [pipewire] Header version: 1.6.6
+21:52:11.161: [pipewire] Created registry 0x558c01aa7fa0
+21:52:11.161: [camera-portal] Found device v4l2_input.pci-0000_00_14.0-usb-0_7_1.0
+21:52:11.162: [pipewire] Asking for monitor and window
+21:52:11.212: [pipewire] source selected, setting up screencast
+21:52:11.219: [pipewire] Server version: 1.6.6
+21:52:11.220: [pipewire] Library version: 1.6.6
+21:52:11.220: [pipewire] Header version: 1.6.6
+21:52:11.224: [pipewire] Created stream 0x558c017cc450
+21:52:11.224: [pipewire] Stream 0x558c017cc450 state: "connecting" (error: none)
+21:52:11.225: [pipewire] Playing stream 0x558c017cc450
+21:52:11.227: [pipewire] Stream 0x558c017cc450 state: "paused" (error: none)
+21:52:11.235: [pipewire] Negotiated format:
+21:52:11.235: [pipewire]     Format: 8 (Spa:Enum:VideoFormat:BGRx)
+21:52:11.235: [pipewire]     Modifier: 0x0
+21:52:11.235: [pipewire]     Size: 1920x1080
+21:52:11.235: [pipewire]     Framerate: 0/1
+21:52:11.243: [pipewire] Negotiated format:
+21:52:11.243: [pipewire]     Format: 8 (Spa:Enum:VideoFormat:BGRx)
+21:52:11.243: [pipewire]     Modifier: 0x100000000000008
+21:52:11.243: [pipewire]     Size: 1920x1080
+21:52:11.243: [pipewire]     Framerate: 0/1
+21:52:11.271: [pipewire] Stream 0x558c017cc450 state: "streaming" (error: none)
+21:52:32.339: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+21:52:32.489: [obs-nvenc: 'simple_video_stream'] settings:
+21:52:32.489: 	codec:        H264
+21:52:32.489: 	rate_control: CBR
+21:52:32.489: 	bitrate:      6000
+21:52:32.489: 	keyint:       250
+21:52:32.489: 	preset:       p5
+21:52:32.489: 	tuning:       hq
+21:52:32.489: 	multipass:    qres
+21:52:32.489: 	profile:      high
+21:52:32.489: 	width:        1280
+21:52:32.489: 	height:       720
+21:52:32.489: 	b-frames:     2
+21:52:32.489: 	b-ref-mode:   0
+21:52:32.489: 	lookahead:    true (8 frames)
+21:52:32.489: 	aq:           true
+21:52:32.489: 
+21:52:32.537: libfdk_aac encoder created
+21:52:32.537: libfdk_aac bitrate: 160, channels: 2
+21:52:32.540: ==== Recording Start ===============================================
+21:52:32.540: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-06-15 21-52-31.mp4'...
+21:52:47.519: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+21:52:47.522: [mp4 muxer: 'simple_file_output'] Number of fragments: 2
+21:52:47.523: [mp4 muxer: 'simple_file_output'] Full moov size: 8 KiB
+21:52:47.523: [mp4 muxer: 'simple_file_output'] Final mdat size: 10846 KiB
+21:52:47.523: Output 'simple_file_output': stopping
+21:52:47.523: Output 'simple_file_output': Total frames output: 434
+21:52:47.523: Output 'simple_file_output': Total drawn frames: 450
+21:52:47.523: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+21:52:47.525: ==== Recording Stop ================================================
+21:52:47.528: [mp4 output: 'simple_file_output'] File output complete. Finalization took 8 ms.
+21:52:47.661: libfdk_aac encoder destroyed
+21:53:59.893: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+21:54:00.043: [obs-nvenc: 'simple_video_stream'] settings:
+21:54:00.043: 	codec:        H264
+21:54:00.043: 	rate_control: CBR
+21:54:00.043: 	bitrate:      6000
+21:54:00.043: 	keyint:       250
+21:54:00.043: 	preset:       p5
+21:54:00.043: 	tuning:       hq
+21:54:00.043: 	multipass:    qres
+21:54:00.043: 	profile:      high
+21:54:00.043: 	width:        1280
+21:54:00.043: 	height:       720
+21:54:00.043: 	b-frames:     2
+21:54:00.043: 	b-ref-mode:   0
+21:54:00.043: 	lookahead:    true (8 frames)
+21:54:00.043: 	aq:           true
+21:54:00.043: 
+21:54:00.083: libfdk_aac encoder created
+21:54:00.083: libfdk_aac bitrate: 160, channels: 2
+21:54:00.085: ==== Recording Start ===============================================
+21:54:00.085: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-06-15 21-53-59.mp4'...
+21:54:12.447: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+21:54:12.448: [mp4 muxer: 'simple_file_output'] Number of fragments: 2
+21:54:12.449: [mp4 muxer: 'simple_file_output'] Full moov size: 6 KiB
+21:54:12.449: [mp4 muxer: 'simple_file_output'] Final mdat size: 8879 KiB
+21:54:12.449: Output 'simple_file_output': stopping
+21:54:12.449: Output 'simple_file_output': Total frames output: 356
+21:54:12.449: Output 'simple_file_output': Total drawn frames: 371
+21:54:12.449: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+21:54:12.450: ==== Recording Stop ================================================
+21:54:12.451: [mp4 output: 'simple_file_output'] File output complete. Finalization took 4 ms.
+21:54:12.589: libfdk_aac encoder destroyed
+22:16:54.286: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+22:16:54.404: [obs-nvenc: 'simple_video_stream'] settings:
+22:16:54.404: 	codec:        H264
+22:16:54.404: 	rate_control: CBR
+22:16:54.404: 	bitrate:      6000
+22:16:54.404: 	keyint:       250
+22:16:54.404: 	preset:       p5
+22:16:54.404: 	tuning:       hq
+22:16:54.404: 	multipass:    qres
+22:16:54.404: 	profile:      high
+22:16:54.404: 	width:        1280
+22:16:54.404: 	height:       720
+22:16:54.404: 	b-frames:     2
+22:16:54.404: 	b-ref-mode:   0
+22:16:54.404: 	lookahead:    true (8 frames)
+22:16:54.404: 	aq:           true
+22:16:54.404: 
+22:16:54.429: libfdk_aac encoder created
+22:16:54.429: libfdk_aac bitrate: 160, channels: 2
+22:16:54.431: ==== Recording Start ===============================================
+22:16:54.431: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-06-15 22-16-53.mp4'...
+22:17:11.488: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+22:17:11.488: [mp4 muxer: 'simple_file_output'] Number of fragments: 3
+22:17:11.488: [mp4 muxer: 'simple_file_output'] Full moov size: 9 KiB
+22:17:11.488: [mp4 muxer: 'simple_file_output'] Final mdat size: 12390 KiB
+22:17:11.488: Output 'simple_file_output': stopping
+22:17:11.488: Output 'simple_file_output': Total frames output: 496
+22:17:11.488: Output 'simple_file_output': Total drawn frames: 512
+22:17:11.488: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+22:17:11.489: [mp4 output: 'simple_file_output'] File output complete. Finalization took 0 ms.
+22:17:11.489: ==== Recording Stop ================================================
+22:17:11.589: libfdk_aac encoder destroyed
+22:17:24.880: [obs-nvenc: 'simple_video_stream'] Failed to get a CUDA device for the current OpenGL context: CUDA_ERROR_OPERATING_SYSTEM: OS call failed or operation not supported on this OS
+22:17:24.988: [obs-nvenc: 'simple_video_stream'] settings:
+22:17:24.988: 	codec:        H264
+22:17:24.988: 	rate_control: CBR
+22:17:24.988: 	bitrate:      6000
+22:17:24.988: 	keyint:       250
+22:17:24.988: 	preset:       p5
+22:17:24.988: 	tuning:       hq
+22:17:24.988: 	multipass:    qres
+22:17:24.988: 	profile:      high
+22:17:24.988: 	width:        1280
+22:17:24.988: 	height:       720
+22:17:24.988: 	b-frames:     2
+22:17:24.988: 	b-ref-mode:   0
+22:17:24.988: 	lookahead:    true (8 frames)
+22:17:24.988: 	aq:           true
+22:17:24.988: 
+22:17:25.011: libfdk_aac encoder created
+22:17:25.011: libfdk_aac bitrate: 160, channels: 2
+22:17:25.012: ==== Recording Start ===============================================
+22:17:25.012: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/sem/Videos/2026-06-15 22-17-24.mp4'...
+22:17:36.820: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+22:17:36.821: [mp4 muxer: 'simple_file_output'] Number of fragments: 4
+22:17:36.821: [mp4 muxer: 'simple_file_output'] Full moov size: 6 KiB
+22:17:36.821: [mp4 muxer: 'simple_file_output'] Final mdat size: 8453 KiB
+22:17:36.821: Output 'simple_file_output': stopping
+22:17:36.821: Output 'simple_file_output': Total frames output: 339
+22:17:36.821: Output 'simple_file_output': Total drawn frames: 355
+22:17:36.821: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+22:17:36.821: [mp4 output: 'simple_file_output'] File output complete. Finalization took 0 ms.
+22:17:36.821: ==== Recording Stop ================================================
+22:17:36.926: libfdk_aac encoder destroyed
+22:21:59.429: ==== Shutting down ==================================================
+22:21:59.434: [pipewire] Stream 0x558c017cc450 state: "paused" (error: none)
+22:21:59.434: [pipewire] Stream 0x558c017cc450 state: "unconnected" (error: none)
+22:21:59.458: All scene data cleared
+22:21:59.458: ------------------------------------------------
+22:21:59.462: Tried to call obs_frontend_remove_event_callback with no callbacks!
+22:21:59.542: [obs-websocket] [obs_module_unload] Shutting down...
+22:21:59.542: Tried to call obs_frontend_remove_event_callback with no callbacks!
+22:21:59.542: [obs-websocket] [obs_module_unload] Finished shutting down.
+22:21:59.549: [Scripting] Total detached callbacks: 0
+22:21:59.549: Freeing OBS context data
+22:21:59.557: == Profiler Results =============================
+22:21:59.557: run_program_init: 2899.62 ms
+22:21:59.557:  ┣OBSApp::AppInit: 57.454 ms
+22:21:59.557:  ┃ ┗OBSApp::InitLocale: 4.371 ms
+22:21:59.557:  ┗OBSApp::OBSInit: 2732.71 ms
+22:21:59.557:    ┣obs_startup: 3.487 ms
+22:21:59.557:    ┗OBSBasic::OBSInit: 2659.17 ms
+22:21:59.557:      ┣OBSBasic::InitBasicConfig: 1.083 ms
+22:21:59.557:      ┣OBSBasic::ResetAudio: 0.424 ms
+22:21:59.557:      ┣OBSBasic::ResetVideo: 383.305 ms
+22:21:59.557:      ┃ ┗obs_init_graphics: 375.053 ms
+22:21:59.557:      ┃   ┗shader compilation: 258.243 ms
+22:21:59.557:      ┣OBSBasic::InitOBSCallbacks: 0.008 ms
+22:21:59.557:      ┣OBSBasic::InitHotkeys: 0.038 ms
+22:21:59.557:      ┣obs_load_all_modules2: 2041.7 ms
+22:21:59.557:      ┃ ┣obs_init_module(decklink-captions.so): 0 ms
+22:21:59.557:      ┃ ┣obs_init_module(decklink-output-ui.so): 0 ms
+22:21:59.557:      ┃ ┣obs_init_module(decklink.so): 0.172 ms
+22:21:59.557:      ┃ ┣obs_init_module(frontend-tools.so): 240.879 ms
+22:21:59.557:      ┃ ┣obs_init_module(image-source.so): 0.013 ms
+22:21:59.557:      ┃ ┣obs_init_module(linux-alsa.so): 0.003 ms
+22:21:59.557:      ┃ ┣obs_init_module(linux-capture.so): 0.001 ms
+22:21:59.557:      ┃ ┣obs_init_module(linux-jack.so): 0.004 ms
+22:21:59.557:      ┃ ┣obs_init_module(linux-pipewire.so): 37.994 ms
+22:21:59.557:      ┃ ┣obs_init_module(linux-pulseaudio.so): 0.006 ms
+22:21:59.557:      ┃ ┣obs_init_module(linux-v4l2.so): 13.158 ms
+22:21:59.557:      ┃ ┣obs_init_module(obs-ffmpeg.so): 650.812 ms
+22:21:59.557:      ┃ ┣obs_init_module(obs-filters.so): 0.036 ms
+22:21:59.557:      ┃ ┣obs_init_module(obs-libfdk.so): 0.002 ms
+22:21:59.557:      ┃ ┣obs_init_module(obs-nvenc.so): 490.118 ms
+22:21:59.557:      ┃ ┃ ┗nvenc_check: 490.106 ms
+22:21:59.557:      ┃ ┣obs_init_module(obs-outputs.so): 0.008 ms
+22:21:59.557:      ┃ ┣obs_init_module(obs-qsv11.so): 352.86 ms
+22:21:59.557:      ┃ ┣obs_init_module(obs-transitions.so): 0.013 ms
+22:21:59.557:      ┃ ┣obs_init_module(obs-vst.so): 0.003 ms
+22:21:59.557:      ┃ ┣obs_init_module(obs-webrtc.so): 0.007 ms
+22:21:59.557:      ┃ ┣obs_init_module(obs-websocket.so): 8.464 ms
+22:21:59.557:      ┃ ┣obs_init_module(obs-x264.so): 0.003 ms
+22:21:59.557:      ┃ ┣obs_init_module(rtmp-services.so): 3.248 ms
+22:21:59.557:      ┃ ┗obs_init_module(text-freetype2.so): 0.017 ms
+22:21:59.557:      ┣OBSBasic::InitService: 3.432 ms
+22:21:59.557:      ┣OBSBasic::ResetOutputs: 0.24 ms
+22:21:59.557:      ┣OBSBasic::CreateHotkeys: 0.037 ms
+22:21:59.557:      ┣OBSBasic::InitPrimitives: 0.181 ms
+22:21:59.557:      ┗OBSBasic::Load: 105.512 ms
+22:21:59.557: obs_hotkey_thread(25 ms): min=0 ms, median=0 ms, max=0.95 ms, 99th percentile=0.002 ms, 100% below 25 ms
+22:21:59.557: audio_thread(Audio): min=0.006 ms, median=0.03 ms, max=49.906 ms, 99th percentile=0.262 ms
+22:21:59.557:  ┗receive_audio: min=0.001 ms, median=0.114 ms, max=8.871 ms, 99th percentile=0.473 ms, 0.0316587 calls per parent call
+22:21:59.557:    ┣buffer_audio: min=0 ms, median=0.001 ms, max=0.07 ms, 99th percentile=0.004 ms
+22:21:59.557:    ┗do_encode: min=0.048 ms, median=0.115 ms, max=8.865 ms, 99th percentile=0.44 ms
+22:21:59.557:      ┣encode(simple_aac): min=0.044 ms, median=0.093 ms, max=0.499 ms, 99th percentile=0.289 ms
+22:21:59.557:      ┗send_packet: min=0.001 ms, median=0.007 ms, max=8.714 ms, 99th percentile=0.181 ms
+22:21:59.557: obs_graphics_thread(33.3333 ms): min=0.109 ms, median=0.343 ms, max=346.595 ms, 99th percentile=1.825 ms, 99.9907% below 33.333 ms
+22:21:59.557:  ┣tick_sources: min=0.001 ms, median=0.009 ms, max=6.329 ms, 99th percentile=0.032 ms
+22:21:59.558:  ┣output_frame: min=0.026 ms, median=0.215 ms, max=61.157 ms, 99th percentile=1.007 ms
+22:21:59.558:  ┃ ┣gs_context(video->graphics): min=0.026 ms, median=0.214 ms, max=61.155 ms, 99th percentile=0.809 ms
+22:21:59.558:  ┃ ┃ ┣render_video: min=0.01 ms, median=0.064 ms, max=60.688 ms, 99th percentile=0.265 ms
+22:21:59.558:  ┃ ┃ ┃ ┣render_main_texture: min=0.009 ms, median=0.06 ms, max=4.304 ms, 99th percentile=0.197 ms
+22:21:59.558:  ┃ ┃ ┃ ┣render_output_texture: min=0.008 ms, median=0.021 ms, max=41.003 ms, 99th percentile=0.058 ms, 0.0314362 calls per parent call
+22:21:59.558:  ┃ ┃ ┃ ┣render_convert_texture: min=0.012 ms, median=0.027 ms, max=18.476 ms, 99th percentile=0.086 ms, 0.0314362 calls per parent call
+22:21:59.558:  ┃ ┃ ┃ ┗stage_output_texture: min=0.011 ms, median=0.023 ms, max=1.066 ms, 99th percentile=0.067 ms, 0.0314362 calls per parent call
+22:21:59.558:  ┃ ┃ ┣gs_flush: min=0.015 ms, median=0.144 ms, max=23.436 ms, 99th percentile=0.55 ms
+22:21:59.558:  ┃ ┃ ┗download_frame: min=0 ms, median=0.082 ms, max=1.597 ms, 99th percentile=0.286 ms, 0.0314362 calls per parent call
+22:21:59.558:  ┃ ┗output_video_data: min=0.115 ms, median=0.177 ms, max=1.934 ms, 99th percentile=0.695 ms, 0.0313617 calls per parent call
+22:21:59.558:  ┗render_displays: min=0.001 ms, median=0.094 ms, max=21.886 ms, 99th percentile=0.711 ms
+22:21:59.558: video_thread(video): min=0.764 ms, median=1.532 ms, max=5.651 ms, 99th percentile=4.146 ms
+22:21:59.558:  ┗receive_video: min=0.763 ms, median=1.53 ms, max=5.648 ms, 99th percentile=4.143 ms
+22:21:59.558:    ┗do_encode: min=0.762 ms, median=1.528 ms, max=5.647 ms, 99th percentile=4.141 ms
+22:21:59.558:      ┣encode(simple_video_stream): min=0.748 ms, median=1.508 ms, max=5.619 ms, 99th percentile=4.12 ms
+22:21:59.558:      ┗send_packet: min=0.002 ms, median=0.013 ms, max=1.363 ms, 99th percentile=0.135 ms
+22:21:59.558: =================================================
+22:21:59.558: == Profiler Time Between Calls ==================
+22:21:59.558: obs_hotkey_thread(25 ms): min=25.012 ms, median=25.088 ms, max=46.42 ms, 99.3915% within ±2% of 25 ms (0% lower, 0.608533% higher)
+22:21:59.558: obs_graphics_thread(33.3333 ms): min=5.218 ms, median=33.334 ms, max=346.602 ms, 98.4561% within ±2% of 33.333 ms (0.776609% lower, 0.767297% higher)
+22:21:59.558: =================================================
+22:21:59.566: Number of memory leaks: 0

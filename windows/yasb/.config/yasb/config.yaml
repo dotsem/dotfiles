@@ -1,0 +1,93 @@
+# Yasb (v2.0.x) status bar: LeopardWM workspace pills, clock, Claude usage, volume.
+# Plain labels only, every popup menu is switched off.
+# Workspaces come from LeopardWM's GlazeWM-compatible endpoint
+# ([glazewm_compat] in leopardwm/config.toml).
+watch_stylesheet: true
+watch_config: true
+debug: false
+
+bars:
+  noctalia:
+    enabled: true
+    # one bar per monitor, each showing that monitor's workspaces
+    screens: ["**"]
+    class_name: "yasb-bar"
+    alignment:
+      position: "top"
+      align: "center"
+    blur_effect:
+      enabled: false
+      round_corners: true
+      round_corners_type: "normal"
+      border_color: "None"
+    window_flags:
+      # LeopardWM slides windows across the whole monitor while switching
+      # workspaces; a bar that isn't topmost gets drawn under them
+      always_on_top: true
+      # reserve space like Noctalia's reserve_space, so LeopardWM tiles below the bar
+      windows_app_bar: true
+      hide_on_fullscreen: true
+    dimensions:
+      width: "100%"
+      height: 40
+    padding:
+      top: 6
+      left: 6
+      bottom: 0
+      right: 6
+    widgets:
+      left: ["workspaces"]
+      center: ["clock"]
+      right: ["claude_usage", "volume"]
+
+widgets:
+  workspaces:
+    type: "glazewm.workspaces.GlazewmWorkspacesWidget"
+    options:
+      offline_label: "LeopardWM offline"
+      hide_if_offline: false
+      monitor_exclusive: true
+      enable_scroll_switching: true
+      # Noctalia-style: each pill shows its number followed by its apps' icons
+      app_icons:
+        enabled_populated: true
+        enabled_active: true
+        enabled_focused: true
+        size: 16
+        max_icons: 6
+        hide_duplicates: true
+
+  clock:
+    type: "yasb.clock.ClockWidget"
+    options:
+      label: "{%H:%M  ·  %a %d %b}"
+      label_alt: "{%H:%M  ·  %a %d %b}"
+      tooltip: false
+      callbacks:
+        on_left: "do_nothing"
+        on_middle: "do_nothing"
+        on_right: "do_nothing"
+
+  claude_usage:
+    type: "yasb.claude_usage.ClaudeUsageWidget"
+    options:
+      # 5-hour and weekly limits; reads Claude Code's own login, no API key
+      label: "Claude 5h {five_hour}%  7d {seven_day}%"
+      label_alt: "Claude 5h {five_hour}%  7d {seven_day}%"
+      update_interval: 120
+      callbacks:
+        on_left: "do_nothing"
+        on_middle: "do_nothing"
+        on_right: "do_nothing"
+
+  volume:
+    type: "yasb.volume.VolumeWidget"
+    options:
+      label: "{icon} {level}"
+      label_alt: "{icon} {level}"
+      tooltip: false
+      callbacks:
+        # click mutes, scroll changes volume; no mixer popup
+        on_left: "toggle_mute"
+        on_middle: "do_nothing"
+        on_right: "do_nothing"

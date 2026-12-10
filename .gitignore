@@ -7,11 +7,11 @@ __pycache__/
 *.swp
 
 # OBS Studio
-obs-studio/.config/obs-studio/logs/
-obs-studio/.config/obs-studio/profiler_data/
-obs-studio/.config/obs-studio/basic/scenes/Untitled*
-obs-studio/.config/obs-studio/basic/profiles/Untitled/
+linux/obs-studio/.config/obs-studio/logs/
+linux/obs-studio/.config/obs-studio/profiler_data/
+linux/obs-studio/.config/obs-studio/basic/scenes/Untitled*
+linux/obs-studio/.config/obs-studio/basic/profiles/Untitled/
 
 # TuxGuitar
-tuxguitar/cache/
-tuxguitar/config/history.properties
+linux/tuxguitar/cache/
+linux/tuxguitar/config/history.properties

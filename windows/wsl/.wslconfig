@@ -1,0 +1,5 @@
+# WSL stops a distro 15s after its last shell exits (default), so the next
+# terminal paid a full cold start: ~4s vs ~0.7s warm. Keep it running instead.
+# Costs the VM's RAM while idle; `wsl --shutdown` frees it.
+[general]
+instanceIdleTimeout=-1

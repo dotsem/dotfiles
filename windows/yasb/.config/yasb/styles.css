@@ -1,0 +1,107 @@
+/* Noctalia look: floating rounded bar, workspace pills holding the workspace
+   number plus its apps' icons, focused pill in the primary colour.
+   Colours follow shared/alacritty/themes/noctalia.toml (Noctalia generates them
+   from the wallpaper, so update both together). */
+:root {
+    /* near-opaque: at Noctalia's 0.5 the cream turns muddy grey over dark wallpapers */
+    --bg: rgba(236, 234, 223, 0.92);
+    --surface: #d4d0ba;
+    --surface-hover: #c6c1a6;
+    --fg: #1b1a18;
+    --muted: #5b5953;
+    --primary: #6c6013;
+    --on-primary: #eceadf;
+}
+
+* {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg);
+    /* yasb renders with GDI by default, which only knows the short legacy name (NFP);
+       the long name is for YASB_FONT_ENGINE=native (DirectWrite) */
+    font-family: "JetBrainsMono NFP", "JetBrainsMono Nerd Font Propo", "Segoe Fluent Icons", "Segoe MDL2 Assets", "Segoe UI";
+}
+
+.yasb-bar {
+    background-color: var(--bg);
+    border-radius: 16px;
+    padding: 0 6px;
+}
+
+.container-left,
+.container-center,
+.container-right {
+    margin: 0 2px;
+}
+
+/* every widget is a capsule, like Noctalia's bar groups */
+.widget-container {
+    background-color: var(--surface);
+    padding: 0 10px;
+    margin: 0 3px;
+    min-height: 26px;
+    max-height: 26px;
+    border-radius: 13px;
+}
+.widget-container:hover {
+    background-color: var(--surface-hover);
+}
+.label {
+    padding: 0 2px;
+}
+
+/* workspaces: the container is just a row; each pill is its own capsule */
+.glazewm-workspaces .widget-container,
+.glazewm-workspaces .widget-container:hover {
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
+}
+.glazewm-workspaces .ws-btn {
+    background-color: var(--surface);
+    min-height: 26px;
+    max-height: 26px;
+    border-radius: 13px;
+    padding: 0 10px;
+    margin: 0 3px;
+    transition: background-color 150ms ease-out;
+}
+.glazewm-workspaces .ws-btn .label {
+    font-weight: 700;
+    color: var(--muted);
+    padding: 0;
+}
+.glazewm-workspaces .ws-btn .icon {
+    margin-left: 6px;
+}
+.glazewm-workspaces .ws-btn:hover {
+    background-color: var(--surface-hover);
+}
+/* visible on another monitor */
+.glazewm-workspaces .ws-btn.active_populated .label,
+.glazewm-workspaces .ws-btn.active_empty .label {
+    color: var(--fg);
+}
+.glazewm-workspaces .ws-btn.focused_populated,
+.glazewm-workspaces .ws-btn.focused_empty {
+    background-color: var(--primary);
+}
+.glazewm-workspaces .ws-btn.focused_populated .label,
+.glazewm-workspaces .ws-btn.focused_empty .label {
+    color: var(--on-primary);
+}
+.glazewm-workspaces .offline-status {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.clock-widget .label {
+    font-weight: 700;
+}
+
+.tooltip {
+    background-color: var(--surface);
+    color: var(--fg);
+    border-radius: 8px;
+    padding: 6px 10px;
+}
