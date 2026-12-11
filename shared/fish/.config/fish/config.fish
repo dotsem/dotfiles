@@ -70,6 +70,10 @@ if status is-interactive
         abbr --add clipboard 'xsel -ib'
     end
 
+    # docker
+    abbr --add dcd 'docker compose down'
+    abbr --add dcu 'docker compose up'
+
     # pnpm
     abbr --add pp pnpm
 
