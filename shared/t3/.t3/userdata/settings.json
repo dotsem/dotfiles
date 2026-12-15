@@ -92,6 +92,8 @@
   ],
   "linkedEnvironmentsEnabled": true,
   "mcpGatewayEnabled": true,
+  "branchNamingMode": "semantic",
+  "branchNamePrefix": "",
   "removeAgentCreditsOnMerge": true,
   "sourceControlWritingStyle": {
     "mode": "custom",
