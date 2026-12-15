@@ -40,11 +40,16 @@
     "claude-in-chrome": "name-only",
     "anthropic-skills:computer-use": "off",
     "anthropic-skills:deep-research": "off",
-    "anthropic-skills:google-workspace": "off"
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:android-widget-builder": "off",
+    "anthropic-skills:iphone-widget-builder": "off",
+    "ponytail:ponytail-help": "off"
   },
   "enabledPlugins": {
     "ponytail@ponytail": true,
-    "superpowers@anthropic-plugin-directory": true
+    "superpowers@anthropic-plugin-directory": false,
+    "frontend-design@anthropic-plugin-directory": true,
+    "github@anthropic-plugin-directory": false
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -98,5 +103,8 @@
       }
     }
   },
-  "theme": "auto"
+  "theme": "auto",
+  "permissions": {
+    "defaultMode": "auto"
+  }
 }
