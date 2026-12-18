@@ -77,6 +77,9 @@ if status is-interactive
     # pnpm
     abbr --add pp pnpm
 
+    # just
+    abbr --add j just
+
     # shutdown now
     abbr --add nuke 'shutdown now'
 
@@ -140,3 +143,8 @@ if status is-interactive
     mise activate fish | source
 
 end
+
+# >>> C# Dev Kit .NET environment >>>
+set -gx DOTNET_ROOT /usr/share/dotnet
+fish_add_path --path --move -- /usr/bin
+# <<< C# Dev Kit .NET environment <<<
