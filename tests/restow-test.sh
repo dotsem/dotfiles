@@ -42,6 +42,16 @@ out=$(SKIP=zed bash "$repo/restow.sh" -f shared linux macos)
 check "rerun removes nothing" bash -c '! grep -q "remove conflicting" <<<"$1"' _ "$out"
 check "macos links are not treated as stale" bash -c '! grep -q "unlink stale" <<<"$1"' _ "$out"
 
+rm -rf "$HOME/.config/niri" "$HOME/.config/karabiner"
+SKIP=zed bash "$repo/restow.sh" >/dev/null 2>&1 || true
+if [[ $(uname) == Darwin ]]; then
+  check "no profile args stows macos on darwin" test -L "$HOME/.config/karabiner"
+  check "no profile args skips linux on darwin" test ! -e "$HOME/.config/niri"
+else
+  check "no profile args stows linux on linux" test -L "$HOME/.config/niri"
+  check "no profile args skips macos on linux" test ! -e "$HOME/.config/karabiner"
+fi
+
 check "unknown flag is rejected" bash -c '! bash "$1" -x 2>/dev/null' _ "$repo/restow.sh"
 
 [[ $fails -eq 0 ]] || { echo "$fails failed"; exit 1; }

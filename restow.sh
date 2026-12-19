@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Restow dotfiles packages into $HOME.
-# usage: [SKIP="bash ..."] ./restow.sh [-n] [-f] [profile...]   (default profiles: shared linux)
+# usage: [SKIP="bash ..."] ./restow.sh [-n] [-f] [profile...]   (default profiles: shared + linux or macos)
 #   -n  dry run
 #   -f  delete files that block a link first (unattended first boot); never touches repo files
 set -euo pipefail
@@ -17,7 +17,9 @@ while [[ ${1:-} == -* ]]; do
   shift
 done
 profiles=("$@")
-[[ ${#profiles[@]} -gt 0 ]] || profiles=(shared linux)
+if [[ ${#profiles[@]} -eq 0 ]]; then
+  if [[ $(uname) == Darwin ]]; then profiles=(shared macos); else profiles=(shared linux); fi
+fi
 
 # links left behind by older layouts (broken, or pointing at a top-level package dir)
 while IFS= read -r -d '' link; do
