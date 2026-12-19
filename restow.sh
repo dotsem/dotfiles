@@ -1,11 +1,21 @@
 #!/usr/bin/env bash
 # Restow dotfiles packages into $HOME.
-# usage: [SKIP="bash ..."] ./restow.sh [-n] [profile...]   (default profiles: shared linux)
+# usage: [SKIP="bash ..."] ./restow.sh [-n] [-f] [profile...]   (default profiles: shared linux)
+#   -n  dry run
+#   -f  delete files that block a link first (unattended first boot); never touches repo files
 set -euo pipefail
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 dry=()
-if [[ ${1:-} == -n ]]; then dry=(-n); shift; fi
+force=0
+while [[ ${1:-} == -* ]]; do
+  case $1 in
+    -n) dry=(-n) ;;
+    -f) force=1 ;;
+    *) echo "unknown flag: $1" >&2; exit 1 ;;
+  esac
+  shift
+done
 profiles=("$@")
 [[ ${#profiles[@]} -gt 0 ]] || profiles=(shared linux)
 
@@ -13,14 +23,14 @@ profiles=("$@")
 while IFS= read -r -d '' link; do
   target=$(readlink "$link")
   case $target in
-    *.dotfiles/shared/* | *.dotfiles/linux/* | *.dotfiles/windows/*) continue ;;
+    *.dotfiles/shared/* | *.dotfiles/linux/* | *.dotfiles/windows/* | *.dotfiles/macos/*) continue ;;
   esac
   if [[ ! -e $link || $target == *.dotfiles/* ]]; then
     echo "unlink stale $link -> $target"
     [[ ${#dry[@]} -gt 0 ]] || rm "$link"
   fi
 done < <(find "$HOME" -maxdepth 12 \
-  \( -path "$root" -o -path "$HOME/.cache" -o -path "$HOME/.npm" -o -path "$HOME/.cargo" -o -path "$HOME/.rustup" -o -path "$HOME/.local/share" -o -name node_modules \) -prune -o \
+  \( -path "$root" -o -path "$HOME/.cache" -o -path "$HOME/.npm" -o -path "$HOME/.cargo" -o -path "$HOME/.rustup" -o -path "$HOME/.local/share" -o -path "$HOME/Library" -o -name node_modules \) -prune -o \
   -type l -lname '*.dotfiles/*' -print0 2>/dev/null)
 
 for profile in "${profiles[@]}"; do
@@ -30,6 +40,21 @@ for profile in "${profiles[@]}"; do
     name=$(basename "$d")
     [[ " ${SKIP:-} " == *" $name "* ]] || pkgs+=("$name")
   done
+  if [[ $force -eq 1 ]]; then
+    for pkg in "${pkgs[@]}"; do
+      while IFS= read -r -d '' src; do
+        target="$HOME/${src#"$root/$profile/$pkg/"}"
+        [[ -e $target || -L $target ]] || continue
+        # already ours: a stow link, or reached through a folded directory link
+        [[ -L $target && $(readlink "$target") == *.dotfiles/* ]] && continue
+        parent=$(cd "$(dirname "$target")" 2>/dev/null && pwd -P || true)
+        [[ $parent == "$root"* ]] && continue
+        echo "remove conflicting $target"
+        [[ ${#dry[@]} -gt 0 ]] || rm -rf "$target"
+      done < <(find "$root/$profile/$pkg" ! -type d -print0)
+    done
+  fi
+
   echo "stow $profile: ${pkgs[*]}"
   stow "${dry[@]}" -R -d "$root/$profile" -t "$HOME" "${pkgs[@]}"
 done

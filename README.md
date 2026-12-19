@@ -32,6 +32,7 @@ It also includes my wallpapers ([check them out](#wallpapers))
 | `linux/dms` | **Legacy** | DankMaterialShell plugins, hooks, and themes |
 | `windows/leopardwm`, `windows/autohotkey` | **Active** | Niri keybinds on Windows: LeopardWM scrolling tiling plus AutoHotkey launch binds |
 | `windows/yasb` | **Active** | Noctalia-style top bar with LeopardWM workspace pills |
+| `macos/karabiner` | **Active** | Caps Lock → Hyper/Escape, left Ctrl ↔ fn on the built-in keyboard. Stow with `./restow.sh shared macos` |
 | `windows/wsl` | **Active** | `.wslconfig`: keeps the WSL distro running so new terminals start warm |
 | `windows/alacritty` | **Active** | Windows overlay that imports `shared/alacritty` and opens WSL |
 | `linux/i3`, `linux/waybar` | **Legacy** | Historical X11 and Wayland status bar configurations |
