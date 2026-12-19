@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Runs restow.sh against a throwaway $HOME and checks what it links and deletes.
+# usage: tests/restow-test.sh
+set -euo pipefail
+
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+export HOME=$tmp/home
+repo=$HOME/.dotfiles
+fails=0
+
+check() { # check <description> <command...>
+  if "${@:2}"; then echo "ok   $1"; else echo "FAIL $1"; fails=$((fails + 1)); fi
+}
+
+mkdir -p "$repo"/shared/{fish/.config/fish,zed/.config/zed} \
+  "$repo"/linux/niri/.config/niri "$repo"/macos/karabiner/.config/karabiner
+cp "$here/restow.sh" "$repo/"
+echo repo >"$repo/shared/fish/.config/fish/config.fish"
+echo repo >"$repo/shared/zed/.config/zed/settings.json"
+echo repo >"$repo/linux/niri/.config/niri/config.kdl"
+echo repo >"$repo/macos/karabiner/.config/karabiner/karabiner.json"
+
+# a real file blocking a link, and one belonging to a skipped package
+mkdir -p "$HOME/.config/fish" "$HOME/.config/zed"
+echo user >"$HOME/.config/fish/config.fish"
+echo user >"$HOME/.config/zed/settings.json"
+
+# stow's own dry run still sees the conflict -f would have removed, and exits non-zero
+out=$(SKIP=zed bash "$repo/restow.sh" -n -f shared linux macos 2>&1 || true)
+check "dry run deletes nothing" grep -qx user "$HOME/.config/fish/config.fish"
+check "dry run reports the conflict" grep -q "remove conflicting $HOME/.config/fish/config.fish" <<<"$out"
+
+SKIP=zed bash "$repo/restow.sh" -f shared linux macos >/dev/null
+check "-f replaces a blocking file with a link" test -L "$HOME/.config/fish/config.fish"
+check "-f leaves skipped packages alone" grep -qx user "$HOME/.config/zed/settings.json"
+check "new directories are folded" test -L "$HOME/.config/niri"
+check "repo files survive" grep -qx repo "$repo/linux/niri/.config/niri/config.kdl"
+
+out=$(SKIP=zed bash "$repo/restow.sh" -f shared linux macos)
+check "rerun removes nothing" bash -c '! grep -q "remove conflicting" <<<"$1"' _ "$out"
+check "macos links are not treated as stale" bash -c '! grep -q "unlink stale" <<<"$1"' _ "$out"
+
+check "unknown flag is rejected" bash -c '! bash "$1" -x 2>/dev/null' _ "$repo/restow.sh"
+
+[[ $fails -eq 0 ]] || { echo "$fails failed"; exit 1; }
