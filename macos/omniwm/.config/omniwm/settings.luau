@@ -47,6 +47,10 @@ return {
     containerPrimarySpanPresets = { 1 / 3, 1 / 2, 2 / 3 },
     -- niri's empty default-column-width: let the app pick its width
     defaultContainerPrimarySpan = "app",
+    -- niri never resizes columns behind your back: a lone window keeps its own width,
+    -- and opening another doesn't shrink the existing ones
+    singleWindowFit = "container_primary_span",
+    keepExistingWindowWidth = true,
   },
   borders = {
     width = 4,
@@ -55,10 +59,13 @@ return {
   },
   -- its Option+` default sits on the ISO < key, which is AltGr+< (backslash)
   quakeTerminal = { enabled = false },
-  -- niri muscle memory: 4 fingers sideways scrolls columns, 4 up opens the overview.
-  -- 3 fingers stay with macOS three-finger drag.
+  -- niri muscle memory: 3 fingers sideways scrolls columns, 3 up/down switches workspaces,
+  -- 4 up opens the overview. macOS's own 3/4-finger gestures are off in nix-config defaults.nix.
   gestures = {
-    fingerCount = 4,
+    fingerCount = 3,
+    workspaceSwipeEnabled = true,
+    workspaceSwipeFingerCount = 3,
+    workspaceSwipeAxis = "vertical",
     overviewGestureEnabled = true,
     overviewGestureFingerCount = 4,
   },
