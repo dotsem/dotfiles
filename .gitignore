@@ -6,6 +6,9 @@ __pycache__/
 *.pyc
 *.swp
 
+# omniwm rewrites its type definitions next to settings.luau on every launch
+macos/omniwm/.config/omniwm/omniwm-config.d.luau
+
 # OBS Studio
 linux/obs-studio/.config/obs-studio/logs/
 linux/obs-studio/.config/obs-studio/profiler_data/
