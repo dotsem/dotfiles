@@ -18,3 +18,11 @@ linux/obs-studio/.config/obs-studio/basic/profiles/Untitled/
 # TuxGuitar
 linux/tuxguitar/cache/
 linux/tuxguitar/config/history.properties
+# Claude Code: stow folds ~/.claude into this repo, so it writes its runtime state here
+# (transcripts, file history, shell snapshots). Allowlist the hand-written config instead.
+shared/claude/.claude/*
+!shared/claude/.claude/CLAUDE.md
+!shared/claude/.claude/settings.json
+!shared/claude/.claude/rules/
+!shared/claude/.claude/skills/
+shared/claude/.claude/skills/synced/
