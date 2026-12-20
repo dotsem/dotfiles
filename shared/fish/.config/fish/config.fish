@@ -9,41 +9,48 @@ set -gx EDITOR nano
 set -gx VISUAL code
 set -gx RUSTC_WRAPPER sccache
 
-# paths
-fish_add_path ~/.local/bin
-fish_add_path ~/go/bin
-fish_add_path ~/flutter/bin
-fish_add_path ~/.cargo/bin
-fish_add_path ~/.dotnet/tools
+# Session-only (--global --path): the default writes a universal fish_user_paths into the tracked
+# fish_variables, which carried linux /home/sem paths to macos, where /home is autofs and every
+# command lookup then stalled ~7ms per entry. Missing dirs are skipped, so linux-only paths drop out.
+fish_add_path --global --path ~/.local/bin
+fish_add_path --global --path ~/go/bin
+fish_add_path --global --path ~/flutter/bin
+fish_add_path --global --path ~/.cargo/bin
+fish_add_path --global --path ~/.dotnet/tools
 
 # temp paths
-fish_add_path ~/.platformio/packages/toolchain-xtensa-esp32s3/bin
+fish_add_path --global --path ~/.platformio/packages/toolchain-xtensa-esp32s3/bin
 
 # shell config
 if status is-interactive
+
+    # Source a tool's init script from a cache instead of generating it on every shell start
+    # (starship+atuin+zoxide cost ~600ms per launch). The cache is keyed on the resolved
+    # binary and the arguments, so a nix upgrade or a changed flag regenerates it.
+    function __cached_init
+        set -l bin (command -s $argv[1]); or return
+        set -l key (path resolve $bin) $argv[2..]
+        set -l file ~/.cache/fish/init/$argv[1].fish
+        read -l cached <$file.key 2>/dev/null
+        if test "$cached" != "$key"; or not test -s $file
+            mkdir -p (path dirname $file)
+            $argv >$file; or return
+            echo $key >$file.key
+        end
+        source $file
+    end
 
     # load plugins
     # ------------
 
     # better prompt
-    if type -q starship
-        starship init fish | source
-    end
+    __cached_init starship init fish --print-full-init
 
     # better cd
-    if type -q zoxide
-        zoxide init fish | source
-    end
-
-    # faster node manager
-    if type -q fnm
-        fnm env --use-on-cd | source
-    end
+    __cached_init zoxide init fish
 
     # history
-    if type -q atuin
-        atuin init fish | source
-    end
+    __cached_init atuin init fish
 
     # abbreviations
     # -------------
@@ -135,12 +142,9 @@ if status is-interactive
     end
 
     # pnpm
-    set -gx PNPM_HOME "/home/sem/.local/share/pnpm"
-    if not string match -q -- $PNPM_HOME $PATH
-        set -gx PATH "$PNPM_HOME" $PATH
-    end
+    set -gx PNPM_HOME $HOME/.local/share/pnpm
+    fish_add_path --global --path $PNPM_HOME
     # pnpm end
-    mise activate fish | source
 
 end
 
