@@ -46,6 +46,25 @@
                 "to": [{ "key_code": "left_control" }]
               }
             ]
+          },
+          {
+            "description": "Ctrl+Backspace deletes a word (macOS uses Option+Backspace); terminals keep Ctrl+Backspace",
+            "manipulators": [
+              {
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": ["^org\\.alacritty$", "^com\\.apple\\.Terminal$"]
+                  }
+                ],
+                "from": {
+                  "key_code": "delete_or_backspace",
+                  "modifiers": { "mandatory": ["control"], "optional": ["shift", "caps_lock"] }
+                },
+                "to": [{ "key_code": "delete_or_backspace", "modifiers": ["left_option"] }]
+              }
+            ]
           }
         ]
       }
