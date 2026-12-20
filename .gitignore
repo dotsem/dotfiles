@@ -26,3 +26,4 @@ shared/claude/.claude/*
 !shared/claude/.claude/rules/
 !shared/claude/.claude/skills/
 shared/claude/.claude/skills/synced/
+shared/claude/.claude/skills/.trash/
