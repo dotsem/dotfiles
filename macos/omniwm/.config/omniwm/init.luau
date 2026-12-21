@@ -7,8 +7,15 @@
 local wm = omniwm
 local cmd, act = wm.cmd, wm.act
 
-local function bind(chord, action)
-  wm.keymap.set("Left Option+" .. chord, action)
+local function bind(chord, action, opts)
+  wm.keymap.set("Left Option+" .. chord, action, opts)
+end
+
+-- niri's Mod+Ctrl is the corner key, which karabiner sends as Cmd in apps but Ctrl in
+-- terminals, so corner binds go on both. side effect: Option+thumb fires them too
+local function bindCorner(key, action, opts)
+  bind("Command+" .. key, action, opts)
+  bind("Control+" .. key, action, opts)
 end
 
 local function spotify(verb)
@@ -20,7 +27,7 @@ bind("Return", act.launch({ "/usr/bin/open", "-na", "Alacritty" }))
 -- like niri's spawn: a new window every time. -n hands off to the running brave,
 -- which opens the window itself; openApp would only focus an existing one
 bind("G", act.launch({ "/usr/bin/open", "-na", "Brave Browser", "--args", "--new-window" }))
-bind("Control+X", act.openApp("com.apple.finder"))
+bindCorner("X", act.openApp("com.apple.finder"))
 bind("Semicolon", act.launch({ "/usr/bin/open", "-na", "Alacritty", "--args", "-e", "/run/current-system/sw/bin/btop" })) -- AZERTY M
 bind("I", act.launch({ "/usr/sbin/screencapture", "-i", "-c" }))
 bind("Shift+I", act.launch({ "/usr/sbin/screencapture", "-i", "-c" }))
@@ -34,7 +41,7 @@ bind("M", cmd.openSettings()) -- AZERTY comma
 
 -- media
 bind("K", spotify("playpause"))
-bind("Control+K", spotify("previous track"))
+bindCorner("K", spotify("previous track"))
 bind("Shift+K", spotify("next track"))
 
 -- windows and columns (AZERTY Q/D = US A/D)
@@ -47,10 +54,10 @@ bind("Shift+D", cmd.moveColumn("right"))
 -- niri's Mod+Alt can't exist when Mod is Option
 bind("Home", cmd.focusColumn("first"))
 bind("End", cmd.focusColumn("last"))
-bind("Control+A", cmd.moveColumnToFirst())
-bind("Control+D", cmd.moveColumnToLast())
+bindCorner("A", cmd.moveColumnToFirst())
+bindCorner("D", cmd.moveColumnToLast())
 bind("F", cmd.toggleContainerFullPrimarySpan())
-bind("Control+F", cmd.toggleFullscreen())
+bindCorner("F", cmd.toggleFullscreen())
 bind("Shift+F", cmd.expandContainerToAvailablePrimarySpan())
 bind("Shift+V", cmd.toggleFocusedWindowFloating())
 bind("Z", cmd.consumeOrExpelWindowLeft()) -- AZERTY W
@@ -66,7 +73,7 @@ bind("Shift+S", cmd.moveColumnToWorkspace("down"))
 -- the number row by position: & é " ' ( § è ! ç
 for n = 1, 9 do
   bind(tostring(n), cmd.switchWorkspace(n))
-  bind("Control+" .. n, cmd.moveToWorkspace(n))
+  bindCorner(tostring(n), cmd.moveToWorkspace(n))
 end
 
 -- monitors (AZERTY A/E = US Q/E)
@@ -189,78 +196,4 @@ wm.on("workspace.active", function(event)
   end
 end, { reads = { "workspaces", "windows", "details" } })
 
--- niri's move-workspace-up/down (Mod+Ctrl+Z/S): OmniWM can't reorder workspaces, so swap the
--- windows of two neighbours in one batch, in column order, and follow them.
-local function byColumn(a, b)
-  return (a.columnIndex or a.column or 0) < (b.columnIndex or b.column or 0)
-end
-
-local function windowsOn(ctx, row)
-  local list = {}
-  for _, w in ctx.windows or {} do
-    if w.workspace == row.name or w.workspace == row.id then
-      table.insert(list, w)
-    end
-  end
-  table.sort(list, byColumn)
-  return list
-end
-
--- The batch refuses the focused window, so that one moves on its own afterwards.
--- shortcut: it lands in the last column. move-column-to-index dispatched from Lua is ignored in
--- v0.9.5 (the CLI works); restore its column once a newer OmniWM honours that dispatch.
-local function swapWorkspaceWindows(ctx, from, to)
-  local focusedId = ctx.focusTarget and ctx.focusTarget.id
-  local rows, focused = {}, nil
-  local function queue(source, dest)
-    for _, w in windowsOn(ctx, source) do
-      if w.id == focusedId then
-        focused = { window = w, dest = dest }
-      else
-        table.insert(rows, { action = "move-to-workspace", id = w.id, workspaceId = dest.id, fromWorkspaceId = source.id })
-        -- the move alone inserts next to the target's active column, scrambling the order
-        local column = w.columnIndex or w.column
-        if column then
-          table.insert(rows, { action = "place-in-own-column", id = w.id, slot = column, fromWorkspaceId = source.id })
-        end
-      end
-    end
-  end
-  queue(from, to)
-  queue(to, from)
-  if #rows > 0 then
-    wm.dispatch("batch", rows)
-  end
-  if focused then
-    wm.dispatch("window", "move-to-workspace", focused.window.id, focused.dest.name)
-  end
-  return focused and focused.window
-end
-
-local function moveWorkspace(step)
-  return function(ctx)
-    local current = nil
-    for _, row in ctx.workspaces or {} do
-      if row.current then
-        current = row
-      end
-    end
-    local target = current and current.number and current.number + step
-    -- never past the trailing empty workspace, or a gap opens up
-    if target == nil or target < 1 or target > trailingEmptyNumber(ctx) then
-      return
-    end
-    local targetRow = workspaceRow(ctx, tostring(target))
-    if targetRow then
-      local focused = swapWorkspaceWindows(ctx, current, targetRow)
-      wm.dispatch("workspace", "focus-name", targetRow.name)
-      if focused then
-        wm.dispatch("window", "focus", focused.id)
-      end
-    end
-  end
-end
-
-local workspaceReads = { reads = { "workspaces", "windows", "details", "focusTarget" } }
-wm.keymap.set("Left Option+Control+W", moveWorkspace(-1), workspaceReads)
-wm.keymap.set("Left Option+Control+S", moveWorkspace(1), workspaceReads)
+require("./workspace-swap")(workspaceRow, trailingEmptyNumber, bindCorner)

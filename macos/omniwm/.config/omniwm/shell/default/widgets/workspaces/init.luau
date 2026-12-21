@@ -18,6 +18,7 @@ type Metrics = {
     capsule: boolean,
     indicator: string,
     compact: boolean,
+    hideInactiveIcons: boolean,
     occupiedBackground: boolean,
     showColumnGroups: boolean,
     markerAlways: boolean,
@@ -35,6 +36,7 @@ local function metrics(ctx: Context, style: BarStyle, settings: { [string]: any 
     local m = { across = across, item = if capsule and indicator ~= "pills" then across - 4 else across,
         icon = look.px(ctx, "icon"), slot = look.px(ctx, "slot"), scale = look.scale(ctx),
         vertical = style.vertical, capsule = capsule, indicator = indicator, compact = settings.compact == true,
+        hideInactiveIcons = settings.hideInactiveIcons == true,
         occupiedBackground = settings.occupiedBackground == true, showColumnGroups = settings.showColumnGroups == true,
         markerAlways = false, focusCue = false, separator = true, tight = false }
     if look.workspaceMetrics then
@@ -320,7 +322,7 @@ local function workspacePill(ctx: Context, workspace: BarWorkspace, bar: Bar, m:
     local sizes = { edge }
     local tiled, floating = {}, {}
     local columns: { [number]: number }? = nil
-    if not m.compact then
+    if not m.compact and (workspace.focused or not m.hideInactiveIcons) then
         for _, item in ipairs(workspace.windows) do
             if item.floating then
                 floating[#floating + 1] = windowIcon(item, workspace, bar, m, 0)
@@ -431,29 +433,11 @@ local function hiddenBadge()
         ui.box{ w = 3, h = 1 } }
 end
 
--- Niri-style: every workspace up to and including one empty one after the last occupied (empty
--- gaps in between stay visible). Relies on bar.workspaces being in workspace order.
-local function shownWorkspaces(list: { BarWorkspace }): { BarWorkspace }
-    local lastOccupied = 0
-    for i, workspace in ipairs(list) do
-        if #workspace.windows > 0 then
-            lastOccupied = i
-        end
-    end
-    local shown = {}
-    for i, workspace in ipairs(list) do
-        if i <= lastOccupied + 1 or workspace.focused then
-            shown[#shown + 1] = workspace
-        end
-    end
-    return shown
-end
-
 local function strip(ctx: Context, bar: Bar, m: Metrics)
     local pills = { gap = if m.tight or m.indicator ~= "pills" then 2 else 6 }
     local cells = {}
     local length: number? = 0
-    for _, workspace in ipairs(shownWorkspaces(bar.workspaces)) do
+    for _, workspace in ipairs(bar.workspaces) do
         if bar.island == "all" or workspace.focused == (bar.island == "active") then
             local node, cell = workspacePill(ctx, workspace, bar, m)
             pills[#pills + 1] = node
