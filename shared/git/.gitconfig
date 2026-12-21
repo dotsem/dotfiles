@@ -1,0 +1,9 @@
+[user]
+	name = Sem Van Broekhoven
+	email = 144097969+dotsem@users.noreply.github.com
+[pull]
+	rebase = false
+[init]
+	defaultBranch = main
+[core]
+	hooksPath = ~/.config/git/hooks
