@@ -26,13 +26,13 @@ It also includes my wallpapers ([check them out](#wallpapers))
 | `shared/alacritty` | **Active** | Primary GPU-accelerated terminal configuration |
 | `shared/zed`, `shared/nvim` | **Active** | Editor settings and preferences |
 | `linux/wireplumber` | **Active** | PipeWire audio endpoints and channel configuration |
-| `linux/wallpapers` | **Active** | Curated high-resolution wallpapers deployed to `~/Pictures/wallpapers` |
+| `shared/wallpapers` | **Active** | Curated high-resolution wallpapers deployed to `~/Pictures/wallpapers` |
 | `shared/fastfetch`, `shared/btop` | **Active** | System telemetry and hardware monitoring configurations |
 | `linux/hypr` | **Legacy** | Hyprland compositor configurations, scripts, and monitor profiles |
 | `linux/dms` | **Legacy** | DankMaterialShell plugins, hooks, and themes |
 | `windows/leopardwm`, `windows/autohotkey` | **Active** | Niri keybinds on Windows: LeopardWM scrolling tiling plus AutoHotkey launch binds |
 | `windows/yasb` | **Active** | Noctalia-style top bar with LeopardWM workspace pills |
-| `macos/karabiner` | **Active** | Caps Lock → Hyper/Escape, left Ctrl ↔ fn on the built-in keyboard. Stow with `./restow.sh shared macos` |
+| `macos/karabiner` | **Active** | Left Ctrl ↔ fn on the built-in keyboard. Stow with `./restow.sh shared macos` |
 | `macos/omniwm` | **Active** | OmniWM (niri-style tiling) settings and Left-Option keybinds mirroring `linux/niri` |
 | `windows/wsl` | **Active** | `.wslconfig`: keeps the WSL distro running so new terminals start warm |
 | `windows/alacritty` | **Active** | Windows overlay that imports `shared/alacritty` and opens WSL |
@@ -58,8 +58,8 @@ Packages are GNU Stow packages targeting `$HOME`, grouped by where they apply:
 
 | Profile | Contents | Deployed on |
 | :--- | :--- | :--- |
-| `shared/` | fish, bash, git, nvim, zed, lf, btop, fastfetch, alacritty, claude, codex, t3 | every Linux host, including WSL |
-| `linux/` | niri, noctalia, gtk, wireplumber, wallpapers, legacy configs | Linux desktops |
+| `shared/` | fish, bash, git, nvim, zed, lf, btop, fastfetch, alacritty, claude, codex, t3, wallpapers | every Linux host, including WSL |
+| `linux/` | niri, noctalia, gtk, wireplumber, legacy configs | Linux desktops |
 | `windows/` | leopardwm, autohotkey, yasb, alacritty overlay, wsl | native Windows, through `install.ps1` |
 
 On NixOS the `dotfiles-setup` service in [nix-config](https://github.com/dotsem/nix-config) clones this repo and stows the right profiles per host.
@@ -109,12 +109,12 @@ Things I collected across the years. Shout-out to discord & [wallhaven](https://
 
 | Preview | Metadata & Description |
 | :--- | :--- |
-| <img src="linux/wallpapers/Pictures/wallpapers/wallhaven-je9wow_1920x1080.png" width="420" alt="Salisbury Cathedral from the Bishop's Grounds" /> | **Salisbury Cathedral from the Bishop's Grounds**<br>**Artist**: John Constable<br>**Resolution**: 1920x1080 |
-| <img src="linux/wallpapers/Pictures/wallpapers/trying-to-find-the-window-class-of-this-pop-up-doesnt-v0-keoow5nnp9kh1.webp" width="420" alt="Autumn Lake & Mountain Cliff" /> | **Autumn Lake & Mountain Cliff**<br>**Theme**: Alpine lake reflection (Ayu dark palette)<br>**Resolution**: 5967x3978 (Ultra HD) |
-| <img src="linux/wallpapers/Pictures/wallpapers/wallhaven-8g333k.png" width="420" alt="Renaissance Cloister Courtyard" /> | **Renaissance Cloister Courtyard**<br>**Style**: Classical architectural courtyard oil painting<br>**Resolution**: 4921x2768 (5K) |
-| <img src="linux/wallpapers/Pictures/wallpapers/Cathedral.jpg" width="420" alt="Gothic Cathedral Facade" /> | **Gothic Cathedral Facade**<br>**Style**: Atmospheric Gothic cathedral architecture<br>**Resolution**: 3840x2304 (4K) |
-| <img src="linux/wallpapers/Pictures/wallpapers/Bierstadt_-_Mount_Baker__Washington.jpg" width="420" alt="Mount Baker, Washington" /> | **Mount Baker, Washington**<br>**Artist**: Albert Bierstadt<br>**Resolution**: 2052x1440 |
-| <img src="linux/wallpapers/Pictures/wallpapers/wallhaven-3qrdr6.jpg" width="420" alt="The Fortress of Sonnenstein above Pirna" /> | **The Fortress of Sonnenstein above Pirna**<br>**Artist**: Bernardo Bellotto<br>**Resolution**: 4421x2500 (4K) |
-| <img src="linux/wallpapers/Pictures/wallpapers/wallhaven-wyv9qx.jpg" width="420" alt="Historic Harbor with Galleons" /> | **Historic Harbor with Galleons**<br>**Artist**: Darek Zabrocki<br>**Resolution**: 2560x1440 (QHD) |
-| <img src="linux/wallpapers/Pictures/wallpapers/4vztk5m7p9651.jpg" width="420" alt="Sunlight Through Misty Autumn Forest" /> | **Sunlight Through Misty Autumn Forest**<br>**Style**: Autumn tree canopy with morning light rays<br>**Resolution**: 3840x2160 (4K UHD) |
-| <img src="linux/wallpapers/Pictures/wallpapers/wp14588072-knocked-loose-desktop-wallpapers.jpg" width="420" alt="Knocked Loose - Deep Forest Neon Cross" /> | **Knocked Loose - Neon Cross**<br>**Album**: *You Won't Go Before You're Supposed To*<br>**Resolution**: 3000x1500<br> |
+| <img src="shared/wallpapers/Pictures/wallpapers/wallhaven-je9wow_1920x1080.png" width="420" alt="Salisbury Cathedral from the Bishop's Grounds" /> | **Salisbury Cathedral from the Bishop's Grounds**<br>**Artist**: John Constable<br>**Resolution**: 1920x1080 |
+| <img src="shared/wallpapers/Pictures/wallpapers/trying-to-find-the-window-class-of-this-pop-up-doesnt-v0-keoow5nnp9kh1.webp" width="420" alt="Autumn Lake & Mountain Cliff" /> | **Autumn Lake & Mountain Cliff**<br>**Theme**: Alpine lake reflection (Ayu dark palette)<br>**Resolution**: 5967x3978 (Ultra HD) |
+| <img src="shared/wallpapers/Pictures/wallpapers/wallhaven-8g333k.png" width="420" alt="Renaissance Cloister Courtyard" /> | **Renaissance Cloister Courtyard**<br>**Style**: Classical architectural courtyard oil painting<br>**Resolution**: 4921x2768 (5K) |
+| <img src="shared/wallpapers/Pictures/wallpapers/Cathedral.jpg" width="420" alt="Gothic Cathedral Facade" /> | **Gothic Cathedral Facade**<br>**Style**: Atmospheric Gothic cathedral architecture<br>**Resolution**: 3840x2304 (4K) |
+| <img src="shared/wallpapers/Pictures/wallpapers/Bierstadt_-_Mount_Baker__Washington.jpg" width="420" alt="Mount Baker, Washington" /> | **Mount Baker, Washington**<br>**Artist**: Albert Bierstadt<br>**Resolution**: 2052x1440 |
+| <img src="shared/wallpapers/Pictures/wallpapers/wallhaven-3qrdr6.jpg" width="420" alt="The Fortress of Sonnenstein above Pirna" /> | **The Fortress of Sonnenstein above Pirna**<br>**Artist**: Bernardo Bellotto<br>**Resolution**: 4421x2500 (4K) |
+| <img src="shared/wallpapers/Pictures/wallpapers/wallhaven-wyv9qx.jpg" width="420" alt="Historic Harbor with Galleons" /> | **Historic Harbor with Galleons**<br>**Artist**: Darek Zabrocki<br>**Resolution**: 2560x1440 (QHD) |
+| <img src="shared/wallpapers/Pictures/wallpapers/4vztk5m7p9651.jpg" width="420" alt="Sunlight Through Misty Autumn Forest" /> | **Sunlight Through Misty Autumn Forest**<br>**Style**: Autumn tree canopy with morning light rays<br>**Resolution**: 3840x2160 (4K UHD) |
+| <img src="shared/wallpapers/Pictures/wallpapers/wp14588072-knocked-loose-desktop-wallpapers.jpg" width="420" alt="Knocked Loose - Deep Forest Neon Cross" /> | **Knocked Loose - Neon Cross**<br>**Album**: *You Won't Go Before You're Supposed To*<br>**Resolution**: 3000x1500<br> |
