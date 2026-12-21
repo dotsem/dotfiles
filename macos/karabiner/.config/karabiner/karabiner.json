@@ -24,8 +24,38 @@
             ]
           },
           {
-            "description": "Swap left Control and fn (built-in keyboard only)",
+            "description": "PC modifier positions (built-in keyboard only): cmd fn opt ctrl, so the corner key does app shortcuts like PC Ctrl. Terminals get ctrl fn opt cmd, so the corner stays Ctrl there (interrupt, history, word delete)",
             "manipulators": [
+              {
+                "type": "basic",
+                "conditions": [
+                  { "type": "device_if", "identifiers": [{ "is_built_in_keyboard": true }] },
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": ["^org\\.alacritty$", "^com\\.apple\\.Terminal$"]
+                  }
+                ],
+                "from": {
+                  "apple_vendor_top_case_key_code": "keyboard_fn",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [{ "key_code": "left_command" }]
+              },
+              {
+                "type": "basic",
+                "conditions": [
+                  { "type": "device_if", "identifiers": [{ "is_built_in_keyboard": true }] },
+                  {
+                    "type": "frontmost_application_if",
+                    "bundle_identifiers": ["^org\\.alacritty$", "^com\\.apple\\.Terminal$"]
+                  }
+                ],
+                "from": {
+                  "apple_vendor_top_case_key_code": "keyboard_fn",
+                  "modifiers": { "optional": ["any"] }
+                },
+                "to": [{ "key_code": "left_control" }]
+              },
               {
                 "type": "basic",
                 "conditions": [
@@ -37,21 +67,61 @@
               {
                 "type": "basic",
                 "conditions": [
-                  { "type": "device_if", "identifiers": [{ "is_built_in_keyboard": true }] }
+                  { "type": "device_if", "identifiers": [{ "is_built_in_keyboard": true }] },
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": ["^org\\.alacritty$", "^com\\.apple\\.Terminal$"]
+                  }
                 ],
-                "from": {
-                  "apple_vendor_top_case_key_code": "keyboard_fn",
-                  "modifiers": { "optional": ["any"] }
-                },
+                "from": { "key_code": "left_command", "modifiers": { "optional": ["any"] } },
                 "to": [{ "key_code": "left_control" }]
               }
             ]
           },
           {
-            "description": "Left Cmd+Q does nothing: it sits next to Left Option+Q (omniwm). Right Cmd+Q still quits. AZERTY Q is the US 'a' key",
+            "description": "PC-style Tab: thumb (Ctrl)+Tab switches apps like Alt+Tab, corner (Cmd)+Tab switches browser/editor tabs like Ctrl+Tab. Terminals need no rule: their thumb is already Cmd",
             "manipulators": [
               {
                 "type": "basic",
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": ["^org\\.alacritty$", "^com\\.apple\\.Terminal$"]
+                  }
+                ],
+                "from": {
+                  "key_code": "tab",
+                  "modifiers": { "mandatory": ["left_command"], "optional": ["shift"] }
+                },
+                "to": [{ "key_code": "tab", "modifiers": ["left_control"] }]
+              },
+              {
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "frontmost_application_unless",
+                    "bundle_identifiers": ["^org\\.alacritty$", "^com\\.apple\\.Terminal$"]
+                  }
+                ],
+                "from": {
+                  "key_code": "tab",
+                  "modifiers": { "mandatory": ["left_control"], "optional": ["shift"] }
+                },
+                "to": [{ "key_code": "tab", "modifiers": ["left_command"] }]
+              }
+            ]
+          },
+          {
+            "description": "Left Cmd+Q does nothing in terminals: there the thumb is Cmd again, next to Left Option+Q (omniwm). AZERTY Q is the US 'a' key",
+            "manipulators": [
+              {
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "frontmost_application_if",
+                    "bundle_identifiers": ["^org\\.alacritty$", "^com\\.apple\\.Terminal$"]
+                  }
+                ],
                 "from": {
                   "key_code": "a",
                   "modifiers": { "mandatory": ["left_command"], "optional": ["caps_lock"] }
@@ -61,7 +131,7 @@
             ]
           },
           {
-            "description": "Ctrl+Backspace deletes a word (macOS uses Option+Backspace); terminals keep Ctrl+Backspace",
+            "description": "Cmd+Backspace (corner key) deletes a word like PC Ctrl+Backspace (macOS uses Option+Backspace); terminals get Ctrl+Backspace from the corner instead",
             "manipulators": [
               {
                 "type": "basic",
@@ -73,7 +143,7 @@
                 ],
                 "from": {
                   "key_code": "delete_or_backspace",
-                  "modifiers": { "mandatory": ["control"], "optional": ["shift", "caps_lock"] }
+                  "modifiers": { "mandatory": ["left_command"], "optional": ["shift", "caps_lock"] }
                 },
                 "to": [{ "key_code": "delete_or_backspace", "modifiers": ["left_option"] }]
               }
