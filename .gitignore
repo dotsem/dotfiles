@@ -27,3 +27,11 @@ shared/claude/.claude/*
 !shared/claude/.claude/skills/
 shared/claude/.claude/skills/synced/
 shared/claude/.claude/skills/.trash/
+
+# Codex: same story as Claude Code, ~/.codex is folded into this repo. Besides sqlite state
+# and its bundled skills, it keeps login tokens (auth.json) here.
+shared/codex/.codex/*
+!shared/codex/.codex/AGENTS.md
+!shared/codex/.codex/rules/
+!shared/codex/.codex/skills/
+shared/codex/.codex/skills/.system/
