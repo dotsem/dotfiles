@@ -71,8 +71,20 @@ bind("C", cmd.alignColumn("center"))
 -- workspaces (AZERTY Z/S = US W/S)
 bind("W", cmd.switchWorkspace("prev"))
 bind("S", cmd.switchWorkspace("next"))
-bind("Shift+W", cmd.moveColumnToWorkspace("up"))
-bind("Shift+S", cmd.moveColumnToWorkspace("down"))
+-- floating windows (google drive) have no column, so those move as a single window
+local function moveToNeighbourWorkspace(columnAction, windowAction)
+  return function(ctx)
+    for _, w in ctx.windows or {} do
+      if w.id == ctx.windowId and w.floating then
+        wm.dispatch(windowAction)
+        return
+      end
+    end
+    wm.dispatch(columnAction)
+  end
+end
+bind("Shift+W", moveToNeighbourWorkspace(cmd.moveColumnToWorkspace("up"), cmd.moveToWorkspace("up")), { reads = { "windows" } })
+bind("Shift+S", moveToNeighbourWorkspace(cmd.moveColumnToWorkspace("down"), cmd.moveToWorkspace("down")), { reads = { "windows" } })
 -- the number row by position: & é " ' ( § è ! ç
 for n = 1, 9 do
   bind(tostring(n), cmd.switchWorkspace(n))

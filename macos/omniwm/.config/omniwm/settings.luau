@@ -84,6 +84,7 @@ return {
   },
   -- transparent, so the desktop wallpaper shows behind the overview instead of a tint
   overview = { backdrop = { red = 0, green = 0, blue = 0, alpha = 0 } },
+  workspaceBar = { showFloatingWindows = true },
   hotkeys = hotkeys,
   workspaces = {
     {
@@ -158,5 +159,8 @@ return {
       },
       name = "9",
     },
+  },
+  clipboard = {
+    historyEnabled = true,
   },
 }
