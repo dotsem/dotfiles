@@ -211,4 +211,5 @@ wm.on("workspace.active", function(event)
   end
 end, { reads = { "workspaces", "windows", "details" } })
 
+require("./shell/widgets/omni-quota/feed")()
 require("./workspace-swap")(workspaceRow, trailingEmptyNumber, bindCorner)
