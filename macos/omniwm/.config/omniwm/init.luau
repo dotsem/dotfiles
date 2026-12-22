@@ -31,7 +31,10 @@ bindCorner("X", act.openApp("com.apple.finder"))
 bind("Semicolon", act.launch({ "/usr/bin/open", "-na", "Alacritty", "--args", "-e", "/run/current-system/sw/bin/btop" })) -- AZERTY M
 bind("I", act.launch({ "/usr/sbin/screencapture", "-i", "-c" }))
 bind("Shift+I", act.launch({ "/usr/sbin/screencapture", "-i", "-c" }))
-bind("L", act.launch({ "/usr/bin/pmset", "displaysleepnow" }))
+-- macos's own lock shortcut: displaysleepnow only locks after the screenLock delay.
+-- keystroke picks the key by character, so "q" is right on AZERTY too
+bind("L", act.launch({ "/usr/bin/osascript", "-e",
+  'tell application "System Events" to keystroke "q" using {control down, command down}' }))
 
 -- noctalia panels -> omniwm's command palette
 bind("X", cmd.openCommandPalette("applications"))
