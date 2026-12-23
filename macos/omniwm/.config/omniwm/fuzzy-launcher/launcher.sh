@@ -34,6 +34,43 @@ open_app() {
   esac
 }
 
+# not on the PATH of apps started by launchd
+omniwmctl() { /opt/homebrew/bin/omniwmctl "$@"; }
+
+active_workspace() { omniwmctl query active-workspace | jq -r '.result.payload.workspace.rawName'; }
+
+# windows_of <bundle id>: prints "id<tab>workspace" per window
+windows_of() {
+  omniwmctl query windows |
+    jq -r --arg app "$1" '.result.payload.windows[] | select(.app.bundleId == $app) | "\(.id)\t\(.workspace.rawName)"'
+}
+
+# open_here <path>: open_app new, with the window on the workspace you're on.
+# A running app is activated before its new window exists, so its old window gets focus. OmniWM
+# follows that to the old window's workspace and puts the new one there. Fetch it back.
+open_here() {
+  local app home before id workspace
+  app=$(bundle_id "$1")
+  home=$(active_workspace)
+  before=$(windows_of "$app")
+  open_app "$1" new || return
+  # nothing to jump to, or omniwm isn't running
+  [ -n "$before" ] && [ -n "$home" ] || return 0
+
+  # 5 seconds; an app that only focuses its existing window never gets a new one
+  for _ in {1..50}; do
+    while IFS=$'\t' read -r id workspace; do
+      [[ -z $id || $before == *"$id"* ]] && continue
+      [ "$workspace" = "$home" ] && [ "$(active_workspace)" = "$home" ] && return 0
+      [ "$workspace" = "$home" ] || omniwmctl window move-to-workspace "$id" "$home"
+      omniwmctl workspace focus-name "$home"
+      omniwmctl window focus "$id"
+      return
+    done < <(windows_of "$app")
+    sleep 0.1
+  done
+}
+
 # prints the panel's path, compiling it first when a source changed and stopping the old one
 build() {
   local dir bin="$HOME/.cache/fuzzy-launcher/fuzzy-launcher"
@@ -67,6 +104,6 @@ if [ "${BASH_SOURCE[0]}" = "$0" ]; then
   case "${1:-run}" in
     run | start) run "$1" ;;
     list) list_apps /Applications /System/Applications "$HOME/Applications" /System/Library/CoreServices/Finder.app ;;
-    open) open_app "$2" "$3" ;;
+    open) if [ "$3" = new ]; then open_here "$2"; else open_app "$2" "$3"; fi ;;
   esac
 fi

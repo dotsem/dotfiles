@@ -25,9 +25,9 @@ end
 
 -- apps (niri spawn binds)
 bind("Return", act.launch({ "/usr/bin/open", "-na", "Alacritty" }))
--- like niri's spawn: a new window every time. -n hands off to the running brave,
--- which opens the window itself; openApp would only focus an existing one
-bind("G", act.launch({ "/usr/bin/open", "-na", "Brave Browser", "--args", "--new-window" }))
+-- like niri's spawn: a new window every time, on this workspace. openApp would only focus an existing one
+local FUZZY_LAUNCHER = 'exec "$HOME/.config/omniwm/fuzzy-launcher/launcher.sh"'
+bind("G", act.launch({ "/bin/bash", "-c", FUZZY_LAUNCHER .. ' open "/Applications/Brave Browser.app" new' }))
 bindCorner("X", act.openApp("com.apple.finder"))
 bind("Semicolon", act.launch({ "/usr/bin/open", "-na", "Alacritty", "--args", "-e", "/run/current-system/sw/bin/btop" })) -- AZERTY M
 bind("I", act.launch({ "/usr/sbin/screencapture", "-i", "-c" }))
@@ -37,7 +37,6 @@ bind("Shift+I", act.launch({ "/usr/sbin/screencapture", "-i", "-c" }))
 bind("L", act.launch({ "/usr/bin/osascript", "-e",
   'tell application "System Events" to keystroke "q" using {control down, command down}' }))
 
-local FUZZY_LAUNCHER = 'exec "$HOME/.config/omniwm/fuzzy-launcher/launcher.sh"'
 bind("X", act.launch({ "/bin/bash", "-c", FUZZY_LAUNCHER }))
 -- ready before the first keypress, and a no-op when it already runs, like after a config reload
 wm.timer({ afterSeconds = 1 }, function()
