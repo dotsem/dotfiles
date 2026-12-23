@@ -1,0 +1,19 @@
+{
+  "schemes": [
+    {
+      "if": {
+        "device": {
+          "category": "mouse"
+        }
+      },
+      "scrolling": {
+        "distance": {
+          "vertical": 3
+        }
+      },
+      "pointer": {
+        "disableAcceleration": true
+      }
+    }
+  ]
+}

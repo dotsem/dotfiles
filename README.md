@@ -34,6 +34,7 @@ It also includes my wallpapers ([check them out](#wallpapers))
 | `windows/yasb` | **Active** | Noctalia-style top bar with LeopardWM workspace pills |
 | `macos/karabiner` | **Active** | Left Ctrl ↔ fn on the built-in keyboard. Stow with `./restow.sh shared macos` |
 | `macos/omniwm` | **Active** | OmniWM (niri-style tiling) settings and Left-Option keybinds mirroring `linux/niri` |
+| `macos/linearmouse` | **Active** | Fixed 3 lines per mouse wheel notch, no scroll or pointer acceleration (trackpad untouched) |
 | `windows/wsl` | **Active** | `.wslconfig`: keeps the WSL distro running so new terminals start warm |
 | `windows/alacritty` | **Active** | Windows overlay that imports `shared/alacritty` and opens WSL |
 | `linux/i3`, `linux/waybar` | **Legacy** | Historical X11 and Wayland status bar configurations |
