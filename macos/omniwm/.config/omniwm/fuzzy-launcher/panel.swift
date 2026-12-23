@@ -188,7 +188,10 @@ struct Launcher {
     }
 
     static func show() {
-        if let area = NSScreen.main?.visibleFrame {
+        // NSScreen.main is the screen with keyboard focus, which can differ from the one with the mouse
+        let screens = NSScreen.screens
+        let screen = screenIndex(at: NSEvent.mouseLocation, in: screens.map(\.frame)).map { screens[$0] }
+        if let area = (screen ?? NSScreen.main)?.visibleFrame {
             // top edge a quarter down the screen, like spotlight
             panel.setFrameOrigin(NSPoint(x: area.midX - panel.frame.width / 2,
                                          y: area.maxY - area.height / 4 + panelMargin - panel.frame.height))

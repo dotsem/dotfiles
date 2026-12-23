@@ -73,11 +73,12 @@ open_here() {
 
 # prints the panel's path, compiling it first when a source changed and stopping the old one
 build() {
-  local dir bin="$HOME/.cache/fuzzy-launcher/fuzzy-launcher"
+  local dir sources bin="$HOME/.cache/fuzzy-launcher/fuzzy-launcher"
   dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-  if [ ! -x "$bin" ] || [ "$dir/panel.swift" -nt "$bin" ] || [ "$dir/search.swift" -nt "$bin" ]; then
+  sources=("$dir"/*.swift)
+  if [ ! -x "$bin" ] || [ -n "$(find "${sources[@]}" -newer "$bin")" ]; then
     # build aside and move: a second keypress must not start a half-written binary
-    /usr/bin/xcrun swiftc -O -parse-as-library "$dir/search.swift" "$dir/panel.swift" -o "$bin.$$" >&2 &&
+    /usr/bin/xcrun swiftc -O -parse-as-library "${sources[@]}" -o "$bin.$$" >&2 &&
       mv "$bin.$$" "$bin" || return
     pkill -x fuzzy-launcher
   fi
