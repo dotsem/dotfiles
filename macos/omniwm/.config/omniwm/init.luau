@@ -36,8 +36,10 @@ bind("Shift+I", act.launch({ "/usr/sbin/screencapture", "-i", "-c" }))
 bind("L", act.launch({ "/usr/bin/osascript", "-e",
   'tell application "System Events" to keystroke "q" using {control down, command down}' }))
 
+bind("X", act.launch({ "/bin/bash", "-c", 'exec "$HOME/.config/omniwm/fuzzy-launcher/launcher.sh"' }))
+
 -- noctalia panels -> omniwm's command palette
-bind("X", cmd.openCommandPalette("applications"))
+bind("Shift+X", cmd.openCommandPalette("applications")) -- jumps to a running app
 bind("V", cmd.openCommandPalette("clipboard"))
 bind("Shift+H", cmd.openCommandPalette("commands"))
 bind("M", cmd.openSettings()) -- AZERTY comma

@@ -147,7 +147,7 @@ return {
       id = "0E18F6B0-345A-4078-8B21-33641F07A861",
       layoutType = "niri",
       monitorAssignment = {
-        type = "main",
+        type = "tertiary",
       },
       name = "8",
     },
@@ -155,12 +155,34 @@ return {
       id = "8D4D711C-2B2F-4FEC-86BF-FA952037738A",
       layoutType = "niri",
       monitorAssignment = {
-        type = "main",
+        type = "tertiary",
       },
       name = "9",
     },
   },
   clipboard = {
     historyEnabled = true,
+  },
+  routing = {
+    arrangements = {
+      {
+        id = "A6580AB7-B3B0-4F01-887C-936869C3B94F",
+        monitors = {
+          {
+            gridColumn = 0,
+            gridRow = 0,
+            monitorDisplayUUID = "E2961877-5CFC-4BD9-85A6-402D9791F5CE",
+            monitorName = "MD20641",
+          },
+          {
+            gridColumn = 0,
+            gridRow = 1,
+            monitorDisplayUUID = "37D8832A-2D66-02CA-B9F7-8F30A301B230",
+            monitorName = "Built-in Retina Display",
+          },
+        },
+      },
+    },
+    mode = "custom",
   },
 }
