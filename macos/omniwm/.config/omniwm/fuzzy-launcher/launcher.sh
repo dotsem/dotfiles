@@ -1,5 +1,6 @@
 #!/bin/bash
-# usage: launcher.sh [run | list | open <path> <new|focus>]
+# usage: launcher.sh [run | start | list | open <path> <new|focus>]
+#   run shows or hides the panel, start only gets it ready in the background
 # Spotlight-like app launcher, bound in init.luau. Unlike omniwm's palette, enter gives an app
 # that supports it a new window instead of jumping to the running one.
 
@@ -46,6 +47,7 @@ build() {
   echo "$bin"
 }
 
+# run [start]
 run() {
   local bin cache="$HOME/.cache/fuzzy-launcher"
   mkdir -p "$cache"
@@ -53,13 +55,17 @@ run() {
     osascript -e 'display notification "Build failed, see ~/.cache/fuzzy-launcher/build.log" with title "fuzzy-launcher"'
     return 1
   fi
+  if [ "$1" = start ]; then
+    pgrep -qx fuzzy-launcher || exec "$bin" "$0" --hidden
+    return 0
+  fi
   # already running: show or hide it
-  pkill -USR1 -x fuzzy-launcher || exec "$bin" "$1"
+  pkill -USR1 -x fuzzy-launcher || exec "$bin" "$0"
 }
 
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then
   case "${1:-run}" in
-    run) run "$0" ;;
+    run | start) run "$1" ;;
     list) list_apps /Applications /System/Applications "$HOME/Applications" /System/Library/CoreServices/Finder.app ;;
     open) open_app "$2" "$3" ;;
   esac

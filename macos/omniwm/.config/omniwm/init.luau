@@ -36,7 +36,12 @@ bind("Shift+I", act.launch({ "/usr/sbin/screencapture", "-i", "-c" }))
 bind("L", act.launch({ "/usr/bin/osascript", "-e",
   'tell application "System Events" to keystroke "q" using {control down, command down}' }))
 
-bind("X", act.launch({ "/bin/bash", "-c", 'exec "$HOME/.config/omniwm/fuzzy-launcher/launcher.sh"' }))
+local FUZZY_LAUNCHER = 'exec "$HOME/.config/omniwm/fuzzy-launcher/launcher.sh"'
+bind("X", act.launch({ "/bin/bash", "-c", FUZZY_LAUNCHER }))
+-- ready before the first keypress, and a no-op when it already runs, like after a config reload
+wm.timer({ afterSeconds = 1 }, function()
+  wm.launch({ "/bin/bash", "-c", FUZZY_LAUNCHER .. " start" })
+end)
 
 -- noctalia panels -> omniwm's command palette
 bind("Shift+X", cmd.openCommandPalette("applications")) -- jumps to a running app
