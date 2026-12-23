@@ -42,7 +42,9 @@ function render(ctx)
             if m.showDate then
                 props[#props + 1] = look.text{ text = m.date, size = 13 * scale, color = "secondaryForeground" }
             end
-            props[#props + 1] = look.text{ text = m.time, size = 13 * scale, weight = "medium", reserve = "00:00 PM" }
+            -- default always reserves room for PM, which leaves a gap after a 24-hour time
+            props[#props + 1] = look.text{ text = m.time, size = 13 * scale, weight = "medium",
+                reserve = if m.meridiem then "00:00 PM" else "00:00" }
         end
         button = look.bar(ctx, props)
     end
