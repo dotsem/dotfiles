@@ -3,8 +3,8 @@ return {
     profile = "default",
     profiles = {
         default = {
-            -- order follows [bar.taskbar] in linux/noctalia
-            leading = { "control-center", "workspaces", "apple-menu", "app-menu", "omniwm", "scratchpads" },
+            -- order follows [bar.taskbar] in linux/noctalia, after the macos menus
+            leading = { "apple-menu", "app-menu", "omniwm", "control-center", "workspaces", "scratchpads" },
             center = { "media" },
             trailing = {
                 "omni-quota", "system-stats", "clock", "notifications", "wifi", "bluetooth", "volume", "battery-details",
