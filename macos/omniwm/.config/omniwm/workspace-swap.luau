@@ -1,7 +1,7 @@
--- takes init.luau's workspace lookups so there's one definition of each
 local wm = omniwm
+local slots = require("./workspace-slots")
 
-return function(workspaceRow, trailingEmptyNumber, bindCorner)
+return function(bindCorner)
   -- niri's move-workspace-up/down (Mod+Ctrl+Z/S): OmniWM can't reorder workspaces, so swap the
   -- windows of two neighbours in one batch, in column order, and follow them.
   local function byColumn(a, b)
@@ -77,9 +77,32 @@ return function(workspaceRow, trailingEmptyNumber, bindCorner)
   end
 
   -- window rows only carry `column` with the "columns" read
-  local workspaceReads = { reads = { "workspaces", "windows", "details", "focusTarget", "columns" } }
+  local workspaceReads = { reads = { "workspaces", "windows", "details", "focusTarget", "columns", "monitors" } }
 
-  local function moveWorkspace(step, retried)
+  local function neighbour(step)
+    return function(ctx, current)
+      return slots.neighbour(ctx.workspaces, current, step)
+    end
+  end
+
+  -- Lands on the other monitor's first empty workspace, so the swap is a plain move. OmniWM's
+  -- own commands don't fit: swapping refuses workspaces assigned to a monitor, and a forced
+  -- move-to-monitor takes the workspace itself along, which shifts the slots on both monitors.
+  local function otherMonitor(step)
+    return function(ctx, current)
+      local monitor = slots.otherMonitor(ctx.monitors, step)
+      if monitor == nil or current.windowCounts == nil or current.windowCounts.total == 0 then
+        return nil
+      end
+      local target = slots.firstEmpty(ctx.workspaces, monitor.id)
+      if target == nil then
+        wm.notify("no empty workspace left on " .. monitor.name)
+      end
+      return target
+    end
+  end
+
+  local function moveWorkspace(pickTarget, retried)
     return function(ctx)
       local current = nil
       for _, row in ctx.workspaces or {} do
@@ -87,12 +110,7 @@ return function(workspaceRow, trailingEmptyNumber, bindCorner)
           current = row
         end
       end
-      local target = current and current.number and current.number + step
-      -- never past the trailing empty workspace, or a gap opens up
-      if target == nil or target < 1 or target > trailingEmptyNumber(ctx) then
-        return
-      end
-      local targetRow = workspaceRow(ctx, tostring(target))
+      local targetRow = current and pickTarget(ctx, current)
       if targetRow then
         local ok, focused = pcall(swapWorkspaceWindows, ctx, current, targetRow)
         if not ok then
@@ -102,7 +120,7 @@ return function(workspaceRow, trailingEmptyNumber, bindCorner)
           local message = tostring(focused)
           if not retried and string.find(message, "batch row", 1, true)
             and string.find(message, "gesture", 1, true) then
-            wm.timer({ afterSeconds = 1 }, moveWorkspace(step, true), workspaceReads)
+            wm.timer({ afterSeconds = 1 }, moveWorkspace(pickTarget, true), workspaceReads)
             return
           end
           error(focused, 0)
@@ -122,6 +140,9 @@ return function(workspaceRow, trailingEmptyNumber, bindCorner)
     end
   end
 
-  bindCorner("W", moveWorkspace(-1), workspaceReads)
-  bindCorner("S", moveWorkspace(1), workspaceReads)
+  bindCorner("W", moveWorkspace(neighbour(-1)), workspaceReads)
+  bindCorner("S", moveWorkspace(neighbour(1)), workspaceReads)
+  -- AZERTY A/E, the monitor keys from init.luau
+  bindCorner("Q", moveWorkspace(otherMonitor(-1)), workspaceReads)
+  bindCorner("E", moveWorkspace(otherMonitor(1)), workspaceReads)
 end

@@ -305,8 +305,9 @@ end
 -- the number sits on the pill's corner instead of taking a slot beside the icons
 local function numberBadge(pill, workspace: BarWorkspace, m: Metrics)
     local size = math.max(11, math.round(m.icon * 0.6))
+    local width = if utf8.len(workspace.name) == 1 then size else math.round(size * 1.4)
     return ui.stack{ key = pill.key, pill,
-        ui.stack{ align = "topLeading", w = size, h = size, radius = size / 2,
+        ui.stack{ align = "topLeading", w = width, h = size, radius = size / 2,
             fill = if workspace.focused then "accent" else "surface",
             look.text{ text = workspace.name, size = size * 0.75, weight = "semibold",
                 color = if workspace.focused then "accentForeground" else "secondaryForeground" } } }
@@ -349,7 +350,7 @@ local function workspacePill(ctx: Context, workspace: BarWorkspace, bar: Bar, m:
     local occupied = #workspace.windows > 0
     local hasIcons = #tiled + #floating > 0
     local badged = hasIcons and style.labels and m.indicator == "pills" and not m.markerAlways
-        and utf8.len(workspace.name) == 1
+        and utf8.len(workspace.name) <= 2
     local mark, markWidth
     if not badged and (m.compact or m.markerAlways or style.labels or not hasIcons) then
         mark, markWidth = marker(ctx, workspace, style, m, occupied)
@@ -448,18 +449,12 @@ local function hiddenBadge()
         ui.box{ w = 3, h = 1 } }
 end
 
--- Niri-style: every workspace up to and including one empty one after the last occupied (empty
--- gaps in between stay visible). Relies on bar.workspaces being in workspace order.
+-- A monitor's own ten always show. Past those come sets that moved in from a disconnected
+-- monitor, whose empty ones would only repeat the labels 1-10.
 local function shownWorkspaces(list: { BarWorkspace }): { BarWorkspace }
-    local lastOccupied = 0
-    for i, workspace in ipairs(list) do
-        if #workspace.windows > 0 then
-            lastOccupied = i
-        end
-    end
     local shown = {}
     for i, workspace in ipairs(list) do
-        if i <= lastOccupied + 1 or workspace.focused then
+        if i <= 10 or #workspace.windows > 0 or workspace.focused then
             shown[#shown + 1] = workspace
         end
     end

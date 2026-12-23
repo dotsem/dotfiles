@@ -6,6 +6,7 @@
 -- by position: niri's AZERTY "Mod+Q" is the key US calls "A", and so on.
 local wm = omniwm
 local cmd, act = wm.cmd, wm.act
+local slots = require("./workspace-slots")
 
 local function bind(chord, action, opts)
   wm.keymap.set("Left Option+" .. chord, action, opts)
@@ -92,39 +93,74 @@ local function moveToNeighbourWorkspace(columnAction, windowAction)
 end
 bind("Shift+W", moveToNeighbourWorkspace(cmd.moveColumnToWorkspace("up"), cmd.moveToWorkspace("up")), { reads = { "windows" } })
 bind("Shift+S", moveToNeighbourWorkspace(cmd.moveColumnToWorkspace("down"), cmd.moveToWorkspace("down")), { reads = { "windows" } })
--- the number row by position: & é " ' ( § è ! ç
-for n = 1, 9 do
-  bind(tostring(n), cmd.switchWorkspace(n))
-  bindCorner(tostring(n), cmd.moveToWorkspace(n))
+-- the number row by position: & é " ' ( § è ! ç à. A slot is the nth workspace of the current monitor
+for n = 1, 10 do
+  local key = tostring(n % 10)
+  bind(key, cmd.switchWorkspace("slot", n))
+  bindCorner(key, cmd.moveToWorkspace("slot", n))
 end
 
 -- monitors (AZERTY A/E = US Q/E)
-bind("Q", cmd.focusMonitor("prev"))
-bind("E", cmd.focusMonitor("next"))
-bind("Shift+Q", cmd.moveToMonitor("left"))
-bind("Shift+E", cmd.moveToMonitor("right"))
+local function isEmpty(row)
+  return row ~= nil and row.windowCounts ~= nil and row.windowCounts.total == 0
+end
 
--- OmniWM's default workspaces 6 and 7 carry emoji display names. Dispatches made while
--- this file loads are dropped, hence the timer.
-local function plainWorkspaceNames()
-  for n = 1, 9 do
-    wm.dispatch("workspace", "rename", tostring(n), tostring(n))
+local WARP_CURSOR = 'function run(a) { ObjC.import("CoreGraphics"); '
+  .. "$.CGWarpMouseCursorPosition({ x: Number(a[0]), y: Number(a[1]) }) }"
+
+-- OmniWM only takes the cursor along to a window. On an empty monitor it would stay behind, and
+-- focus-follows-mouse pulls focus back at the next mouse move.
+local function focusMonitor(step)
+  local action = cmd.focusMonitor(if step < 0 then "prev" else "next")
+  return function(ctx)
+    -- the command itself wraps around, so it only runs when there is a monitor on that side
+    local monitor = slots.otherMonitor(ctx.monitors, step)
+    if monitor == nil then
+      return
+    end
+    wm.dispatch(action)
+    local centre = slots.cursorCentre(ctx.monitors, monitor)
+    if centre == nil then
+      return
+    end
+    for _, row in ctx.workspaces or {} do
+      if row.monitor == monitor.id and row.visible and isEmpty(row) then
+        wm.launch({ "/usr/bin/osascript", "-l", "JavaScript", "-e", WARP_CURSOR, tostring(centre.x), tostring(centre.y) })
+        return
+      end
+    end
   end
 end
-wm.timer({ afterSeconds = 1 }, plainWorkspaceNames)
-wm.on("config.reloaded", plainWorkspaceNames)
+local monitorReads = { reads = { "monitors", "workspaces", "details", "frames" } }
+bind("Q", focusMonitor(-1), monitorReads)
+bind("E", focusMonitor(1), monitorReads)
+-- cmd.moveToMonitor only takes a direction, which finds nothing when monitors are stacked
+local function moveWindowToMonitor(step)
+  return function(ctx)
+    local monitor = slots.otherMonitor(ctx.monitors, step)
+    if monitor == nil or ctx.windowId == nil then
+      return
+    end
+    for _, row in ctx.workspaces or {} do
+      if row.monitor == monitor.id and row.visible then
+        wm.dispatch("window", "move-to-workspace", ctx.windowId, row.name)
+        wm.dispatch("window", "focus", ctx.windowId)
+        return
+      end
+    end
+  end
+end
+bind("Shift+Q", moveWindowToMonitor(-1), monitorReads)
+bind("Shift+E", moveWindowToMonitor(1), monitorReads)
 
+-- not by displayName: every monitor has a workspace labelled 1
 local function workspaceRow(ctx, name)
   for _, row in ctx.workspaces or {} do
-    if row.name == name or row.displayName == name then
+    if row.name == name then
       return row
     end
   end
   return nil
-end
-
-local function isEmpty(row)
-  return row ~= nil and row.windowCounts ~= nil and row.windowCounts.total == 0
 end
 
 -- Closing a window can make macOS activate an app from the workspace you came from (its app
@@ -182,18 +218,6 @@ local function finderHasWindows(ctx)
   return false
 end
 
--- Niri keeps exactly one empty workspace after the last occupied one. OmniWM's workspaces are
--- a fixed 1-9, so anything that lands past that n+1 (swipe, next, a number key) is sent back.
-local function trailingEmptyNumber(ctx)
-  local last = 0
-  for _, row in ctx.workspaces or {} do
-    if row.number and row.windowCounts and row.windowCounts.total > 0 then
-      last = math.max(last, row.number)
-    end
-  end
-  return last + 1
-end
-
 wm.on("workspace.active", function(event)
   if returnTo ~= nil and event.name ~= returnTo.name then
     local target = returnTo
@@ -206,12 +230,6 @@ wm.on("workspace.active", function(event)
     end
     return
   end
-  local row = workspaceRow(event, event.name)
-  local cap = trailingEmptyNumber(event)
-  if row and row.number and row.number > cap then
-    wm.dispatch("workspace", "focus-name", tostring(cap))
-    return
-  end
   if isEmpty(workspaceRow(event, event.name)) and not finderHasWindows(event) then
     -- activate, not open: open would make Finder spawn a new window
     wm.launch({ "/usr/bin/osascript", "-e", 'tell application "Finder" to activate' })
@@ -219,4 +237,4 @@ wm.on("workspace.active", function(event)
 end, { reads = { "workspaces", "windows", "details" } })
 
 require("./shell/widgets/omni-quota/feed")()
-require("./workspace-swap")(workspaceRow, trailingEmptyNumber, bindCorner)
+require("./workspace-swap")(bindCorner)
