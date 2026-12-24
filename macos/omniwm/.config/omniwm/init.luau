@@ -7,6 +7,7 @@
 local wm = omniwm
 local cmd, act = wm.cmd, wm.act
 local slots = require("./workspace-slots")
+local native = require("./native-fullscreen")(wm)
 
 local function bind(chord, action, opts)
   wm.keymap.set("Left Option+" .. chord, action, opts)
@@ -56,9 +57,9 @@ bind("Shift+K", spotify("next track"))
 
 -- windows and columns (AZERTY Q/D = US A/D)
 bind("T", cmd.toggleOverview())
-bind("Escape", cmd.closeFocusedWindow())
-bind("A", cmd.focus("left"))
-bind("D", cmd.focus("right"))
+bind("Escape", native.close, native.reads)
+bind("A", native.focus("left"), native.reads)
+bind("D", native.focus("right"), native.reads)
 bind("Shift+A", cmd.moveColumn("left"))
 bind("Shift+D", cmd.moveColumn("right"))
 -- niri's Mod+Alt can't exist when Mod is Option
@@ -229,11 +230,14 @@ wm.on("workspace.active", function(event)
     end
     return
   end
+  if native.land(event.id, event.focusTarget) then
+    return
+  end
   if isEmpty(workspaceRow(event, event.name)) and not finderHasWindows(event) then
     -- activate, not open: open would make Finder spawn a new window
     wm.launch({ "/usr/bin/osascript", "-e", 'tell application "Finder" to activate' })
   end
-end, { reads = { "workspaces", "windows", "details" } })
+end, { reads = { "workspaces", "windows", "details", "focusTarget" } })
 
 require("./shell/widgets/omni-quota/feed")()
 require("./workspace-swap")(bindCorner)
