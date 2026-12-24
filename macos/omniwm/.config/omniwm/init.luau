@@ -8,6 +8,7 @@ local wm = omniwm
 local cmd, act = wm.cmd, wm.act
 local slots = require("./workspace-slots")
 local native = require("./native-fullscreen")(wm)
+local pin = require("./pin")(wm)
 
 local function bind(chord, action, opts)
   wm.keymap.set("Left Option+" .. chord, action, opts)
@@ -71,6 +72,8 @@ bind("F", cmd.toggleContainerFullPrimarySpan())
 bindCorner("F", cmd.toggleFullscreen())
 bind("Shift+F", cmd.expandContainerToAvailablePrimarySpan())
 bind("Shift+V", cmd.toggleFocusedWindowFloating())
+bind("P", pin.toggle, pin.reads)
+bind("Shift+P", pin.showOrHide) -- all pinned windows at once
 bind("Z", cmd.consumeOrExpelWindowLeft()) -- AZERTY W
 bind("Shift+Z", cmd.consumeOrExpelWindowRight())
 bind("R", cmd.cycleSize("forward"))

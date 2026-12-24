@@ -1,36 +1,10 @@
 -- run: nix run nixpkgs#luau -- tests/native-fullscreen.test.luau
 local nativeFullscreen = require("../native-fullscreen")
+local fakeWm = require("./fake-wm")
 
 local function check(name, expected, actual)
   assert(expected == actual, `{name}: expected {expected}, got {actual}`)
   print("ok   " .. name)
-end
-
--- records dispatches as text; launch and timer callbacks run when the test says so
-local function fakeWm()
-  local fake = { log = {}, launched = {}, timers = {}, listeners = {} }
-  fake.cmd = {
-    focus = function(direction) return "focus " .. direction end,
-    closeFocusedWindow = function() return "close focused" end,
-    toggleNativeFullscreen = function() return "toggle native" end,
-  }
-  function fake.dispatch(...)
-    local parts = {}
-    for _, part in { ... } do
-      table.insert(parts, if type(part) == "table" then `[{part.targetOf} {part.nativeFullscreen}]` else part)
-    end
-    table.insert(fake.log, table.concat(parts, " "))
-  end
-  function fake.launch(_, callback) table.insert(fake.launched, callback) end
-  function fake.timer(_, callback)
-    local timer = { cancelled = false, fire = callback }
-    timer.cancel = function() timer.cancelled = true end
-    table.insert(fake.timers, timer)
-    return timer
-  end
-  function fake.on(name, callback) fake.listeners[name] = callback end
-  function fake.said() return table.concat(fake.log, ", ") end
-  return fake
 end
 
 local rows = { { id = "tile" }, { id = "video", fullscreen = "native" }, { id = "big", fullscreen = "omniwm" } }
