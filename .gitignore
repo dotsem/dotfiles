@@ -35,3 +35,13 @@ shared/codex/.codex/*
 !shared/codex/.codex/rules/
 !shared/codex/.codex/skills/
 shared/codex/.codex/skills/.system/
+
+# T3 Code: ~/.t3 is folded into this repo too. Besides sqlite state, logs and caches, it keeps
+# signing keys (secrets/) and login tokens (clerk/) here.
+shared/t3/.t3/*
+!shared/t3/.t3/userdata/
+shared/t3/.t3/userdata/*
+!shared/t3/.t3/userdata/client-settings.json
+!shared/t3/.t3/userdata/keybindings.json
+!shared/t3/.t3/userdata/settings.json
+!shared/t3/.t3/userdata/themes/
