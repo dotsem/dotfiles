@@ -94,6 +94,11 @@ if status is-interactive
     abbr --add zed zeditor
     abbr --add ag antigravity
 
+    # macos
+    if test (uname) = Darwin
+	abbr --add update 'env -C ~/nix-config just mac'
+    end
+
     abbr --add semgrep 'docker run --rm -v $(pwd):/src semgrep/semgrep semgrep scan --config auto --error'
     abbr --add gitleaks 'docker run --rm -v $(pwd):/repo zricethezav/gitleaks:latest detect --source=/repo -v'
 
