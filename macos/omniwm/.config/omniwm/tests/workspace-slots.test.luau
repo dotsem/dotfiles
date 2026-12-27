@@ -35,6 +35,12 @@ check("never crosses to another monitor", nil, slots.neighbour(rows, rows[6], -1
 check("undocked numbers continue after a gap", "11", nameOf(slots.neighbour(
   { workspace(10, laptop, 1), workspace(11, laptop, 0) }, workspace(10, laptop, 1), 1)))
 
+check("slot counts on the current monitor", "3", nameOf(slots.nth(rows, rows[1], 3)))
+check("slot on another monitor starts at its own first", "11", nameOf(slots.nth(rows, rows[7], 1)))
+check("slot you're already on", nil, slots.nth(rows, rows[2], 2))
+check("slot past the monitor's last", nil, slots.nth(rows, rows[6], 3))
+check("slot without rows", nil, slots.nth(nil, rows[1], 1))
+
 local monitors = { { id = "a" }, { id = "b", current = true }, { id = "c" } }
 check("next monitor", "c", slots.otherMonitor(monitors, 1).id)
 check("previous monitor", "a", slots.otherMonitor(monitors, -1).id)

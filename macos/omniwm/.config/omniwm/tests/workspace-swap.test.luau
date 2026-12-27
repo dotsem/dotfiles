@@ -78,3 +78,17 @@ wm, binds = setup()
 binds.S(context({ source = 0 }))
 check("empty workspace: only the focus moves", "workspace focus-name 2", wm.said())
 check("empty workspace: nothing to launch", 0, #wm.commands)
+
+wm, binds = setup()
+binds["2"](context({}))
+check("number, empty slot: moves the workspace in one go", CLI .. "1 2", table.concat(wm.commands, ", "))
+
+wm, binds = setup()
+binds["2"](context({ target = 1 }))
+check("number, occupied slot: swaps, never merges", oneByOne, wm.said())
+
+wm, binds = setup()
+binds["1"](context({}))
+binds["0"](context({}))
+check("number of this workspace or a missing one: no dispatch", "", wm.said())
+check("number of this workspace or a missing one: no launch", 0, #wm.commands)

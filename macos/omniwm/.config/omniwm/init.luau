@@ -96,11 +96,12 @@ local function moveToNeighbourWorkspace(columnAction, windowAction)
 end
 bind("Shift+W", moveToNeighbourWorkspace(cmd.moveColumnToWorkspace("up"), cmd.moveToWorkspace("up")), { reads = { "windows" } })
 bind("Shift+S", moveToNeighbourWorkspace(cmd.moveColumnToWorkspace("down"), cmd.moveToWorkspace("down")), { reads = { "windows" } })
--- the number row by position: & é " ' ( § è ! ç à. A slot is the nth workspace of the current monitor
+-- the number row by position: & é " ' ( § è ! ç à. A slot is the nth workspace of the current monitor.
+-- Like W/S: Shift takes the window along, the corner key the whole workspace (workspace-swap.luau)
 for n = 1, 10 do
   local key = tostring(n % 10)
   bind(key, cmd.switchWorkspace("slot", n))
-  bindCorner(key, cmd.moveToWorkspace("slot", n))
+  bind("Shift+" .. key, cmd.moveToWorkspace("slot", n))
 end
 
 -- monitors (AZERTY A/E = US Q/E)

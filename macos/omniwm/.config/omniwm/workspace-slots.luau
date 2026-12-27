@@ -32,6 +32,12 @@ function slots.neighbour(rows, current, step)
   return nil
 end
 
+-- the current monitor's nth workspace; nil past its last, or when you're already on it
+function slots.nth(rows, current, n)
+  local row = onMonitor(rows, current.monitor)[n]
+  return if row and row.name ~= current.name then row else nil
+end
+
 -- nil past the first or last monitor
 function slots.otherMonitor(monitors, step)
   local list = monitors or {}

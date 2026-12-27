@@ -2,7 +2,7 @@ local slots = require("./workspace-slots")
 
 return function(wm, bindCorner)
   -- niri's move-workspace-up/down (Mod+Ctrl+Z/S): OmniWM can't reorder workspaces, so swap the
-  -- windows of two neighbours in one batch, in column order, and follow them.
+  -- windows of two of them in one batch, in column order, and follow them.
   local function byColumn(a, b)
     return (a.columnIndex or a.column or 0) < (b.columnIndex or b.column or 0)
   end
@@ -81,6 +81,12 @@ return function(wm, bindCorner)
   local function neighbour(step)
     return function(ctx, current)
       return slots.neighbour(ctx.workspaces, current, step)
+    end
+  end
+
+  local function slot(n)
+    return function(ctx, current)
+      return slots.nth(ctx.workspaces, current, n)
     end
   end
 
@@ -177,6 +183,9 @@ return function(wm, bindCorner)
 
   bindCorner("W", moveWorkspace(neighbour(-1)), workspaceReads)
   bindCorner("S", moveWorkspace(neighbour(1)), workspaceReads)
+  for n = 1, 10 do
+    bindCorner(tostring(n % 10), moveWorkspace(slot(n)), workspaceReads)
+  end
   -- AZERTY A/E, the monitor keys from init.luau
   bindCorner("Q", moveWorkspace(otherMonitor(-1)), workspaceReads)
   bindCorner("E", moveWorkspace(otherMonitor(1)), workspaceReads)
