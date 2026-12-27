@@ -107,49 +107,7 @@ return {
   clipboard = {
     historyEnabled = true,
   },
-  routing = {
-    arrangements = {
-      {
-        id = "A6580AB7-B3B0-4F01-887C-936869C3B94F",
-        monitors = {
-          {
-            gridColumn = 0,
-            gridRow = 0,
-            monitorDisplayUUID = "E2961877-5CFC-4BD9-85A6-402D9791F5CE",
-            monitorName = "MD20641",
-          },
-          {
-            gridColumn = 1,
-            gridRow = 0,
-            monitorDisplayUUID = "37D8832A-2D66-02CA-B9F7-8F30A301B230",
-            monitorName = "Built-in Retina Display",
-          },
-        },
-      },
-      {
-        id = "16DC242D-43DB-4FE0-8E85-CC5415006BBE",
-        monitors = {
-          {
-            gridColumn = 2,
-            gridRow = 0,
-            monitorDisplayUUID = "37D8832A-2D66-02CA-B9F7-8F30A301B230",
-            monitorName = "Built-in Retina Display",
-          },
-          {
-            gridColumn = 0,
-            gridRow = 1,
-            monitorDisplayUUID = "E2961877-5CFC-4BD9-85A6-402D9791F5CE",
-            monitorName = "MD20641",
-          },
-          {
-            gridColumn = 1,
-            gridRow = 1,
-            monitorDisplayUUID = "52B5A1C4-72E1-4D40-9AA8-0B996B2FD5C9",
-            monitorName = "24G1WG4",
-          },
-        },
-      },
-    },
-    mode = "custom",
-  },
+  -- the arrangement lives in macos only. Place the screens there as a staircase, touching at the
+  -- corners: omniwm hides a column that would slide onto a screen right beside it
+  routing = { mode = "macOS" },
 }
