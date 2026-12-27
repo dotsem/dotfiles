@@ -1,7 +1,7 @@
 -- stand-in for the omniwm global: records dispatches as text; launch and timer callbacks run
 -- when the test says so
 return function()
-  local fake = { log = {}, launched = {}, timers = {}, listeners = {} }
+  local fake = { log = {}, launched = {}, commands = {}, timers = {}, listeners = {} }
   fake.cmd = {
     focus = function(direction) return "focus " .. direction end,
     closeFocusedWindow = function() return "close focused" end,
@@ -23,7 +23,10 @@ return function()
     end
     table.insert(fake.log, table.concat(parts, " "))
   end
-  function fake.launch(_, callback) table.insert(fake.launched, callback) end
+  function fake.launch(argv, callback)
+    table.insert(fake.commands, table.concat(argv, " "))
+    table.insert(fake.launched, callback)
+  end
   function fake.timer(_, callback)
     local timer = { cancelled = false, fire = callback }
     timer.cancel = function() timer.cancelled = true end

@@ -108,9 +108,6 @@ local function isEmpty(row)
   return row ~= nil and row.windowCounts ~= nil and row.windowCounts.total == 0
 end
 
-local WARP_CURSOR = 'function run(a) { ObjC.import("CoreGraphics"); '
-  .. "$.CGWarpMouseCursorPosition({ x: Number(a[0]), y: Number(a[1]) }) }"
-
 -- OmniWM only takes the cursor along to a window. On an empty monitor it would stay behind, and
 -- focus-follows-mouse pulls focus back at the next mouse move.
 local function focusMonitor(step)
@@ -128,7 +125,7 @@ local function focusMonitor(step)
     end
     for _, row in ctx.workspaces or {} do
       if row.monitor == monitor.id and row.visible and isEmpty(row) then
-        wm.launch({ "/usr/bin/osascript", "-l", "JavaScript", "-e", WARP_CURSOR, tostring(centre.x), tostring(centre.y) })
+        wm.launch(slots.warpCursor(centre))
         return
       end
     end
@@ -243,4 +240,4 @@ wm.on("workspace.active", function(event)
 end, { reads = { "workspaces", "windows", "details", "focusTarget" } })
 
 require("./shell/widgets/omni-quota/feed")()
-require("./workspace-swap")(bindCorner)
+require("./workspace-swap")(wm, bindCorner)

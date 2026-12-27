@@ -54,4 +54,12 @@ function slots.cursorCentre(monitors, target)
   return nil
 end
 
+local WARP_CURSOR = 'function run(a) { ObjC.import("CoreGraphics"); '
+  .. "$.CGWarpMouseCursorPosition({ x: Number(a[0]), y: Number(a[1]) }) }"
+
+function slots.warpCursor(point)
+  -- without the "--", osascript reads the negative x of a monitor on the left as an option
+  return { "/usr/bin/osascript", "-l", "JavaScript", "-e", WARP_CURSOR, "--", tostring(point.x), tostring(point.y) }
+end
+
 return slots

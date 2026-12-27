@@ -51,3 +51,7 @@ check("cursor x on a monitor above", 882, slots.cursorCentre(above, above[1]).x)
 check("cursor y on a monitor above", -540, slots.cursorCentre(above, above[1]).y)
 check("cursor y on the main monitor", 584.5, slots.cursorCentre(above, above[2]).y)
 check("no frames read", nil, slots.cursorCentre({ { id = "a", main = true } }, { id = "a" }))
+
+local left = display("left", -1920, 0, 1920, 1080)
+local warp = slots.warpCursor(slots.cursorCentre({ left, above[2] }, left))
+check("a monitor on the left: osascript doesn't take -960 for an option", "-- -960 629", table.concat(warp, " ", #warp - 2))

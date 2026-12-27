@@ -1,7 +1,6 @@
-local wm = omniwm
 local slots = require("./workspace-slots")
 
-return function(bindCorner)
+return function(wm, bindCorner)
   -- niri's move-workspace-up/down (Mod+Ctrl+Z/S): OmniWM can't reorder workspaces, so swap the
   -- windows of two neighbours in one batch, in column order, and follow them.
   local function byColumn(a, b)
@@ -102,40 +101,76 @@ return function(bindCorner)
     end
   end
 
+  local function currentRow(ctx)
+    for _, row in ctx.workspaces or {} do
+      if row.current then
+        return row
+      end
+    end
+    return nil
+  end
+
+  local function moveWindowByWindow(ctx, current, targetRow, retry)
+    local ok, focused = pcall(swapWorkspaceWindows, ctx, current, targetRow)
+    if not ok then
+      -- The batch refuses while a slide, swipe or resize is still settling on either
+      -- workspace. It is the first dispatch, so a refused batch leaves nothing queued and
+      -- one later attempt is safe; any other failure is rethrown, which drops the queue.
+      local message = tostring(focused)
+      if retry and string.find(message, "batch row", 1, true)
+        and string.find(message, "gesture", 1, true) then
+        wm.timer({ afterSeconds = 1 }, retry, workspaceReads)
+        return
+      end
+      error(focused, 0)
+    end
+    wm.dispatch("workspace", "focus-name", targetRow.name)
+    if focused then
+      wm.dispatch("window", "move-to-workspace", focused.id, targetRow.name)
+      wm.dispatch("window", "focus", focused.id)
+      local column = focused.columnIndex or focused.column
+      if column then
+        restoreColumn(focused.id, targetRow, column)
+      else
+        wm.notify("workspace swap: focused window has no column")
+      end
+    end
+  end
+
+  -- Keeps stacks and tabs, which moving window by window flattens. It goes through the cli since
+  -- wm.dispatch has no move-windows. A refusal (native fullscreen, a drag, omniwm before 0.9.7)
+  -- moves nothing, so the other way can still take over.
+  local function moveWhole(current, targetRow, retry)
+    local argv = { "/opt/homebrew/bin/omniwmctl", "workspace", "move-windows", current.name, targetRow.name }
+    wm.launch(argv, function(result, ctx)
+      if result.status == "exited" and result.code == 0 then
+        wm.dispatch("workspace", "focus-name", targetRow.name)
+        return
+      end
+      local now = currentRow(ctx)
+      if now and now.name == current.name then
+        moveWindowByWindow(ctx, current, targetRow, retry)
+      end
+    end, workspaceReads)
+  end
+
+  local function total(row)
+    return row.windowCounts and row.windowCounts.total
+  end
+
   local function moveWorkspace(pickTarget, retried)
     return function(ctx)
-      local current = nil
-      for _, row in ctx.workspaces or {} do
-        if row.current then
-          current = row
-        end
-      end
+      local current = currentRow(ctx)
       local targetRow = current and pickTarget(ctx, current)
-      if targetRow then
-        local ok, focused = pcall(swapWorkspaceWindows, ctx, current, targetRow)
-        if not ok then
-          -- The batch refuses while a slide, swipe or resize is still settling on either
-          -- workspace. It is the first dispatch, so a refused batch leaves nothing queued and
-          -- one later attempt is safe; any other failure is rethrown, which drops the queue.
-          local message = tostring(focused)
-          if not retried and string.find(message, "batch row", 1, true)
-            and string.find(message, "gesture", 1, true) then
-            wm.timer({ afterSeconds = 1 }, moveWorkspace(pickTarget, true), workspaceReads)
-            return
-          end
-          error(focused, 0)
-        end
-        wm.dispatch("workspace", "focus-name", targetRow.name)
-        if focused then
-          wm.dispatch("window", "move-to-workspace", focused.id, targetRow.name)
-          wm.dispatch("window", "focus", focused.id)
-          local column = focused.columnIndex or focused.column
-          if column then
-            restoreColumn(focused.id, targetRow, column)
-          else
-            wm.notify("workspace swap: focused window has no column")
-          end
-        end
+      if targetRow == nil then
+        return
+      end
+      local retry = if retried then nil else moveWorkspace(pickTarget, true)
+      -- move-windows merges into an occupied workspace instead of swapping
+      if total(targetRow) == 0 and total(current) ~= 0 then
+        moveWhole(current, targetRow, retry)
+      else
+        moveWindowByWindow(ctx, current, targetRow, retry)
       end
     end
   end
