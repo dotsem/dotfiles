@@ -14,13 +14,17 @@ check() { # check <description> <command...>
   if "${@:2}"; then echo "ok   $1"; else echo "FAIL $1"; fails=$((fails + 1)); fi
 }
 
-mkdir -p "$repo"/shared/{fish/.config/fish,zed/.config/zed} \
+mkdir -p "$repo"/shared/{fish/.config/fish,zed/.config/zed,t3/.t3/userdata} \
   "$repo"/linux/niri/.config/niri "$repo"/macos/karabiner/.config/karabiner
 cp "$here/restow.sh" "$repo/"
 echo repo >"$repo/shared/fish/.config/fish/config.fish"
 echo repo >"$repo/shared/zed/.config/zed/settings.json"
+echo repo >"$repo/shared/t3/.t3/userdata/settings.json"
 echo repo >"$repo/linux/niri/.config/niri/config.kdl"
 echo repo >"$repo/macos/karabiner/.config/karabiner/karabiner.json"
+
+# an older layout that folded ~/.t3 into the repo
+ln -s .dotfiles/shared/t3/.t3 "$HOME/.t3"
 
 # a real file blocking a link, and one belonging to a skipped package
 mkdir -p "$HOME/.config/fish" "$HOME/.config/zed"
@@ -36,7 +40,10 @@ SKIP=zed bash "$repo/restow.sh" -f shared linux macos >/dev/null
 check "-f replaces a blocking file with a link" test -L "$HOME/.config/fish/config.fish"
 check "-f leaves skipped packages alone" grep -qx user "$HOME/.config/zed/settings.json"
 check "new directories are folded" test -L "$HOME/.config/niri"
+check "unfolded packages get a real directory" bash -c '[[ -d $1 && ! -L $1 ]]' _ "$HOME/.t3"
+check "unfolded packages link files, not directories" bash -c '[[ -L $1/userdata/settings.json && ! -L $1/userdata ]]' _ "$HOME/.t3"
 check "repo files survive" grep -qx repo "$repo/linux/niri/.config/niri/config.kdl"
+check "-f keeps repo files reached through a folded link" grep -qx repo "$repo/shared/t3/.t3/userdata/settings.json"
 
 out=$(SKIP=zed bash "$repo/restow.sh" -f shared linux macos)
 check "rerun removes nothing" bash -c '! grep -q "remove conflicting" <<<"$1"' _ "$out"

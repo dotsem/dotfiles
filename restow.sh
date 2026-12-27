@@ -5,7 +5,11 @@
 #   -f  delete files that block a link first (unattended first boot); never touches repo files
 set -euo pipefail
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+# Packages whose target dir must stay a real directory with only the tracked files linked in.
+# Folded, the app writes its databases and secrets into this repo, and t3 disables
+# "No project" threads when its data dir sits inside a git repo.
+nofold=(t3)
 dry=()
 force=0
 while [[ ${1:-} == -* ]]; do
@@ -57,6 +61,11 @@ for profile in "${profiles[@]}"; do
     done
   fi
 
+  folded=() unfolded=()
+  for pkg in "${pkgs[@]}"; do
+    if [[ " ${nofold[*]} " == *" $pkg "* ]]; then unfolded+=("$pkg"); else folded+=("$pkg"); fi
+  done
   echo "stow $profile: ${pkgs[*]}"
-  stow "${dry[@]}" -R -d "$root/$profile" -t "$HOME" "${pkgs[@]}"
+  [[ ${#folded[@]} -eq 0 ]] || stow "${dry[@]}" -R -d "$root/$profile" -t "$HOME" "${folded[@]}"
+  [[ ${#unfolded[@]} -eq 0 ]] || stow "${dry[@]}" -R --no-folding -d "$root/$profile" -t "$HOME" "${unfolded[@]}"
 done
