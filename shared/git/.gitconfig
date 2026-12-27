@@ -5,5 +5,8 @@
 	rebase = false
 [init]
 	defaultBranch = main
-[core]
-	hooksPath = ~/.config/git/hooks
+# not core.hooksPath: that shadows .git/hooks and makes lefthook refuse to install
+# older git ignores these silently, tests/git-hooks-test.sh catches that
+[hook "strip-attribution"]
+	event = commit-msg
+	command = ~/.config/git/hooks/strip-attribution
