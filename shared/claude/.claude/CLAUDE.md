@@ -14,6 +14,7 @@ Language-specific rules live in `~/.claude/rules/<lang>.md` (docker, flutter, gi
 - Short comments are lowercase. Multi-line explanations use normal sentence case.
 - Always keep doc standards intact: Swagger/OpenAPI annotations, Go package/exported-symbol docs, Dart `///` docs.
 - No comments that argue with themselves or narrate alternatives.
+- Give the lasting reason, never how things stand or what happened right now ("v2 just moved", "currently", "for now"). It must still be true for someone reading it in a year. This also covers `description` fields in config, and docs. Only `shortcut:` and `TODO:` may describe a temporary state.
 - Cut corners get `// shortcut: <the limit>, <when to upgrade>`. This is the default marker.
 - `// TODO: <what>` only for functionality that is still missing and must be added.
 
