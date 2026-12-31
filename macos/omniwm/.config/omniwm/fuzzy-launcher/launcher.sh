@@ -2,7 +2,7 @@
 # usage: launcher.sh [run | start | list | open <path> <new|focus>]
 #   run shows or hides the panel, start only gets it ready in the background
 # Spotlight-like app launcher, bound in init.luau. Unlike omniwm's palette, enter gives an app
-# that supports it a new window instead of jumping to the running one.
+# that supports it a new window, and brings the window of any other app to you.
 
 # prints "name<tab>path" per app
 list_apps() {
@@ -18,16 +18,26 @@ list_apps() {
 
 bundle_id() { /usr/bin/defaults read "$1/Contents/Info" CFBundleIdentifier 2>/dev/null; }
 
-# open_app <path> <new|focus>
+# macos has no generic "new window", and open -n on an unlisted app can start a second
+# process on the same profile, so only apps known to handle it are listed
+makes_new_window() {
+  case "$1" in
+    com.brave.Browser | com.google.Chrome | com.microsoft.VSCode | org.alacritty | com.apple.finder) ;;
+    *) return 1 ;;
+  esac
+}
+
+# open_app <path> <new|background|focus>
+#   background is new without activating the running app, which would light up its old windows
 open_app() {
+  local flags=-na
   if [ "$2" = focus ]; then
     open -a "$1"
     return
   fi
-  # macos has no generic "new window", and open -n on an unlisted app can start a second
-  # process on the same profile, so only apps known to handle it are listed
+  [ "$2" = background ] && flags=-gna
   case "$(bundle_id "$1")" in
-    com.brave.Browser | com.google.Chrome | com.microsoft.VSCode) open -na "$1" --args --new-window ;;
+    com.brave.Browser | com.google.Chrome | com.microsoft.VSCode) open "$flags" "$1" --args --new-window ;;
     org.alacritty) open -na "$1" ;;
     com.apple.finder) osascript -e 'tell application "Finder"' -e 'make new Finder window' -e 'activate' -e 'end tell' ;;
     *) open -a "$1" ;;
@@ -45,6 +55,24 @@ windows_of() {
     jq -r --arg app "$1" '.result.payload.windows[] | select(.app.bundleId == $app) | "\(.id)\t\(.workspace.rawName)"'
 }
 
+# last_used_window <bundle id>: prints "id<tab>workspace"
+last_used_window() {
+  omniwmctl query windows |
+    jq -r --arg app "$1" '[.result.payload.windows[] | select(.app.bundleId == $app)]
+      | sort_by(.focusRank // infinite) | .[0] // empty | "\(.id)\t\(.workspace.rawName)"'
+}
+
+# bring_here <path> <bundle id> <workspace>: for apps that only show the window they have. OmniWM
+# follows an activated window to its workspace, so the window moves here before that.
+bring_here() {
+  local id workspace
+  IFS=$'\t' read -r id workspace < <(last_used_window "$2")
+  if [ -n "$id" ] && [ -n "$3" ] && [ "$workspace" != "$3" ]; then
+    omniwmctl window move-to-workspace "$id" "$3"
+  fi
+  open_app "$1" new
+}
+
 # open_here <path>: open_app new, with the window on the workspace you're on.
 # A running app is activated before its new window exists, so its old window gets focus. OmniWM
 # follows that to the old window's workspace and puts the new one there. Fetch it back.
@@ -52,8 +80,13 @@ open_here() {
   local app home before id workspace
   app=$(bundle_id "$1")
   home=$(active_workspace)
+  if ! makes_new_window "$app"; then
+    bring_here "$1" "$app" "$home"
+    return
+  fi
   before=$(windows_of "$app")
-  open_app "$1" new || return
+  # an app without windows isn't activated by its new one, so it does need open to do that
+  open_app "$1" "$([ -n "$before" ] && echo background || echo new)" || return
   # nothing to jump to, or omniwm isn't running
   [ -n "$before" ] && [ -n "$home" ] || return 0
 

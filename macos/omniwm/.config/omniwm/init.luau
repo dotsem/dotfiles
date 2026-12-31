@@ -9,6 +9,13 @@ local cmd, act = wm.cmd, wm.act
 local slots = require("./workspace-slots")
 local native = require("./native-fullscreen")(wm)
 local pin = require("./pin")(wm)
+-- these stay running for notifications, music, autofill, vpn or file sync. Alacritty because
+-- quitting it takes the spare terminal along; its own windows already end with their process
+local quitLast = require("./quit-last")(wm, {
+  "com.bitwarden.desktop", "com.spotify.client", "net.whatsapp.WhatsApp",
+  "com.microsoft.teams2", "com.microsoft.Outlook", "com.hnc.Discord",
+  "io.tailscale.ipn.macsys", "com.google.drivefs", "org.alacritty",
+})
 
 local function bind(chord, action, opts)
   wm.keymap.set("Left Option+" .. chord, action, opts)
@@ -26,7 +33,11 @@ local function spotify(verb)
 end
 
 -- apps (niri spawn binds)
-bind("Return", act.launch({ "/usr/bin/open", "-na", "Alacritty" }))
+local SPARE_TERMINAL = 'exec "$HOME/.config/omniwm/spare-terminal/terminal.sh"'
+bind("Return", act.launch({ "/bin/bash", "-c", SPARE_TERMINAL .. " open" }))
+wm.on("window.close", function()
+  wm.launch({ "/bin/bash", "-c", SPARE_TERMINAL .. " reap" })
+end, { filter = { bundleId = "org.alacritty" } })
 -- like niri's spawn: a new window every time, on this workspace. openApp would only focus an existing one
 local FUZZY_LAUNCHER = 'exec "$HOME/.config/omniwm/fuzzy-launcher/launcher.sh"'
 bind("G", act.launch({ "/bin/bash", "-c", FUZZY_LAUNCHER .. ' open "/Applications/Brave Browser.app" new' }))
@@ -40,9 +51,10 @@ bind("L", act.launch({ "/usr/bin/osascript", "-e",
   'tell application "System Events" to keystroke "q" using {control down, command down}' }))
 
 bind("X", act.launch({ "/bin/bash", "-c", FUZZY_LAUNCHER }))
--- ready before the first keypress, and a no-op when it already runs, like after a config reload
+-- ready before the first keypress, and a no-op when they already run, like after a config reload
 wm.timer({ afterSeconds = 1 }, function()
   wm.launch({ "/bin/bash", "-c", FUZZY_LAUNCHER .. " start" })
+  wm.launch({ "/bin/bash", "-c", SPARE_TERMINAL .. " start" })
 end)
 
 -- noctalia panels -> omniwm's command palette
@@ -58,7 +70,11 @@ bind("Shift+K", spotify("next track"))
 
 -- windows and columns (AZERTY Q/D = US A/D)
 bind("T", cmd.toggleOverview())
-bind("Escape", native.close, native.reads)
+bind("Escape", function(ctx)
+  if not quitLast(ctx) then
+    native.close(ctx)
+  end
+end, { reads = { "windows", table.unpack(native.reads.reads) } })
 bind("A", native.focus("left"), native.reads)
 bind("D", native.focus("right"), native.reads)
 bind("Shift+A", cmd.moveColumn("left"))
