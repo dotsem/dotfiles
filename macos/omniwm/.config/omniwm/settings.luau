@@ -101,7 +101,11 @@ return {
   },
   -- opaque: with any transparency the open windows show through, blurred. It can't be an image.
   -- #19120d, the terminal's background
-  overview = { backdrop = { red = 0x19 / 255, green = 0x12 / 255, blue = 0x0d / 255, alpha = 1 } },
+  overview = {
+    backdrop = { red = 0x19 / 255, green = 0x12 / 255, blue = 0x0d / 255, alpha = 1 },
+    -- fits three workspaces: one that is off screen has to scroll in and load its previews first
+    zoom = 0.6,
+  },
   workspaceBar = { showFloatingWindows = true },
   hotkeys = hotkeys,
   workspaces = workspaces,
