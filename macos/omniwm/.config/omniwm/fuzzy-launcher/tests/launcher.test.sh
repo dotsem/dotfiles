@@ -29,6 +29,9 @@ check "finder gets a new window" "osascript" "$(opened com.apple.finder new)"
 check "other apps are never duplicated" "open|-a|/A/My App.app" "$(opened com.spotify.client new)"
 check "focus mode never makes a new window" "open|-a|/A/My App.app" "$(opened com.brave.Browser focus)"
 
+check "background mode doesn't raise the app's old windows" "open|-gna|/A/My App.app|--args|--new-window" "$(opened com.brave.Browser background)"
+check "background mode still shows a single-window app" "open|-a|/A/My App.app" "$(opened com.spotify.client background)"
+
 # --- keeping new windows on the workspace they were opened from: a fake omniwm, state in files
 # since the script reads it from subshells
 sleep() { :; }
@@ -62,5 +65,27 @@ check "no new window: existing ones stay put" "" "$(kept com.brave.Browser 1 "$o
 check "an app without windows can't jump" "" "$(kept dev.zed.Zed 1 "$old,$(window z1 dev.zed.Zed 1)")"
 open_status=3 kept com.brave.Browser 1 "$old" >/dev/null
 check "a failed open is reported" 3 $?
+
+# --- fetching an app that only has its existing window
+# fetched <bundle id> <windows>; starts on 5, prints omniwm calls and the open in order
+fetched() {
+  : >"$tmp/calls"
+  echo 5 >"$tmp/active"
+  echo "$2" >"$tmp/windows"
+  open() { echo "open $1" >>"$tmp/calls"; }
+  id=$1 open_here "/A/My App.app"
+  paste -sd'|' - <"$tmp/calls"
+}
+ranked() { window "$1" "$2" "$3" | jq -c ".focusRank = $4"; }
+check "the window comes here before the app is activated" "window move-to-workspace m1 5|open -a" \
+  "$(fetched test.music "$(window m1 test.music 1)")"
+check "a window that is already here isn't moved" "open -a" "$(fetched test.music "$(window m1 test.music 5)")"
+check "of several windows only the last used one comes" "window move-to-workspace m2 5|open -a" \
+  "$(fetched test.music "$(ranked m1 test.music 1 7),$(ranked m2 test.music 2 3)")"
+check "a last used window that is here keeps the others in place" "open -a" \
+  "$(fetched test.music "$(ranked m1 test.music 1 7),$(ranked m2 test.music 5 3)")"
+check "a running browser opens its window in the background" "open -gna" \
+  "$(fetched com.brave.Browser "$(window b1 com.brave.Browser 1)")"
+check "a browser without windows comes to the front" "open -na" "$(fetched com.brave.Browser "")"
 
 exit $fail

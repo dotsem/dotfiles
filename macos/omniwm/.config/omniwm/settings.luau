@@ -99,8 +99,9 @@ return {
     -- no wrapping from the last workspace to the first
     workspaceSwipeEdgeBehavior = "none",
   },
-  -- transparent, so the desktop wallpaper shows behind the overview instead of a tint
-  overview = { backdrop = { red = 0, green = 0, blue = 0, alpha = 0 } },
+  -- opaque: with any transparency the open windows show through, blurred. It can't be an image.
+  -- #19120d, the terminal's background
+  overview = { backdrop = { red = 0x19 / 255, green = 0x12 / 255, blue = 0x0d / 255, alpha = 1 } },
   workspaceBar = { showFloatingWindows = true },
   hotkeys = hotkeys,
   workspaces = workspaces,
