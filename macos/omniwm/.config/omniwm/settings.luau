@@ -55,7 +55,7 @@ return {
     workspaceAutoBackAndForth = true,
     workspaceSwitchWrapAround = false,
     animationsEnabled = true,
-    slideWorkspaceSwitches = true,
+    slideWorkspaceSwitches = false,
     -- lets omniwmctl query and drive the running app
     ipcEnabled = true,
   },
